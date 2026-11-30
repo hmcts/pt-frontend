@@ -4209,10 +4209,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/lodash@npm:4.17.27":
-  version: 4.17.27
-  resolution: "@types/lodash@npm:4.17.27"
-  checksum: 10/ae02ef86268664e5a024fd1a7d907b676fe7cd9b58b52bdddc7c42c7ffb3d05e869f6bd13e3e6cbb4001cac1d072f5e2a6e5deed2ef7dc62d7853fc735a077be
+"@types/lodash@npm:4.17.28":
+  version: 4.17.28
+  resolution: "@types/lodash@npm:4.17.28"
+  checksum: 10/8164e097e5439a891ce126de06aa917c40f7758902394d780ea9fac66c5d383dda70e79182cf682d0842dc6cc5f22aee3539fe813df2a368d25cc2944038c90d
   languageName: node
   linkType: hard
 
@@ -8030,14 +8030,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-config-prettier@npm:10.1.8":
-  version: 10.1.8
-  resolution: "eslint-config-prettier@npm:10.1.8"
+"eslint-config-prettier@npm:10.1.9":
+  version: 10.1.9
+  resolution: "eslint-config-prettier@npm:10.1.9"
   peerDependencies:
     eslint: ">=7.0.0"
   bin:
     eslint-config-prettier: bin/cli.js
-  checksum: 10/03f8e6ea1a6a9b8f9eeaf7c8c52a96499ec4b275b9ded33331a6cc738ed1d56de734097dbd0091f136f0e84bc197388bd8ec22a52a4658105883f8c8b7d8921a
+  checksum: 10/f6ed0e629bc5386f4edd4242c66b62aa6752a313a4fda2a49fe0518ed83c10044c587e2ebf20b0ac989cbc2f5f9343e0427760f1420638e1474ba34ef0b90baf
   languageName: node
   linkType: hard
 
@@ -13725,7 +13725,7 @@ __metadata:
     "@types/glob": "npm:9.0.0"
     "@types/jest": "npm:^30.0.0"
     "@types/jsonwebtoken": "npm:^9"
-    "@types/lodash": "npm:4.17.27"
+    "@types/lodash": "npm:4.17.28"
     "@types/luxon": "npm:3.7.6"
     "@types/multer": "npm:^2.2.0"
     "@types/node": "npm:26.6.11"
@@ -13749,7 +13749,7 @@ __metadata:
     css-loader: "npm:6.11.0"
     escape-html: "npm:1.0.3"
     eslint: "npm:10.15.0"
-    eslint-config-prettier: "npm:10.1.8"
+    eslint-config-prettier: "npm:10.1.9"
     eslint-import-resolver-typescript: "npm:4.4.5"
     eslint-plugin-import: "npm:2.32.0"
     eslint-plugin-jest: "npm:29.17.1"
