@@ -22,6 +22,22 @@ export function prepareLandlordResponseDataForSave(
         },
       };
     }
+    case 'hearing': {
+      const decisionWithoutHearing =
+        getFormDataString(req, 'hearing', 'decisionWithoutHearing') ?? saved?.landlordResponse?.decisionWithoutHearing;
+
+      const requestHearing = decisionWithoutHearing === 'No';
+
+      return {
+        landlordResponse: {
+          decisionWithoutHearing,
+          decisionWithoutHearingReason: requestHearing
+            ? (getFormDataString(req, 'hearing', 'decisionWithoutHearing.decisionWithoutHearingReason') ??
+              saved?.landlordResponse?.decisionWithoutHearingReason)
+            : undefined,
+        },
+      };
+    }
     default:
       return {};
   }
