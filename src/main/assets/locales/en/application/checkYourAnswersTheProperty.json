@@ -43,7 +43,7 @@
       }
     },
     "floorPlanManualDetails": {
-      "label": "Describe the layout of the property (optional)",
+      "label": "Tell us the number and type of rooms, and their sizes (optional)",
       "changeHidden": "the layout of the property"
     },
     "floorPlanDocuments": {

@@ -1,3 +1,4 @@
+import { textAreaIsValidLength } from '../../../utils/fieldValidators';
 import { flowConfig } from '../../flow.config';
 
 import { createFormStep, getFormDataString } from '@modules/steps';
@@ -40,12 +41,8 @@ export const step: StepDefinition = createFormStep({
                 label: 'options.tenantsPropertyRepairsDetails.label',
                 hint: 'options.tenantsPropertyRepairsDetails.hint',
               },
-              validator: (value): boolean | string => {
-                if (value && String(value).length > 500) {
-                  return 'errors.tenantsPropertyRepairsDetails.invalid';
-                }
-                return true;
-              },
+              validator: (value): boolean | string =>
+                textAreaIsValidLength(value as string) ? true : 'errors.tenantsPropertyRepairsDetails.invalid',
             },
           },
         },
