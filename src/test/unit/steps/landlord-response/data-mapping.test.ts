@@ -5,8 +5,22 @@ import { prepareLandlordResponseDataForSave } from '../../../../main/steps/landl
 import { PTCaseData } from '@services/ccd/ccdCase.interface';
 
 const CASE_REF = '1234123412341234';
+const SECTION_ID = 'yourResponse';
 
-const buildReq = (caseReference = CASE_REF, answers: Record<string, Record<string, unknown>> = {}): Request =>
+const buildReq = (stepData?: Record<string, unknown>, caseReference = CASE_REF): Request =>
+  ({
+    params: { caseReference },
+    session: { formData: stepData ? { [caseReference]: { 'your-phone-number': stepData } } : {} },
+  }) as unknown as Request;
+
+const savedCase = (landlordPhoneNumber?: string, caseReference = CASE_REF): PTCaseData =>
+  ({ caseReference, landlordResponse: { landlordPhoneNumber } }) as unknown as PTCaseData;
+
+const expected = (landlordPhoneNumber?: string): Record<string, unknown> => ({
+  landlordResponse: expect.objectContaining({ landlordPhoneNumber }),
+});
+
+const reqWithAnswers = (caseReference = CASE_REF, answers: Record<string, Record<string, unknown>> = {}): Request =>
   ({ params: { caseReference }, session: { formData: { [caseReference]: answers } } }) as unknown as Request;
 
 const TENANCY = 'respondToTenantAnswersAboutTenancyDetails';
@@ -15,33 +29,51 @@ const PROPERTY = 'respondToTenantAnswersAboutPropertyDetails';
 const PROPERTY_DETAILS = 'respondToTenantAnswersAboutPropertyDetailsDescription';
 
 describe('prepareLandlordResponseDataForSave', () => {
-  it('maps the case reference for the placeholder section when the saved case matches the route', () => {
-    const ccdCase = { caseReference: CASE_REF } as unknown as PTCaseData;
-
-    expect(prepareLandlordResponseDataForSave('placeholder', buildReq(), ccdCase)).toEqual({
-      caseReference: CASE_REF,
-    });
-  });
-
-  it('does not use saved data from a different case', () => {
-    const ccdCase = { caseReference: '9999888877776666' } as unknown as PTCaseData;
-
-    expect(prepareLandlordResponseDataForSave('placeholder', buildReq(), ccdCase)).toEqual({
-      caseReference: undefined,
-    });
-  });
-
   describe('yourResponse', () => {
-    const savedCase = (landlordResponse: Record<string, unknown>) =>
+    it('maps the phone number from the session form data', () => {
+      expect(
+        prepareLandlordResponseDataForSave(SECTION_ID, buildReq({ landlordPhoneNumber: '07123 456789' }), undefined)
+      ).toEqual(expected('07123 456789'));
+    });
+
+    it('prefers the session form data over the saved case', () => {
+      expect(
+        prepareLandlordResponseDataForSave(
+          SECTION_ID,
+          buildReq({ landlordPhoneNumber: '07123 456789' }),
+          savedCase('01303 715342')
+        )
+      ).toEqual(expected('07123 456789'));
+    });
+
+    it('falls back to the saved phone number when the saved case matches the route', () => {
+      expect(prepareLandlordResponseDataForSave(SECTION_ID, buildReq(), savedCase('01303 715342'))).toEqual(
+        expected('01303 715342')
+      );
+    });
+
+    it('does not use saved data from a different case', () => {
+      expect(
+        prepareLandlordResponseDataForSave(SECTION_ID, buildReq(), savedCase('01303 715342', '9999888877776666'))
+      ).toEqual(expected(undefined));
+    });
+
+    it('maps undefined when there is no form data or saved case', () => {
+      expect(prepareLandlordResponseDataForSave(SECTION_ID, buildReq(), undefined)).toEqual(expected(undefined));
+    });
+  });
+
+  describe('yourResponse review answers', () => {
+    const savedResponse = (landlordResponse: Record<string, unknown>) =>
       ({ caseReference: CASE_REF, landlordResponse }) as unknown as PTCaseData;
 
     it('sends both answers and their details from this session', () => {
-      const req = buildReq(CASE_REF, {
+      const req = reqWithAnswers(CASE_REF, {
         'review-tenancy-details': { [TENANCY]: 'Yes', [`${TENANCY}.${TENANCY_DETAILS}`]: 'Wrong start date' },
         'review-property-details': { [PROPERTY]: 'Yes', [`${PROPERTY}.${PROPERTY_DETAILS}`]: 'Only two bedrooms' },
       });
 
-      expect(prepareLandlordResponseDataForSave('yourResponse', req, savedCase({}))).toEqual({
+      expect(prepareLandlordResponseDataForSave('yourResponse', req, savedResponse({}))).toEqual({
         landlordResponse: {
           [TENANCY]: 'Yes',
           [TENANCY_DETAILS]: 'Wrong start date',
@@ -52,30 +84,30 @@ describe('prepareLandlordResponseDataForSave', () => {
     });
 
     it('falls back to the saved answers when this session has none', () => {
-      const saved = savedCase({
+      const saved = savedResponse({
         [TENANCY]: 'No',
         [TENANCY_DETAILS]: '',
         [PROPERTY]: 'Yes',
         [PROPERTY_DETAILS]: 'Saved',
       });
 
-      expect(prepareLandlordResponseDataForSave('yourResponse', buildReq(), saved)).toEqual({
+      expect(prepareLandlordResponseDataForSave('yourResponse', reqWithAnswers(), saved)).toEqual({
         landlordResponse: { [TENANCY]: 'No', [TENANCY_DETAILS]: '', [PROPERTY]: 'Yes', [PROPERTY_DETAILS]: 'Saved' },
       });
     });
 
     it('sends empty details for a No so the saved details are cleared', () => {
-      const req = buildReq(CASE_REF, {
+      const req = reqWithAnswers(CASE_REF, {
         'review-property-details': { [PROPERTY]: 'No', [`${PROPERTY}.${PROPERTY_DETAILS}`]: '' },
       });
-      const saved = savedCase({ [PROPERTY]: 'Yes', [PROPERTY_DETAILS]: 'Old reasons' });
+      const saved = savedResponse({ [PROPERTY]: 'Yes', [PROPERTY_DETAILS]: 'Old reasons' });
 
       const result = prepareLandlordResponseDataForSave('yourResponse', req, saved);
       expect(result.landlordResponse).toEqual(expect.objectContaining({ [PROPERTY]: 'No', [PROPERTY_DETAILS]: '' }));
     });
 
     it('sends empty details while a question has not been answered', () => {
-      expect(prepareLandlordResponseDataForSave('yourResponse', buildReq(), savedCase({}))).toEqual({
+      expect(prepareLandlordResponseDataForSave('yourResponse', reqWithAnswers(), savedResponse({}))).toEqual({
         landlordResponse: {
           [TENANCY]: undefined,
           [TENANCY_DETAILS]: '',
@@ -91,7 +123,7 @@ describe('prepareLandlordResponseDataForSave', () => {
         landlordResponse: { [PROPERTY]: 'Yes' },
       } as unknown as PTCaseData;
 
-      expect(prepareLandlordResponseDataForSave('yourResponse', buildReq(), other)).toEqual({
+      expect(prepareLandlordResponseDataForSave('yourResponse', reqWithAnswers(), other)).toEqual({
         landlordResponse: {
           [TENANCY]: undefined,
           [TENANCY_DETAILS]: '',
@@ -102,7 +134,9 @@ describe('prepareLandlordResponseDataForSave', () => {
     });
   });
 
-  it('returns an empty object for an unknown section', () => {
-    expect(prepareLandlordResponseDataForSave('unknownSection', buildReq(), undefined)).toEqual({});
+  it.each(['unknownSection', 'yourPhoneNumber'])('returns an empty object for the unmapped section %s', sectionId => {
+    expect(
+      prepareLandlordResponseDataForSave(sectionId, buildReq({ landlordPhoneNumber: '07123 456789' }), undefined)
+    ).toEqual({});
   });
 });

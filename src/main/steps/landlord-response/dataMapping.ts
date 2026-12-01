@@ -2,7 +2,7 @@ import type { Request } from 'express';
 
 import { caseForThisRequest } from '../utils/dataMappingHelpers';
 
-import { getFormDataString } from '@modules/steps/formBuilder/helpers';
+import { getFormDataString } from '@modules/steps';
 import type { PTCaseData } from '@services/ccd/ccdCase.interface';
 
 const responseDescription = (
@@ -19,11 +19,6 @@ export function prepareLandlordResponseDataForSave(
   const saved = caseForThisRequest(req, ccdCase);
 
   switch (sectionId) {
-    case 'placeholder': {
-      return {
-        caseReference: saved?.caseReference,
-      };
-    }
     case 'yourResponse': {
       const response = saved?.landlordResponse;
       const tenancyAnswer =
@@ -35,6 +30,8 @@ export function prepareLandlordResponseDataForSave(
 
       return {
         landlordResponse: {
+          landlordPhoneNumber:
+            getFormDataString(req, 'your-phone-number', 'landlordPhoneNumber') ?? response?.landlordPhoneNumber,
           respondToTenantAnswersAboutTenancyDetails: tenancyAnswer,
           respondToTenantAnswersAboutTenancyDetailsDescription: responseDescription(
             tenancyAnswer,

@@ -318,9 +318,18 @@ export interface LettingAgentDetails {
 
 export interface LandlordDetails {
   landlordIndividualOrOrganisation?: string;
-  landlordPhoneNumber?: string;
-  landlordHasLettingAgentOrRepresentative?: string;
   landlordEmailAddress?: string;
+  landlordAddressLine1?: string;
+  landlordAddressLine2?: string;
+  landlordPostTown?: string;
+  landlordCounty?: string;
+  landlordPostcode?: string;
+  landlordCountry?: string;
+  landlordPhoneNumber?: string;
+  landlordHasRepresentative?: string;
+  representativeFirstName?: string;
+  representativeLastName?: string;
+  representativeCompanyName?: string;
   representativeEmailAddress?: string;
   representativePhoneNumber?: string;
 }
@@ -363,6 +372,7 @@ export interface PropertyDetails {
   landlordRepairsDetails?: string;
   tenantRepairsDetails?: string;
   anyTenantsMadePropertyRepairs?: string | boolean;
+  tenantsPropertyRepairsDetails?: string;
   floorPlanDocuments?: PtCaseDocument[];
   repairsEvidenceDocuments?: { url?: string }[];
 }
@@ -440,6 +450,7 @@ export interface HelpWithFeesDetails {
 export interface LandlordResponse {
   propertyAddress?: LandlordResponsePropertyAddress;
   servedNoticeProposingNewRent?: YesNoValue;
+  landlordPhoneNumber?: string;
   respondToTenantAnswersAboutTenancyDetails?: string;
   respondToTenantAnswersAboutTenancyDetailsDescription?: string;
   respondToTenantAnswersAboutPropertyDetails?: string;
