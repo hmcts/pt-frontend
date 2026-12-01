@@ -97,6 +97,14 @@ export const DOCUMENT_FIELDS = {
     multiple: true,
     extraExtensions: { '.mp3': 100, '.mp4': 100 },
   },
+  proposedRentResponseEvidence: {
+    slice: 'landlordResponse',
+    ptApiField: 'proposedRentResponseEvidence',
+    ccdField: 'proposedRentResponseEvidence',
+    documentType: 'evidenceSupportingResponseToProposedRent',
+    multiple: true,
+    extraExtensions: { '.mp3': 100, '.mp4': 100 },
+  },
 } satisfies Record<string, DocumentFieldDefinition>;
 
 export type DocumentFieldKey = keyof typeof DOCUMENT_FIELDS;
