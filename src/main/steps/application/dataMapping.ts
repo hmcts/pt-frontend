@@ -61,14 +61,14 @@ export function prepareApplicationDataForSave(
         landlordDetails: {
           landlord: {
             firstName: isOrganisation
-              ? undefined
+              ? ''
               : (getFormDataString(
                   req,
                   'landlord-individual-or-organisation',
                   'landlordIndividualOrOrganisation.landlordFirstName'
                 ) ?? landlord?.firstName),
             lastName: isOrganisation
-              ? undefined
+              ? ''
               : (getFormDataString(
                   req,
                   'landlord-individual-or-organisation',
@@ -80,7 +80,7 @@ export function prepareApplicationDataForSave(
                   'landlord-individual-or-organisation',
                   'landlordIndividualOrOrganisation.landlordOrganisationName'
                 ) ?? landlord?.organisationName)
-              : undefined,
+              : '',
             addressLine1: getFormDataString(req, 'landlord-address', 'landlordAddressLine1') ?? landlord?.addressLine1,
             addressLine2: getFormDataString(req, 'landlord-address', 'landlordAddressLine2') ?? landlord?.addressLine2,
             postTown: getFormDataString(req, 'landlord-address', 'landlordPostTown') ?? landlord?.postTown,

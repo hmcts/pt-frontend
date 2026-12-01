@@ -1137,6 +1137,7 @@ describe('landlordDetails data mapping', () => {
         landlord: {
           firstName: 'John',
           lastName: 'Smith',
+          organisationName: '',
           addressLine1: '1 High Street',
           postTown: 'Leeds',
           country: 'United Kingdom',
@@ -1177,7 +1178,7 @@ describe('landlordDetails data mapping', () => {
 
     expect(prepareApplicationDataForSave('landlordDetails', mockReq, {} as unknown as PTCaseData)).toEqual({
       landlordDetails: {
-        landlord: { organisationName: 'Smith Properties Ltd' },
+        landlord: { firstName: '', lastName: '', organisationName: 'Smith Properties Ltd' },
         hasRepresentative: 'Yes',
         representative: {
           firstName: 'Alex',
@@ -1216,7 +1217,7 @@ describe('landlordDetails data mapping', () => {
 
     expect(prepareApplicationDataForSave('landlordDetails', mockReq, ccdCaseData)).toEqual({
       landlordDetails: {
-        landlord: { firstName: 'John', lastName: 'Smith', emailAddress: 'amended@example.com' },
+        landlord: { firstName: 'John', lastName: 'Smith', organisationName: '', emailAddress: 'amended@example.com' },
         hasRepresentative: 'No',
       },
     });
