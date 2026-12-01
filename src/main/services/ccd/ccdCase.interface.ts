@@ -335,6 +335,26 @@ export interface Party {
   county?: string;
   postcode?: string;
   country?: string;
+  landlordIndividualOrOrganisation?: string;
+  landlordEmailAddress?: string;
+  landlordAddressLine1?: string;
+  landlordAddressLine2?: string;
+  landlordPostTown?: string;
+  landlordCounty?: string;
+  landlordPostcode?: string;
+  landlordCountry?: string;
+  landlordPhoneNumber?: string;
+  landlordHasRepresentative?: string;
+  representativeFirstName?: string;
+  representativeLastName?: string;
+  representativeCompanyName?: string;
+  representativeAddressLine1?: string;
+  representativeAddressLine2?: string;
+  representativePostTown?: string;
+  representativeCounty?: string;
+  representativePostcode?: string;
+  representativeEmailAddress?: string;
+  representativePhoneNumber?: string;
 }
 
 export interface NoticeOfRentIncreaseDetails {

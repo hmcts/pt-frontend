@@ -108,6 +108,7 @@ export const step: StepDefinition = createFormStep({
     const representativePostcode =
       getFormDataString(req, stepName, 'representativePostcode') ?? caseData?.landlordDetails?.representative?.postcode;
 
+
     return {
       ...(representativeAddressLine1 && { representativeAddressLine1 }),
       ...(representativeAddressLine2 && { representativeAddressLine2 }),
