@@ -15,26 +15,21 @@ export function prepareLandlordResponseDataForSave(
   switch (sectionId) {
     case 'yourResponse': {
       const details = saved?.landlordResponse;
+      const decisionWithoutHearing =
+        getFormDataString(req, 'hearing', 'decisionWithoutHearing') ?? details?.decisionWithoutHearing;
+
       return {
         landlordResponse: {
           landlordPhoneNumber:
             getFormDataString(req, 'your-phone-number', 'landlordPhoneNumber') ?? details?.landlordPhoneNumber,
-        },
-      };
-    }
-    case 'hearing': {
-      const decisionWithoutHearing =
-        getFormDataString(req, 'hearing', 'decisionWithoutHearing') ?? saved?.landlordResponse?.decisionWithoutHearing;
 
-      const requestHearing = decisionWithoutHearing === 'No';
-
-      return {
-        landlordResponse: {
           decisionWithoutHearing,
-          decisionWithoutHearingReason: requestHearing
-            ? (getFormDataString(req, 'hearing', 'decisionWithoutHearing.decisionWithoutHearingReason') ??
-              saved?.landlordResponse?.decisionWithoutHearingReason)
-            : undefined,
+
+          decisionWithoutHearingReason:
+            decisionWithoutHearing === 'No'
+              ? (getFormDataString(req, 'hearing', 'decisionWithoutHearing.decisionWithoutHearingReason') ??
+                details?.decisionWithoutHearingReason)
+              : undefined,
         },
       };
     }

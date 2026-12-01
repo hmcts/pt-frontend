@@ -1,6 +1,6 @@
 import { flowConfig } from '../../flow.config';
 
-import { createFormStep, getFormDataString } from '@modules/steps';
+import { createFormStep, getFormData, getFormDataString } from '@modules/steps';
 import type { StepDefinition } from '@modules/steps/stepFormData.interface';
 import { PTCaseData } from '@services/ccd/ccdCase.interface';
 
@@ -19,6 +19,12 @@ export const step: StepDefinition = createFormStep({
     pageTitle: 'pageTitle',
     heading: 'heading',
     guidance: 'guidance',
+  },
+  beforeRedirect: req => {
+    const stepData = getFormData(req, stepName);
+    if (stepData.decisionWithoutHearing !== 'No') {
+      stepData['decisionWithoutHearing.decisionWithoutHearingReason'] = '';
+    }
   },
   fields: [
     {
