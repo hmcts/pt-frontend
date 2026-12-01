@@ -44,8 +44,9 @@ export const step: StepDefinition = createFormStep({
 });
 
 function isAnswered(ccdCase: PTCaseData | undefined): boolean {
-  if (ccdCase?.propertyDetails?.landlordRepairsDetails === undefined) {
+  const landlordRepairsDetails = ccdCase?.propertyDetails?.landlordRepairsDetails;
+  if (typeof landlordRepairsDetails !== 'string') {
     return false;
   }
-  return textAreaIsValidLength(ccdCase.propertyDetails.landlordRepairsDetails);
+  return textAreaIsValidLength(landlordRepairsDetails);
 }

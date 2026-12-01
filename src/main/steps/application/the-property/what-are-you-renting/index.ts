@@ -36,7 +36,7 @@ export const step: StepDefinition = createFormStep({
               type: 'textarea',
               maxLength: 500,
               required: false,
-              errorMessage: 'errors.textUpdatesPhoneNumber.required',
+              errorMessage: 'errors.roomOrRoomsDescription.required',
               translationKey: {
                 label: 'options.room.roomDescriptionLabel',
                 hint: 'options.room.roomDescriptionHint',

@@ -2,7 +2,6 @@ import { flowConfig } from '../../flow.config';
 
 import { createFormStep, getFormDataString } from '@modules/steps';
 import type { StepDefinition } from '@modules/steps/stepFormData.interface';
-import { PTCaseData } from '@services/ccd/ccdCase.interface';
 
 const journeyName = 'application';
 const stepName = 'floor-plan-of-property';
@@ -15,7 +14,6 @@ export const step: StepDefinition = createFormStep({
   flowConfig,
   customTemplate: `${__dirname}/floorPlanOfProperty.njk`,
   showCancelButton: false,
-  isAnswered: req => isAnswered(req.session.ccdCase),
   fields: [
     {
       name: 'propertyFloorPlanAvailable',
@@ -64,12 +62,3 @@ export const step: StepDefinition = createFormStep({
     };
   },
 });
-
-function isAnswered(ccdCase: PTCaseData | undefined): boolean {
-  const propertyDetails = ccdCase?.propertyDetails;
-
-  return (
-    propertyDetails?.propertyFloorPlanAvailable === 'Yes' ||
-    (propertyDetails?.propertyFloorPlanAvailable === 'No' && Boolean(propertyDetails?.floorPlanManualDetails))
-  );
-}
