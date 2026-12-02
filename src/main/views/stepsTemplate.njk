@@ -28,7 +28,8 @@
   })
   }}
   {% block serviceNavigation %}
-    {{ header(true) }}
+    {# if in future there are other non draft case journeys / urls, a list can be created and used with pagePath #}
+    {{ header(true, t('nonDraftStateServiceName') if '/landlord-response' in pagePath) }}
   {% endblock %}
 {% endblock %}
 
