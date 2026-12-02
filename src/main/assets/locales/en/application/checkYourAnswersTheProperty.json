@@ -128,7 +128,7 @@
       "empty": "Not Answered"
     },
     "anyTenantsMadePropertyRepairs": {
-      "label": "Have you or any past tenants made any changes or repairs to the property?",
+      "label": "Have you or any past tenants made any repairs or improvements to the property?",
       "changeHidden": "whether you or past tenants have made changes or repairs to the property",
       "options": {
         "yes": "Yes",
@@ -138,7 +138,7 @@
       }
     },
     "tenantsPropertyRepairsDetails": {
-      "label": "Describe the improvements and repair work",
+      "label": "Describe the repairs and improvements work",
       "changeHidden": "a description of the repairs or improvements"
     },
     "repairsEvidenceDocuments": {

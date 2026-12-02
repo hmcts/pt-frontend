@@ -128,7 +128,7 @@
       "empty": "cyNot Answered"
     },
     "anyTenantsMadePropertyRepairs": {
-      "label": "cyHave you or any past tenants made any changes or repairs to the property?",
+      "label": "cyHave you or any past tenants made any repairs or improvements to the property?",
       "changeHidden": "cywhether you or past tenants have made changes or repairs to the property",
       "options": {
         "yes": "cyYes",
@@ -138,7 +138,7 @@
       }
     },
     "tenantsPropertyRepairsDetails": {
-      "label": "cyDescribe the improvements and repair work",
+      "label": "cyDescribe the repairs and improvements work",
       "changeHidden": "cya description of the repairs or improvements"
     },
     "repairsEvidenceDocuments": {
