@@ -174,6 +174,7 @@ export interface CcdCaseData {
 
   landlordResponse?: {
     tenancyDetailsResponseEvidence?: CcdCollectionItem<CcdUploadedDocument>[];
+    propertyDetailsResponseEvidence?: CcdCollectionItem<CcdUploadedDocument>[];
     decisionWithoutHearing?: YesNoValue;
     decisionWithoutHearingReason?: string;
   };
@@ -354,26 +355,27 @@ export interface PropertyDetails {
   county?: string;
   postcode?: string;
   propertyType?: string;
-  propertyTypeRoomDescription?: string;
-  propertyTypeFlatFloor?: string;
-  propertyTypeOtherDescription?: string;
-  hasFloorPlanOfProperty?: string | boolean;
-  propertyLayoutDescription?: string;
+  rentingRoomDetails?: string;
+  rentingFlatDetails?: string;
+  otherMethodRentingDetails?: string;
+  propertyFloorPlanAvailable?: string | boolean;
+  floorPlanManualDetails?: string;
   indoorFeatures?: string;
   outsidePropertyDocuments?: PtCaseDocument[];
-  propertyIncludesOtherFacilities?: string | boolean;
-  propertyFacilitiesDescription?: string;
-  propertySharedWithLandlord?: string | boolean;
-  propertySharedWithLandlordDetails?: string;
+  otherFacilitiesAvailable?: string | boolean;
+  otherFacilitiesDetails?: string;
+  sharePropertyWithLandlord?: string | boolean;
+  sharePropertyWithLandlordDetails?: string;
   propertyRoomsDocuments?: PtCaseDocument[];
-  furnitureProvided?: string | boolean;
-  furnitureProvidedDetails?: string;
-  servicesProvided?: string | boolean;
-  servicesProvidedDetails?: string;
+  furnitureProvidedInTenancy?: string | boolean;
+  furnitureProvidedInTenancyDetails?: string;
+  additionalServicesProvidedInTenancy?: string | boolean;
+  additionalServicesProvidedInTenancyDetails?: string;
   landlordRepairsDetails?: string;
   tenantRepairsDetails?: string;
-  hasRepairsAndImprovements?: string | boolean;
-  floorPlanDocuments?: { url?: string }[];
+  anyTenantsMadePropertyRepairs?: string | boolean;
+  tenantsPropertyRepairsDetails?: string;
+  floorPlanDocuments?: PtCaseDocument[];
   repairsEvidenceDocuments?: { url?: string }[];
 }
 
@@ -453,7 +455,12 @@ export interface LandlordResponse {
   landlordPhoneNumber?: string;
   respondToTenantAnswersAboutTenancyDetails?: string;
   respondToTenantAnswersAboutTenancyDetailsDescription?: string;
+  respondToTenantAnswersAboutPropertyDetails?: string;
+  respondToTenantAnswersAboutPropertyDetailsDescription?: string;
+  agreeWithRentProposedByTenant?: string;
+  landlordProposedRentAmountAndReasons?: string;
   tenancyDetailsResponseEvidence?: PtCaseDocument[];
+  propertyDetailsResponseEvidence?: PtCaseDocument[];
   decisionWithoutHearing?: YesNoValue;
   decisionWithoutHearingReason?: string;
 }
