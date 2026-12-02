@@ -31,6 +31,8 @@ export function prepareLandlordResponseDataForSave(
       const proposedRentAnswer =
         getFormDataString(req, 'review-proposed-rent', 'agreeWithRentProposedByTenant') ??
         response?.agreeWithRentProposedByTenant;
+      const decisionWithoutHearing =
+        getFormDataString(req, 'hearing', 'decisionWithoutHearing') ?? response?.decisionWithoutHearing;
 
       return {
         landlordResponse: {
@@ -67,6 +69,12 @@ export function prepareLandlordResponseDataForSave(
             response?.landlordProposedRentAmountAndReasons,
             'No'
           ),
+          decisionWithoutHearing,
+          decisionWithoutHearingReason:
+            decisionWithoutHearing === 'No'
+              ? (getFormDataString(req, 'hearing', 'decisionWithoutHearing.decisionWithoutHearingReason') ??
+                response?.decisionWithoutHearingReason)
+              : undefined,
         },
       };
     }

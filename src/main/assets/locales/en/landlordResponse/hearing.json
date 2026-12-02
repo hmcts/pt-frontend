@@ -1,4 +1,25 @@
 {
-  "pageTitle": "Hearing (placeholder)",
-  "heading": "Hearing (placeholder)"
+  "pageTitle": "Hearing",
+  "heading": "Hearing",
+  "guidance": {
+    "paragraph1": "The tribunal will usually make its decision based on the documents and evidence provided by you and the tenant.",
+    "paragraph2": "You should only ask for a hearing if you have something to add to the documents and evidence you have provided.",
+    "paragraph3": "The tribunal will consider all documents and evidence and will decide if a hearing is needed."
+  },
+  "questionTitle": "Do you agree to the tribunal making a decision without a hearing?",
+  "options": {
+    "decisionWithoutHearingReason": {
+      "label": "Tell us why you think a hearing is needed"
+    }
+  },
+  "errors": {
+    "decisionWithoutHearing": {
+      "required": "Select whether you agree to the tribunal making a decision without a hearing"
+    },
+    "decisionWithoutHearingReason": {
+      "required": "Tell us why you think a hearing is needed",
+      "invalidMaxLength": "Tell us why you think a hearing is needed in 500 characters or less",
+      "invalidMinLength": "Tell us why you think a hearing is needed in 2 characters or more"
+    }
+  }
 }
