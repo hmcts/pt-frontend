@@ -8,8 +8,9 @@ import type { PTCaseData } from '@services/ccd/ccdCase.interface';
 const responseDescription = (
   answer: string | undefined,
   entered: string | undefined,
-  saved: string | undefined
-): string | undefined => (answer === 'Yes' ? (entered ?? saved) : '');
+  saved: string | undefined,
+  revealedBy = 'Yes'
+): string | undefined => (answer === revealedBy ? (entered ?? saved) : '');
 
 export function prepareLandlordResponseDataForSave(
   sectionId: string,
@@ -27,6 +28,9 @@ export function prepareLandlordResponseDataForSave(
       const propertyAnswer =
         getFormDataString(req, 'review-property-details', 'respondToTenantAnswersAboutPropertyDetails') ??
         response?.respondToTenantAnswersAboutPropertyDetails;
+      const proposedRentAnswer =
+        getFormDataString(req, 'review-proposed-rent', 'agreeWithRentProposedByTenant') ??
+        response?.agreeWithRentProposedByTenant;
 
       return {
         landlordResponse: {
@@ -51,6 +55,17 @@ export function prepareLandlordResponseDataForSave(
               'respondToTenantAnswersAboutPropertyDetails.respondToTenantAnswersAboutPropertyDetailsDescription'
             ),
             response?.respondToTenantAnswersAboutPropertyDetailsDescription
+          ),
+          agreeWithRentProposedByTenant: proposedRentAnswer,
+          landlordProposedRentAmountAndReasons: responseDescription(
+            proposedRentAnswer,
+            getFormDataString(
+              req,
+              'review-proposed-rent',
+              'agreeWithRentProposedByTenant.landlordProposedRentAmountAndReasons'
+            ),
+            response?.landlordProposedRentAmountAndReasons,
+            'No'
           ),
         },
       };
