@@ -21,6 +21,9 @@ export function prepareLandlordResponseDataForSave(
 
   switch (sectionId) {
     case 'yourResponse': {
+      const details = saved?.landlordResponse;
+      const decisionWithoutInspection =
+        getFormDataString(req, 'inspection', 'decisionWithoutInspection') ?? details?.decisionWithoutInspection;
       const response = saved?.landlordResponse;
       const tenancyAnswer =
         getFormDataString(req, 'review-tenancy-details', 'respondToTenantAnswersAboutTenancyDetails') ??
@@ -75,6 +78,13 @@ export function prepareLandlordResponseDataForSave(
             response?.landlordProposedRentAmountAndReasons,
             'No'
           ),
+          decisionWithoutInspection,
+
+          decisionWithoutInspectionReason:
+            decisionWithoutInspection === 'No'
+              ? (getFormDataString(req, 'inspection', 'decisionWithoutInspection.decisionWithoutInspectionReason') ??
+                details?.decisionWithoutInspectionReason)
+              : undefined,
         },
       };
     }
