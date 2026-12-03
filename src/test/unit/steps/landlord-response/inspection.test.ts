@@ -44,6 +44,15 @@ describe('landlord-response inspection step', () => {
     it('returns the error key when the reason is too short', () => {
       expect(validate('a'.repeat(MIN_LENGTH - 1))).toBe('errors.decisionWithoutInspectionReason.invalidMinLength');
     });
+
+    it('configures the label and hint translation keys for the inspection reason subField', () => {
+      const subField = capturedConfig.fields[0].options[1].subFields.decisionWithoutInspectionReason;
+
+      expect(subField.translationKey).toEqual({
+        label: 'options.decisionWithoutInspectionReason.label',
+        hint: 'options.decisionWithoutInspectionReason.hint',
+      });
+    });
   });
 
   describe('isAnswered', () => {
@@ -122,7 +131,7 @@ describe('landlord-response inspection step', () => {
         },
         {
           decisionWithoutInspection: 'Yes',
-          decisionWithoutInsReasonpection: 'Previously saved details',
+          decisionWithoutInspectionReason: 'Previously saved details',
         }
       );
 
