@@ -51,6 +51,7 @@ export const step: StepDefinition = createFormStep({
               errorMessage: 'errors.decisionWithoutInspectionReason.required',
               translationKey: {
                 label: 'options.decisionWithoutInspectionReason.label',
+                hint: 'options.decisionWithoutInspectionReason.hint',
               },
               validator: (value): boolean | string => {
                 if (value && String(value).length > 500) {
