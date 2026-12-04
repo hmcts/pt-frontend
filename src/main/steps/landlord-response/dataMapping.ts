@@ -15,10 +15,19 @@ export function prepareLandlordResponseDataForSave(
   switch (sectionId) {
     case 'yourResponse': {
       const details = saved?.landlordResponse;
+      const decisionWithoutInspection =
+        getFormDataString(req, 'inspection', 'decisionWithoutInspection') ?? details?.decisionWithoutInspection;
       return {
         landlordResponse: {
           landlordPhoneNumber:
             getFormDataString(req, 'your-phone-number', 'landlordPhoneNumber') ?? details?.landlordPhoneNumber,
+          decisionWithoutInspection,
+
+          decisionWithoutInspectionReason:
+            decisionWithoutInspection === 'No'
+              ? (getFormDataString(req, 'inspection', 'decisionWithoutInspection.decisionWithoutInspectionReason') ??
+                details?.decisionWithoutInspectionReason)
+              : undefined,
         },
       };
     }
