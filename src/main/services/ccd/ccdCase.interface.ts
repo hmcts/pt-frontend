@@ -174,6 +174,7 @@ export interface CcdCaseData {
 
   landlordResponse?: {
     tenancyDetailsResponseEvidence?: CcdCollectionItem<CcdUploadedDocument>[];
+    proposedRentResponseEvidence?: CcdCollectionItem<CcdUploadedDocument>[];
   };
 
   tenancyAgreementDetails?: {
