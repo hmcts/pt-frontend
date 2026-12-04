@@ -377,7 +377,7 @@ export interface PropertyDetails {
   tenantRepairsDetails?: string;
   anyTenantsMadePropertyRepairs?: string | boolean;
   tenantsPropertyRepairsDetails?: string;
-  floorPlanDocuments?: { url?: string }[];
+  floorPlanDocuments?: PtCaseDocument[];
   repairsEvidenceDocuments?: { url?: string }[];
 }
 
@@ -457,6 +457,8 @@ export interface LandlordResponse {
   landlordPhoneNumber?: string;
   respondToTenantAnswersAboutTenancyDetails?: string;
   respondToTenantAnswersAboutTenancyDetailsDescription?: string;
+  respondToTenantAnswersAboutPropertyDetails?: string;
+  respondToTenantAnswersAboutPropertyDetailsDescription?: string;
   tenancyDetailsResponseEvidence?: PtCaseDocument[];
 }
 
