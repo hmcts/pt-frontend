@@ -1,12 +1,13 @@
 import { textAreaIsValidLength } from '../../../utils/fieldValidators';
 import { flowConfig } from '../../flow.config';
 
-import { createFormStep } from '@modules/steps';
+import { createFormStep, getFormDataString } from '@modules/steps';
 import type { StepDefinition } from '@modules/steps/stepFormData.interface';
 import { PTCaseData } from '@services/ccd/ccdCase.interface';
 
 const journeyName = 'application';
 const stepName = 'what-repairs-landlord-responsibility';
+const fieldName = 'landlordRepairsDetails';
 
 export const step: StepDefinition = createFormStep({
   stepName,
@@ -33,11 +34,19 @@ export const step: StepDefinition = createFormStep({
       },
     },
   ],
+  getInitialFormData: req => {
+    const value = getFormDataString(req, stepName, fieldName) ?? req.session.ccdCase?.propertyDetails?.[fieldName];
+
+    return {
+      ...(value && { [fieldName]: value }),
+    };
+  },
 });
 
 function isAnswered(ccdCase: PTCaseData | undefined): boolean {
-  if (ccdCase?.propertyDetails?.landlordRepairsDetails === undefined) {
+  const landlordRepairsDetails = ccdCase?.propertyDetails?.landlordRepairsDetails;
+  if (typeof landlordRepairsDetails !== 'string') {
     return false;
   }
-  return textAreaIsValidLength(ccdCase.propertyDetails.landlordRepairsDetails);
+  return textAreaIsValidLength(landlordRepairsDetails);
 }
