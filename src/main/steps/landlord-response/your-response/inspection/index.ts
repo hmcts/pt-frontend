@@ -1,3 +1,4 @@
+import { textAreaIsValidLength } from '../../../utils/fieldValidators';
 import { flowConfig } from '../../flow.config';
 
 import { createFormStep, getFormData, getFormDataString } from '@modules/steps';
@@ -31,7 +32,7 @@ export const step: StepDefinition = createFormStep({
       name: 'decisionWithoutInspection',
       type: 'radio',
       required: true,
-      isPageHeading: true,
+      isPageHeading: false,
       legendClasses: 'govuk-fieldset__legend--m',
       translationKey: { label: 'questionTitle' },
       options: [
@@ -54,12 +55,14 @@ export const step: StepDefinition = createFormStep({
                 hint: 'options.decisionWithoutInspectionReason.hint',
               },
               validator: (value): boolean | string => {
-                if (value && String(value).length > 500) {
+                if (!textAreaIsValidLength(value as string)) {
                   return 'errors.decisionWithoutInspectionReason.invalidMaxLength';
                 }
+
                 if (value && String(value).length < 2) {
                   return 'errors.decisionWithoutInspectionReason.invalidMinLength';
                 }
+
                 return true;
               },
             },

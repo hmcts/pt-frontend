@@ -15,7 +15,7 @@
   },
   "errors": {
     "decisionWithoutInspection": {
-      "required": "cySelect whether you agree to the tribunal making a decision without an inspection."
+      "required": "cySelect whether you agree to the tribunal making a decision without an inspection"
     },
     "decisionWithoutInspectionReason": {
       "required": "cyTell us why you think an inspection is needed",
