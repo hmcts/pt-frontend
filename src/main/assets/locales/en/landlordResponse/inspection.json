@@ -15,7 +15,7 @@
   },
   "errors": {
     "decisionWithoutInspection": {
-      "required": "Select whether you agree to the tribunal making a decision without an inspection."
+      "required": "Select whether you agree to the tribunal making a decision without an inspection"
     },
     "decisionWithoutInspectionReason": {
       "required": "Tell us why you think an inspection is needed",
