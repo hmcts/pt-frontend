@@ -32,7 +32,7 @@ describe('upload-evidence-proposed-rent step', () => {
     mockedReadDocuments.mockResolvedValue([
       {
         id: 7,
-        documentType: 'evidenceSupportingResponseToProposedRent',
+        documentType: 'evidenceSupportingRespondentProposedRentAndReasons',
         document: {
           document_url: 'http://cdam/cases/documents/abc',
           document_binary_url: 'http://cdam/cases/documents/abc/binary',

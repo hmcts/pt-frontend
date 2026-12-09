@@ -109,7 +109,7 @@ export const DOCUMENT_FIELDS = {
     slice: 'landlordResponse',
     ptApiField: 'proposedRentResponseEvidence',
     ccdField: 'proposedRentResponseEvidence',
-    documentType: 'evidenceSupportingResponseToProposedRent',
+    documentType: 'evidenceSupportingRespondentProposedRentAndReasons',
     multiple: true,
     extraExtensions: { '.mp3': 100, '.mp4': 100 },
   },
