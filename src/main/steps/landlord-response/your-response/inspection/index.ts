@@ -23,7 +23,7 @@ export const step: StepDefinition = createFormStep({
   },
   fields: [
     {
-      name: 'decisionWithoutInspection',
+      name: 'agreeToDecisionWithoutInspection',
       type: 'radio',
       required: true,
       isPageHeading: false,
@@ -38,23 +38,23 @@ export const step: StepDefinition = createFormStep({
           value: 'No',
           translationKey: 'common:no',
           subFields: {
-            decisionWithoutInspectionReason: {
-              name: 'decisionWithoutInspectionReason',
+            noDecisionWithoutInspectionReason: {
+              name: 'noDecisionWithoutInspectionReason',
               type: 'character-count' as const,
               maxLength: 500,
               required: true,
-              errorMessage: 'errors.decisionWithoutInspectionReason.required',
+              errorMessage: 'errors.noDecisionWithoutInspectionReason.required',
               translationKey: {
-                label: 'options.decisionWithoutInspectionReason.label',
-                hint: 'options.decisionWithoutInspectionReason.hint',
+                label: 'options.noDecisionWithoutInspectionReason.label',
+                hint: 'options.noDecisionWithoutInspectionReason.hint',
               },
               validator: (value): boolean | string => {
                 if (!textAreaIsValidLength(value as string)) {
-                  return 'errors.decisionWithoutInspectionReason.invalidMaxLength';
+                  return 'errors.noDecisionWithoutInspectionReason.invalidMaxLength';
                 }
 
                 if (value && String(value).length < 2) {
-                  return 'errors.decisionWithoutInspectionReason.invalidMinLength';
+                  return 'errors.noDecisionWithoutInspectionReason.invalidMinLength';
                 }
 
                 return true;
@@ -67,31 +67,31 @@ export const step: StepDefinition = createFormStep({
   ],
   getInitialFormData: req => {
     const caseData: PTCaseData | undefined = req.session.ccdCase;
-    const decisionWithoutInspection: string | null | undefined =
-      getFormDataString(req, 'inspection', 'decisionWithoutInspection') ??
-      caseData?.landlordResponse?.decisionWithoutInspection;
-    const decisionWithoutInspectionReason: string | null | undefined =
-      getFormDataString(req, 'inspection', 'decisionWithoutInspection.decisionWithoutInspectionReason') ??
-      caseData?.landlordResponse?.decisionWithoutInspectionReason;
+    const agreeToDecisionWithoutInspection: string | null | undefined =
+      getFormDataString(req, 'inspection', 'agreeToDecisionWithoutInspection') ??
+      caseData?.landlordResponse?.agreeToDecisionWithoutInspection;
+    const noDecisionWithoutInspectionReason: string | null | undefined =
+      getFormDataString(req, 'inspection', 'agreeToDecisionWithoutInspection.noDecisionWithoutInspectionReason') ??
+      caseData?.landlordResponse?.noDecisionWithoutInspectionReason;
     return {
-      ...(decisionWithoutInspection && { decisionWithoutInspection }),
-      ...(decisionWithoutInspection === 'No' &&
-        decisionWithoutInspectionReason && {
-          'decisionWithoutInspection.decisionWithoutInspectionReason': decisionWithoutInspectionReason,
+      ...(agreeToDecisionWithoutInspection && { agreeToDecisionWithoutInspection }),
+      ...(agreeToDecisionWithoutInspection === 'No' &&
+        noDecisionWithoutInspectionReason && {
+          'agreeToDecisionWithoutInspection.noDecisionWithoutInspectionReason': noDecisionWithoutInspectionReason,
         }),
     };
   },
 });
 
 function isAnswered(ccdCase: PTCaseData | undefined): boolean {
-  const decisionWithoutInspection = ccdCase?.landlordResponse?.decisionWithoutInspection;
-  const reason = ccdCase?.landlordResponse?.decisionWithoutInspectionReason;
+  const agreeToDecisionWithoutInspection = ccdCase?.landlordResponse?.agreeToDecisionWithoutInspection;
+  const reason = ccdCase?.landlordResponse?.noDecisionWithoutInspectionReason;
 
-  if (decisionWithoutInspection === 'Yes') {
+  if (agreeToDecisionWithoutInspection === 'Yes') {
     return true;
   }
 
-  if (decisionWithoutInspection === 'No') {
+  if (agreeToDecisionWithoutInspection === 'No') {
     return Boolean(reason && reason.length >= 2 && reason.length <= 500);
   }
 

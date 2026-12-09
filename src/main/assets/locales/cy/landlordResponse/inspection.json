@@ -14,10 +14,10 @@
     }
   },
   "errors": {
-    "decisionWithoutInspection": {
+    "agreeToDecisionWithoutInspection": {
       "required": "cySelect whether you agree to the tribunal making a decision without an inspection"
     },
-    "decisionWithoutInspectionReason": {
+    "noDecisionWithoutInspectionReason": {
       "required": "cyTell us why you think an inspection is needed",
       "invalidMaxLength": "cyTell us why you think an inspection is needed in 500 characters or less",
       "invalidMinLength": "cyTell us why you think an inspection is needed in 2 characters or more"
