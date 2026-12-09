@@ -8,7 +8,7 @@
   },
   "questionTitle": "cyDo you agree to the tribunal making a decision without an inspection?",
   "options": {
-    "decisionWithoutInspectionReason": {
+    "noDecisionWithoutInspectionReason": {
       "label": "cyTell us why you think an inspection is needed",
       "hint": "cyFor example, if the condition or quality of the property is not shown properly in pictures - describe this in detail"
     }

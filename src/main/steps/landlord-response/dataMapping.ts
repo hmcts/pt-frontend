@@ -21,9 +21,6 @@ export function prepareLandlordResponseDataForSave(
 
   switch (sectionId) {
     case 'yourResponse': {
-      const details = saved?.landlordResponse;
-      const decisionWithoutInspection =
-        getFormDataString(req, 'inspection', 'decisionWithoutInspection') ?? details?.decisionWithoutInspection;
       const response = saved?.landlordResponse;
       const tenancyAnswer =
         getFormDataString(req, 'review-tenancy-details', 'respondToTenantAnswersAboutTenancyDetails') ??
@@ -36,6 +33,9 @@ export function prepareLandlordResponseDataForSave(
         response?.agreeWithRentProposedByTenant;
       const decisionWithoutHearing =
         getFormDataString(req, 'hearing', 'decisionWithoutHearing') ?? response?.decisionWithoutHearing;
+      const agreeToDecisionWithoutInspection =
+        getFormDataString(req, 'inspection', 'agreeToDecisionWithoutInspection') ??
+        response?.agreeToDecisionWithoutInspection;
 
       return {
         landlordResponse: {
@@ -78,12 +78,15 @@ export function prepareLandlordResponseDataForSave(
             response?.landlordProposedRentAmountAndReasons,
             'No'
           ),
-          decisionWithoutInspection,
+          agreeToDecisionWithoutInspection,
 
-          decisionWithoutInspectionReason:
-            decisionWithoutInspection === 'No'
-              ? (getFormDataString(req, 'inspection', 'decisionWithoutInspection.decisionWithoutInspectionReason') ??
-                details?.decisionWithoutInspectionReason)
+          noDecisionWithoutInspectionReason:
+            agreeToDecisionWithoutInspection === 'No'
+              ? (getFormDataString(
+                  req,
+                  'inspection',
+                  'agreeToDecisionWithoutInspection.noDecisionWithoutInspectionReason'
+                ) ?? response?.noDecisionWithoutInspectionReason)
               : undefined,
         },
       };
