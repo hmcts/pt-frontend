@@ -28,8 +28,9 @@ export function prepareLandlordResponseDataForSave(
         getFormDataString(req, 'review-property-details', 'respondToTenantAnswersAboutPropertyDetails') ??
         response?.respondToTenantAnswersAboutPropertyDetails;
 
-      const decisionWithoutInspection =
-        getFormDataString(req, 'inspection', 'decisionWithoutInspection') ?? response?.decisionWithoutInspection;
+      const agreeToDecisionWithoutInspection =
+        getFormDataString(req, 'inspection', 'agreeToDecisionWithoutInspection') ??
+        response?.agreeToDecisionWithoutInspection;
       return {
         landlordResponse: {
           landlordPhoneNumber:
@@ -54,12 +55,15 @@ export function prepareLandlordResponseDataForSave(
             ),
             response?.respondToTenantAnswersAboutPropertyDetailsDescription
           ),
-          decisionWithoutInspection,
+          agreeToDecisionWithoutInspection,
 
-          decisionWithoutInspectionReason:
-            decisionWithoutInspection === 'No'
-              ? (getFormDataString(req, 'inspection', 'decisionWithoutInspection.decisionWithoutInspectionReason') ??
-                response?.decisionWithoutInspectionReason)
+          noDecisionWithoutInspectionReason:
+            agreeToDecisionWithoutInspection === 'No'
+              ? (getFormDataString(
+                  req,
+                  'inspection',
+                  'agreeToDecisionWithoutInspection.noDecisionWithoutInspectionReason'
+                ) ?? response?.noDecisionWithoutInspectionReason)
               : undefined,
         },
       };

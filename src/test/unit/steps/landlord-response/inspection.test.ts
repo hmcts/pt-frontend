@@ -27,14 +27,14 @@ describe('landlord-response inspection step', () => {
 
   describe('reason validator', () => {
     const validate = (value: unknown): boolean | string =>
-      capturedConfig.fields[0].options[1].subFields.decisionWithoutInspectionReason.validator(value);
+      capturedConfig.fields[0].options[1].subFields.noDecisionWithoutInspectionReason.validator(value);
 
     it('accepts a reason up to the max limit', () => {
       expect(validate('a'.repeat(MAX_LENGTH))).toBe(true);
     });
 
     it('returns the error key when the reason is too long', () => {
-      expect(validate('a'.repeat(MAX_LENGTH + 1))).toBe('errors.decisionWithoutInspectionReason.invalidMaxLength');
+      expect(validate('a'.repeat(MAX_LENGTH + 1))).toBe('errors.noDecisionWithoutInspectionReason.invalidMaxLength');
     });
 
     it('accepts a reason down to the min limit', () => {
@@ -42,15 +42,15 @@ describe('landlord-response inspection step', () => {
     });
 
     it('returns the error key when the reason is too short', () => {
-      expect(validate('a'.repeat(MIN_LENGTH - 1))).toBe('errors.decisionWithoutInspectionReason.invalidMinLength');
+      expect(validate('a'.repeat(MIN_LENGTH - 1))).toBe('errors.noDecisionWithoutInspectionReason.invalidMinLength');
     });
 
     it('configures the label and hint translation keys for the inspection reason subField', () => {
-      const subField = capturedConfig.fields[0].options[1].subFields.decisionWithoutInspectionReason;
+      const subField = capturedConfig.fields[0].options[1].subFields.noDecisionWithoutInspectionReason;
 
       expect(subField.translationKey).toEqual({
-        label: 'options.decisionWithoutInspectionReason.label',
-        hint: 'options.decisionWithoutInspectionReason.hint',
+        label: 'options.noDecisionWithoutInspectionReason.label',
+        hint: 'options.noDecisionWithoutInspectionReason.hint',
       });
     });
   });
@@ -62,15 +62,15 @@ describe('landlord-response inspection step', () => {
     });
 
     it('is answered when the landlord selects Yes to a decision without an inspection', () => {
-      expect(capturedConfig.isAnswered(makeReq({}, { decisionWithoutInspection: 'Yes' }))).toBe(true);
+      expect(capturedConfig.isAnswered(makeReq({}, { agreeToDecisionWithoutInspection: 'Yes' }))).toBe(true);
     });
 
     it('is answered when the landlord selects No to a decision without an inspection, and provides a reason', () => {
       const req = makeReq(
         {},
         {
-          decisionWithoutInspection: 'No',
-          decisionWithoutInspectionReason: 'I have my reasons',
+          agreeToDecisionWithoutInspection: 'No',
+          noDecisionWithoutInspectionReason: 'I have my reasons',
         }
       );
 
@@ -78,15 +78,15 @@ describe('landlord-response inspection step', () => {
     });
 
     it('is not answered when the landlord selects No to a decision without an inspection, but provides no reason', () => {
-      expect(capturedConfig.isAnswered(makeReq({}, { decisionWithoutInspection: 'No' }))).toBe(false);
+      expect(capturedConfig.isAnswered(makeReq({}, { agreeToDecisionWithoutInspection: 'No' }))).toBe(false);
     });
 
     it('is not answered when the saved reason is longer than the limit', () => {
       const req = makeReq(
         {},
         {
-          decisionWithoutInspection: 'No',
-          decisionWithoutInspectionReason: 'a'.repeat(MAX_LENGTH + 1),
+          agreeToDecisionWithoutInspection: 'No',
+          noDecisionWithoutInspectionReason: 'a'.repeat(MAX_LENGTH + 1),
         }
       );
 
@@ -98,26 +98,26 @@ describe('landlord-response inspection step', () => {
     it('returns the answers from the form data', () => {
       const req = makeReq({
         inspection: {
-          decisionWithoutInspection: 'No',
-          'decisionWithoutInspection.decisionWithoutInspectionReason': 'My reasons',
+          agreeToDecisionWithoutInspection: 'No',
+          'agreeToDecisionWithoutInspection.noDecisionWithoutInspectionReason': 'My reasons',
         },
       });
 
       expect(capturedConfig.getInitialFormData(req)).toEqual({
-        decisionWithoutInspection: 'No',
-        'decisionWithoutInspection.decisionWithoutInspectionReason': 'My reasons',
+        agreeToDecisionWithoutInspection: 'No',
+        'agreeToDecisionWithoutInspection.noDecisionWithoutInspectionReason': 'My reasons',
       });
     });
 
     it('falls back to the saved case', () => {
       const req = makeReq(
         {},
-        { decisionWithoutInspection: 'No', decisionWithoutInspectionReason: 'Contest tenants application' }
+        { agreeToDecisionWithoutInspection: 'No', noDecisionWithoutInspectionReason: 'Contest tenants application' }
       );
 
       expect(capturedConfig.getInitialFormData(req)).toEqual({
-        decisionWithoutInspection: 'No',
-        'decisionWithoutInspection.decisionWithoutInspectionReason': 'Contest tenants application',
+        agreeToDecisionWithoutInspection: 'No',
+        'agreeToDecisionWithoutInspection.noDecisionWithoutInspectionReason': 'Contest tenants application',
       });
     });
 
@@ -125,19 +125,19 @@ describe('landlord-response inspection step', () => {
       const req = makeReq(
         {
           inspection: {
-            decisionWithoutInspection: 'No',
-            'decisionWithoutInspection.decisionWithoutInspectionReason': 'Updated reasons',
+            agreeToDecisionWithoutInspection: 'No',
+            'agreeToDecisionWithoutInspection.noDecisionWithoutInspectionReason': 'Updated reasons',
           },
         },
         {
-          decisionWithoutInspection: 'Yes',
-          decisionWithoutInspectionReason: 'Previously saved details',
+          agreeToDecisionWithoutInspection: 'Yes',
+          noDecisionWithoutInspectionReason: 'Previously saved details',
         }
       );
 
       expect(capturedConfig.getInitialFormData(req)).toEqual({
-        decisionWithoutInspection: 'No',
-        'decisionWithoutInspection.decisionWithoutInspectionReason': 'Updated reasons',
+        agreeToDecisionWithoutInspection: 'No',
+        'agreeToDecisionWithoutInspection.noDecisionWithoutInspectionReason': 'Updated reasons',
       });
     });
 
