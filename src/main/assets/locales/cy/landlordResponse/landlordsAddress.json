@@ -1,4 +1,50 @@
 {
-  "pageTitle": "cyLandlords address (placeholder)",
-  "heading": "cyLandlords address (placeholder)"
+  "pageTitle": "cyCheck the landlord's address",
+  "heading": "cyCheck the landlord's address",
+  "address": "cyLandlord's address given by the tenant",
+  "question": "cyHas the tenant provided the correct address for the landlord?",
+  "correctAddressHint": "<p class=\"govuk-hint\">cyEnter the landlord’s address</p>",
+  "labels": {
+    "addressLine1": "cyAddress line 1",
+    "addressLine2": "cyAddress line 2 (optional)",
+    "postTown": "cyTown or city",
+    "county": "cyCounty or region (optional)",
+    "postcode": "cyPostcode or area code (optional)",
+    "country": "cyCountry"
+  },
+  "hints": {
+    "postcode": "cyLeave blank if the address does not have one"
+  },
+  "errors": {
+    "landlordAddressCorrect": {
+      "required": "cySelect whether the tenant has provided the correct address for the landlord"
+    },
+    "addressLine1": {
+      "required": "cyEnter address line 1, typically the building and street",
+      "invalidMinLength": "cyAddress line 1 must be 2 characters or more",
+      "invalidMaxLength": "cyAddress line 1 must be 100 characters or less"
+    },
+    "addressLine2": {
+      "invalidMinLength": "cyAddress line 2 must be 2 characters or more",
+      "invalidMaxLength": "cyAddress line 2 must be 100 characters or less"
+    },
+    "postTown": {
+      "required": "cyEnter town or city",
+      "invalidMinLength": "cyTown or city must be 2 characters or more",
+      "invalidMaxLength": "cyTown or city must be 100 characters or less"
+    },
+    "county": {
+      "invalidMinLength": "cyCounty or region must be 2 characters or more",
+      "invalidMaxLength": "cyCounty or region must be 100 characters or less"
+    },
+    "postcode": {
+      "invalidMinLength": "cyPostcode or area code must be 2 characters or more",
+      "invalidMaxLength": "cyPostcode or area code must be 16 characters or less"
+    },
+    "country": {
+      "required": "cyEnter country",
+      "invalidMinLength": "cyCountry must be 2 characters or more",
+      "invalidMaxLength": "cyCountry must be 100 characters or less"
+    }
+  }
 }

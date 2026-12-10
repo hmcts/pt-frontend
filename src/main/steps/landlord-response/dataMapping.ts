@@ -27,6 +27,8 @@ export function prepareLandlordResponseDataForSave(
       const propertyAnswer =
         getFormDataString(req, 'review-property-details', 'respondToTenantAnswersAboutPropertyDetails') ??
         response?.respondToTenantAnswersAboutPropertyDetails;
+      const landlordAddressAnswer =
+        getFormDataString(req, 'landlords-address', 'landlordAddressCorrect') ?? response?.landlordAddressCorrect;
 
       return {
         landlordResponse: {
@@ -52,6 +54,30 @@ export function prepareLandlordResponseDataForSave(
             ),
             response?.respondToTenantAnswersAboutPropertyDetailsDescription
           ),
+          landlordAddressCorrect: landlordAddressAnswer,
+          landlordAddress:
+            landlordAddressAnswer === 'No'
+              ? {
+                  addressLine1:
+                    getFormDataString(req, 'landlords-address', 'landlordAddressCorrect.addressLine1') ??
+                    response?.landlordAddress?.addressLine1,
+                  addressLine2:
+                    getFormDataString(req, 'landlords-address', 'landlordAddressCorrect.addressLine2') ??
+                    response?.landlordAddress?.addressLine2,
+                  postTown:
+                    getFormDataString(req, 'landlords-address', 'landlordAddressCorrect.postTown') ??
+                    response?.landlordAddress?.postTown,
+                  county:
+                    getFormDataString(req, 'landlords-address', 'landlordAddressCorrect.county') ??
+                    response?.landlordAddress?.county,
+                  postcode:
+                    getFormDataString(req, 'landlords-address', 'landlordAddressCorrect.postcode') ??
+                    response?.landlordAddress?.postcode,
+                  country:
+                    getFormDataString(req, 'landlords-address', 'landlordAddressCorrect.country') ??
+                    response?.landlordAddress?.country,
+                }
+              : undefined,
         },
       };
     }
