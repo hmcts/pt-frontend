@@ -481,6 +481,8 @@ export interface LandlordResponse {
   respondToTenantAnswersAboutTenancyDetailsDescription?: string;
   respondToTenantAnswersAboutPropertyDetails?: string;
   respondToTenantAnswersAboutPropertyDetailsDescription?: string;
+  extraSupportRequired?: string;
+  extraSupportRequiredDetails?: string;
   agreeWithRentProposedByTenant?: string;
   landlordProposedRentAmountAndReasons?: string;
   tenancyDetailsResponseEvidence?: PtCaseDocument[];
