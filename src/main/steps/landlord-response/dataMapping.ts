@@ -34,6 +34,7 @@ export function prepareLandlordResponseDataForSave(
       const decisionWithoutHearing =
         getFormDataString(req, 'hearing', 'decisionWithoutHearing') ?? response?.decisionWithoutHearing;
 
+
       return {
         landlordResponse: {
           landlordPhoneNumber:
