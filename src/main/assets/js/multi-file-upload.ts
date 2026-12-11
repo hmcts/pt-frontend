@@ -116,7 +116,10 @@ const setInlineError = (container: HTMLElement, message: string): void => {
   const prefix = document.createElement('span');
   prefix.className = 'govuk-visually-hidden';
   prefix.textContent = container.dataset.errorPrefix ?? 'Error:';
-  error.replaceChildren(prefix, document.createTextNode(` ${message}`));
+  if (error.hasChildNodes()) {
+    error.append(document.createElement('br'));
+  }
+  error.append(prefix, document.createTextNode(` ${message}`));
 
   const describedBy = (input.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(Boolean);
   if (!describedBy.includes(errorId)) {
@@ -180,7 +183,7 @@ const showError = (container: UploadContainer, message: string): void => {
 
   const item = document.createElement('li');
   item.appendChild(link);
-  summary.querySelector('.govuk-error-summary__list')?.replaceChildren(item);
+  summary.querySelector('.govuk-error-summary__list')?.append(item);
   summary.hidden = false;
 
   setInlineError(container, message);
@@ -255,7 +258,6 @@ export const initMultiFileUpload = (): MultiFileUpload[] => {
       dropzoneHintText: container.dataset.dropFileText ?? 'or drop file',
       hooks: {
         exitHook: () => {
-          clearError(container);
           removeFailedRows(container);
         },
         errorHook: (_instance: unknown, _file: File, xhr: XMLHttpRequest) => {
