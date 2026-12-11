@@ -29,6 +29,8 @@ const PROPERTY = 'respondToTenantAnswersAboutPropertyDetails';
 const PROPERTY_DETAILS = 'respondToTenantAnswersAboutPropertyDetailsDescription';
 const RENT = 'agreeWithRentProposedByTenant';
 const RENT_DETAILS = 'landlordProposedRentAmountAndReasons';
+const EXTRA = 'extraSupportRequired';
+const EXTRA_DETAILS = 'extraSupportRequiredDetails';
 
 describe('prepareLandlordResponseDataForSave', () => {
   describe('yourResponse', () => {
@@ -82,6 +84,7 @@ describe('prepareLandlordResponseDataForSave', () => {
           [PROPERTY]: 'Yes',
           [PROPERTY_DETAILS]: 'Only two bedrooms',
           [RENT_DETAILS]: '',
+          [EXTRA_DETAILS]: '',
         },
       });
     });
@@ -101,6 +104,7 @@ describe('prepareLandlordResponseDataForSave', () => {
           [PROPERTY]: 'Yes',
           [PROPERTY_DETAILS]: 'Saved',
           [RENT_DETAILS]: '',
+          [EXTRA_DETAILS]: '',
         },
       });
     });
@@ -123,6 +127,7 @@ describe('prepareLandlordResponseDataForSave', () => {
           [PROPERTY]: undefined,
           [PROPERTY_DETAILS]: '',
           [RENT_DETAILS]: '',
+          [EXTRA_DETAILS]: '',
         },
       });
     });
@@ -153,6 +158,16 @@ describe('prepareLandlordResponseDataForSave', () => {
       expect(result.landlordResponse).toEqual(expect.objectContaining({ [RENT]: 'Yes', [RENT_DETAILS]: '' }));
     });
 
+    it('sends an empty extra support details when the answer changes to No', () => {
+      const req = reqWithAnswers(CASE_REF, {
+        'extra-support': { [EXTRA]: 'No', [`${EXTRA}.${EXTRA_DETAILS}`]: '' },
+      });
+      const saved = savedResponse({ [EXTRA]: 'Yes', [EXTRA_DETAILS]: 'Large print' });
+
+      const result = prepareLandlordResponseDataForSave('yourResponse', req, saved);
+      expect(result.landlordResponse).toEqual(expect.objectContaining({ [EXTRA]: 'No', [EXTRA_DETAILS]: '' }));
+    });
+
     it('does not use saved answers from a different case', () => {
       const other = {
         caseReference: '9999888877776666',
@@ -166,6 +181,7 @@ describe('prepareLandlordResponseDataForSave', () => {
           [PROPERTY]: undefined,
           [PROPERTY_DETAILS]: '',
           [RENT_DETAILS]: '',
+          [EXTRA_DETAILS]: '',
         },
       });
     });
