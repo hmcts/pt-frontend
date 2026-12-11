@@ -49,7 +49,7 @@
     "documentUpload": {
       "wrongFileType": "cy The selected file must be a {{ fileTypes }}",
       "fileTooLarge": "cy The selected file must be smaller than {{ maxFileSize }}MB",
-      "totalTooLarge": "cy Total upload size must not exceed {{ maxTotalFileSize }}MB",
+      "totalTooLarge": "cy The files you have selected must be smaller than {{ maxTotalFileSize }}MB in total",
       "fileEmpty": "cy The selected file is empty",
       "passwordProtected": "cy The selected file is password protected",
       "filenameTooLong": "cy The selected file name must be 255 characters or fewer",
