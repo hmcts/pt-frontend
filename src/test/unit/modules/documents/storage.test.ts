@@ -18,6 +18,8 @@ const mockedGetPtApi = getPtApi as jest.MockedFunction<typeof getPtApi>;
 const CASE_REFERENCE = '1234123412341234';
 
 const req = () => ({ params: { caseReference: CASE_REFERENCE }, session: { user: {} } }) as unknown as Request;
+const reqWithSession = (session: Record<string, unknown>) =>
+  ({ params: { caseReference: CASE_REFERENCE }, session }) as unknown as Request;
 
 const ptApiDocument = (name: string) => ({
   url: `http://cdam/cases/documents/${name}`,
@@ -188,6 +190,35 @@ describe('document storage', () => {
       expect(getEventTrigger).toHaveBeenCalledWith(CASE_REFERENCE, 'respondent-delete-document');
       expect(triggerEvent.mock.calls[0][2]).toBe('respondent-delete-document');
       expect(triggerEvent.mock.calls[0][1]).toEqual({ documentIdToDelete: '42' });
+    });
+
+    test('drops a deleted document from the cached case and saved step answers, keeping the rest', async () => {
+      const cachedCase = {
+        caseReference: CASE_REFERENCE,
+        rentDetails: { suggestedMarketRentEvidence: [{ id: 42 }, { id: 7 }] },
+      };
+      const stepData = { documents: [{ id: 42 }, { id: 7 }] };
+      const session = {
+        user: {},
+        ccdCase: cachedCase,
+        formData: { [CASE_REFERENCE]: { 'upload-evidence-proposed-market-rent': stepData } },
+      };
+
+      await deleteDocumentById(reqWithSession(session), 'suggestedMarketRentEvidence', 42);
+
+      expect(cachedCase.rentDetails.suggestedMarketRentEvidence).toEqual([{ id: 7 }]);
+      expect(stepData.documents).toEqual([{ id: 7 }]);
+    });
+
+    test('clears a deleted single document from the cached case', async () => {
+      const cachedCase = {
+        caseReference: CASE_REFERENCE,
+        tenancyAgreementDetails: { tenancyAgreementDocument: { id: 42 } as { id: number } | null },
+      };
+
+      await deleteDocumentById(reqWithSession({ user: {}, ccdCase: cachedCase }), 'tenancyAgreementDocument', 42);
+
+      expect(cachedCase.tenancyAgreementDetails.tenancyAgreementDocument).toBeNull();
     });
 
     test('rejects a delete for an unknown document field', async () => {
