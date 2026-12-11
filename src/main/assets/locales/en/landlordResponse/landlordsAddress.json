@@ -1,4 +1,50 @@
 {
-  "pageTitle": "Landlords address (placeholder)",
-  "heading": "Landlords address (placeholder)"
+  "pageTitle": "Check the landlord's address",
+  "heading": "Check the landlord's address",
+  "address": "Landlord's address given by the tenant",
+  "question": "Has the tenant provided the correct address for the landlord?",
+  "correctAddressHint": "<p class=\"govuk-hint\">Enter the landlord’s address</p>",
+  "labels": {
+    "addressLine1": "Address line 1",
+    "addressLine2": "Address line 2 (optional)",
+    "postTown": "Town or city",
+    "county": "County or region (optional)",
+    "postcode": "Postcode or area code (optional)",
+    "country": "Country"
+  },
+  "hints": {
+    "postcode": "Leave blank if the address does not have one"
+  },
+  "errors": {
+    "landlordAddressCorrect": {
+      "required": "Select whether the tenant has provided the correct address for the landlord"
+    },
+    "addressLine1": {
+      "required": "Enter address line 1, typically the building and street",
+      "invalidMinLength": "Address line 1 must be 2 characters or more",
+      "invalidMaxLength": "Address line 1 must be 100 characters or less"
+    },
+    "addressLine2": {
+      "invalidMinLength": "Address line 2 must be 2 characters or more",
+      "invalidMaxLength": "Address line 2 must be 100 characters or less"
+    },
+    "postTown": {
+      "required": "Enter town or city",
+      "invalidMinLength": "Town or city must be 2 characters or more",
+      "invalidMaxLength": "Town or city must be 100 characters or less"
+    },
+    "county": {
+      "invalidMinLength": "County or region must be 2 characters or more",
+      "invalidMaxLength": "County or region must be 100 characters or less"
+    },
+    "postcode": {
+      "invalidMinLength": "Postcode or area code must be 2 characters or more",
+      "invalidMaxLength": "Postcode or area code must be 16 characters or less"
+    },
+    "country": {
+      "required": "Enter country",
+      "invalidMinLength": "Country must be 2 characters or more",
+      "invalidMaxLength": "Country must be 100 characters or less"
+    }
+  }
 }

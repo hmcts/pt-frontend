@@ -173,6 +173,8 @@ export interface CcdCaseData {
   };
 
   landlordResponse?: {
+    landlordAddressCorrect?: YesNoValue;
+    landlordAddress?: LandlordResponseLandlordAddress;
     tenancyDetailsResponseEvidence?: CcdCollectionItem<CcdUploadedDocument>[];
     propertyDetailsResponseEvidence?: CcdCollectionItem<CcdUploadedDocument>[];
     decisionWithoutHearing?: YesNoValue;
@@ -475,6 +477,8 @@ export interface HelpWithFeesDetails {
 
 export interface LandlordResponse {
   propertyAddress?: LandlordResponsePropertyAddress;
+  landlordAddressCorrect?: YesNoValue;
+  landlordAddress?: LandlordResponseLandlordAddress;
   servedNoticeProposingNewRent?: YesNoValue;
   landlordPhoneNumber?: string;
   respondToTenantAnswersAboutTenancyDetails?: string;
@@ -496,4 +500,13 @@ export interface LandlordResponsePropertyAddress {
   postTown?: string;
   county?: string;
   postcode?: string;
+}
+
+export interface LandlordResponseLandlordAddress {
+  addressLine1?: string;
+  addressLine2?: string;
+  postTown?: string;
+  county?: string;
+  postcode?: string;
+  country?: string;
 }
