@@ -1,4 +1,43 @@
 {
-  "pageTitle": "Review proposed rent(placeholder)",
-  "heading": "Review proposed rent(placeholder)"
+  "pageTitle": "Review proposed rent",
+  "relatedContent": {
+    "heading": "Related content",
+    "viewTenantsApplication": "View the tenant's full application (opens in new tab)"
+  },
+  "proposedRent": {
+    "title": "Tenant's proposed rent",
+    "rows": {
+      "proposedRent": {
+        "weekly": "Weekly rent proposed by the tenant",
+        "fortnightly": "Fortnightly rent proposed by the tenant",
+        "monthly": "Monthly rent proposed by the tenant",
+        "yearly": "Yearly rent proposed by the tenant",
+        "other": "Rent proposed by the tenant"
+      },
+      "reasons": "Reasons for the proposed rent provided by the tenant",
+      "evidence": "Supporting evidence provided by the tenant",
+      "anythingElse": "Anything else the tenant wants the tribunal to consider"
+    }
+  },
+  "ifYouAgree": {
+    "heading": "What to do if you agree with the tenant's proposed rent",
+    "contactTenant": "If you agree with the tenant's proposed rent, contact them to confirm the agreement.",
+    "stillSubmit": "You should still complete and submit this response to tell the tribunal that you agree.",
+    "tribunalSends": "The tribunal will send your response to the tenant. If you and the tenant agree a rent, the tenant can ask the tribunal to withdraw their application.",
+    "doesNotWithdraw": "Submitting your response does not withdraw their application."
+  },
+  "questionTitle": "Do you agree with the rent proposed by the tenant?",
+  "details": {
+    "label": "Tell us how much you want to charge and your reasons for this amount",
+    "hint": "You can upload any supporting documents and evidence next"
+  },
+  "errors": {
+    "agreeWithRentProposedByTenant": {
+      "required": "Select whether you agree with the rent proposed by the tenant"
+    },
+    "landlordProposedRentAmountAndReasons": {
+      "required": "Tell us how much you want to charge and your reasons for this amount",
+      "invalid": "Tell us how much you want to charge and your reasons for this amount in 500 characters or less"
+    }
+  }
 }

@@ -29,5 +29,8 @@ export const flowConfig: JourneyFlowConfig = {
       showCondition: (req: Request) =>
         getFormData(req, 'review-property-details').respondToTenantAnswersAboutPropertyDetails === 'Yes',
     },
+    'upload-evidence-proposed-rent': {
+      showCondition: (req: Request) => getFormData(req, 'review-proposed-rent').agreeWithRentProposedByTenant === 'No',
+    },
   } satisfies Partial<Record<LandlordResponseStepName, StepConfig>>,
 };
