@@ -256,7 +256,7 @@ export interface StartCallbackData {
  * Case data payload returned from PT API get case(s) calls
  * To reflect ApplicationDto in pt-api
  * */
-export interface PTCaseData extends LandlordDetails, PropertyDetails, LettingAgentDetails, HelpWithFeesDetails {
+export interface PTCaseData extends PropertyDetails, LettingAgentDetails, HelpWithFeesDetails {
   caseReference: bigint;
   createdDate: string;
   submittedOn?: string;
@@ -272,6 +272,7 @@ export interface PTCaseData extends LandlordDetails, PropertyDetails, LettingAge
 
   applicantContactPreferences?: ContactPreferences;
   tenantDetails?: TenantDetails;
+  landlordDetails?: LandlordDetails;
   rentDetails?: RentDetails;
   propertyDetails?: PropertyDetails;
   tenancyAgreementDetails?: TenancyAgreementDetails;
@@ -317,6 +318,24 @@ export interface LettingAgentDetails {
 }
 
 export interface LandlordDetails {
+  landlord?: Party;
+  hasRepresentative?: string;
+  representative?: Party;
+}
+
+export interface Party {
+  firstName?: string;
+  lastName?: string;
+  organisationName?: string;
+  emailAddress?: string;
+  phoneNumber?: string;
+  pcqId?: UUID;
+  addressLine1?: string;
+  addressLine2?: string;
+  postTown?: string;
+  county?: string;
+  postcode?: string;
+  country?: string;
   landlordIndividualOrOrganisation?: string;
   landlordEmailAddress?: string;
   landlordAddressLine1?: string;
