@@ -5,6 +5,13 @@ import { caseForThisRequest } from '../utils/dataMappingHelpers';
 import { getFormDataString } from '@modules/steps';
 import type { PTCaseData } from '@services/ccd/ccdCase.interface';
 
+const responseDescription = (
+  answer: string | undefined,
+  entered: string | undefined,
+  saved: string | undefined,
+  revealedBy = 'Yes'
+): string | undefined => (answer === revealedBy ? (entered ?? saved) : '');
+
 export function prepareLandlordResponseDataForSave(
   sectionId: string,
   req: Request,
@@ -14,22 +21,60 @@ export function prepareLandlordResponseDataForSave(
 
   switch (sectionId) {
     case 'yourResponse': {
-      const details = saved?.landlordResponse;
+      const response = saved?.landlordResponse;
+      const tenancyAnswer =
+        getFormDataString(req, 'review-tenancy-details', 'respondToTenantAnswersAboutTenancyDetails') ??
+        response?.respondToTenantAnswersAboutTenancyDetails;
+      const propertyAnswer =
+        getFormDataString(req, 'review-property-details', 'respondToTenantAnswersAboutPropertyDetails') ??
+        response?.respondToTenantAnswersAboutPropertyDetails;
+      const proposedRentAnswer =
+        getFormDataString(req, 'review-proposed-rent', 'agreeWithRentProposedByTenant') ??
+        response?.agreeWithRentProposedByTenant;
       const decisionWithoutHearing =
-        getFormDataString(req, 'hearing', 'decisionWithoutHearing') ?? details?.decisionWithoutHearing;
+        getFormDataString(req, 'hearing', 'decisionWithoutHearing') ?? response?.decisionWithoutHearing;
 
       return {
         landlordResponse: {
           landlordPhoneNumber:
-            getFormDataString(req, 'your-phone-number', 'landlordPhoneNumber') ?? details?.landlordPhoneNumber,
-
+            getFormDataString(req, 'your-phone-number', 'landlordPhoneNumber') ?? response?.landlordPhoneNumber,
           decisionWithoutHearing,
-
           decisionWithoutHearingReason:
             decisionWithoutHearing === 'No'
               ? (getFormDataString(req, 'hearing', 'decisionWithoutHearing.decisionWithoutHearingReason') ??
-                details?.decisionWithoutHearingReason)
+                response?.decisionWithoutHearingReason)
               : undefined,
+          respondToTenantAnswersAboutTenancyDetails: tenancyAnswer,
+          respondToTenantAnswersAboutTenancyDetailsDescription: responseDescription(
+            tenancyAnswer,
+            getFormDataString(
+              req,
+              'review-tenancy-details',
+              'respondToTenantAnswersAboutTenancyDetails.respondToTenantAnswersAboutTenancyDetailsDescription'
+            ),
+            response?.respondToTenantAnswersAboutTenancyDetailsDescription
+          ),
+          respondToTenantAnswersAboutPropertyDetails: propertyAnswer,
+          respondToTenantAnswersAboutPropertyDetailsDescription: responseDescription(
+            propertyAnswer,
+            getFormDataString(
+              req,
+              'review-property-details',
+              'respondToTenantAnswersAboutPropertyDetails.respondToTenantAnswersAboutPropertyDetailsDescription'
+            ),
+            response?.respondToTenantAnswersAboutPropertyDetailsDescription
+          ),
+          agreeWithRentProposedByTenant: proposedRentAnswer,
+          landlordProposedRentAmountAndReasons: responseDescription(
+            proposedRentAnswer,
+            getFormDataString(
+              req,
+              'review-proposed-rent',
+              'agreeWithRentProposedByTenant.landlordProposedRentAmountAndReasons'
+            ),
+            response?.landlordProposedRentAmountAndReasons,
+            'No'
+          ),
         },
       };
     }
