@@ -1,4 +1,26 @@
 {
-  "pageTitle": "Inspection (placeholder)",
-  "heading": "Inspection (placeholder)"
+  "pageTitle": "Inspection",
+  "heading": "Inspection",
+  "guidance": {
+    "paragraph1": "The tribunal will usually make its decision based on the documents and evidence provided by you and the tenant.",
+    "paragraph2": "Only ask for an inspection if you think there are reasons that your photos and evidence cannot show.",
+    "paragraph3": "The tribunal will decide if an inspection is needed."
+  },
+  "questionTitle": "Do you agree to the tribunal making a decision without an inspection?",
+  "options": {
+    "noDecisionWithoutInspectionReason": {
+      "label": "Tell us why you think an inspection is needed",
+      "hint": "For example, if the condition or quality of the property is not shown properly in pictures - describe this in detail"
+    }
+  },
+  "errors": {
+    "agreeToDecisionWithoutInspection": {
+      "required": "Select whether you agree to the tribunal making a decision without an inspection"
+    },
+    "noDecisionWithoutInspectionReason": {
+      "required": "Tell us why you think an inspection is needed",
+      "invalidMaxLength": "Tell us why you think an inspection is needed in 500 characters or less",
+      "invalidMinLength": "Tell us why you think an inspection is needed in 2 characters or more"
+    }
+  }
 }
