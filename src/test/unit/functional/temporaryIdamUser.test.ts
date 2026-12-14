@@ -29,7 +29,6 @@ describe('temporary IDAM citizen', () => {
     });
 
     const created = await createTemporaryCitizen({
-      permanentEmail: 'pt-citizen@test.com',
       password: 'secret-password',
       clientSecret: 'client-secret',
     });
@@ -40,11 +39,12 @@ describe('temporary IDAM citizen', () => {
     const tokenCall = fetchMock.mock.calls[0];
     expect(tokenCall[0]).toBe('https://idam-api.aat.platform.hmcts.net/o/token');
     const tokenBody = tokenCall[1]?.body as URLSearchParams;
-    expect(tokenBody.get('grant_type')).toBe('password');
+    expect(tokenBody.get('grant_type')).toBe('client_credentials');
     expect(tokenBody.get('client_id')).toBe('pt-frontend');
     expect(tokenBody.get('client_secret')).toBe('client-secret');
-    expect(tokenBody.get('username')).toBe('pt-citizen@test.com');
-    expect(tokenBody.get('password')).toBe('secret-password');
+    expect(tokenBody.get('scope')).toBe('profile roles');
+    expect(tokenBody.has('username')).toBe(false);
+    expect(tokenBody.has('password')).toBe(false);
 
     const createCall = fetchMock.mock.calls[1];
     expect(createCall[0]).toBe('https://idam-testing-support-api.aat.platform.hmcts.net/test/idam/users');
