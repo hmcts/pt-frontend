@@ -14,6 +14,7 @@
       "floorPlanDocuments": "cyUpload a floor plan of the property",
       "indoorFeatures": "cyTell us about the property's indoor features",
       "otherFacilitiesAvailable": "cyDoes the tenancy include any other facilities?",
+      "otherFacilitiesDetails": "cyWhat other facilities does your tenancy include?",
       "sharePropertyWithLandlord": "cyDo you share the property with your landlord?",
       "outsidePropertyDocuments": "cyUpload a photo of the outside of the property (optional)",
       "propertyRoomsDocuments": "cyUpload a photo of each room at your property (optional)",

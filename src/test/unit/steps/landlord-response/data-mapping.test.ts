@@ -27,6 +27,8 @@ const TENANCY = 'respondToTenantAnswersAboutTenancyDetails';
 const TENANCY_DETAILS = 'respondToTenantAnswersAboutTenancyDetailsDescription';
 const PROPERTY = 'respondToTenantAnswersAboutPropertyDetails';
 const PROPERTY_DETAILS = 'respondToTenantAnswersAboutPropertyDetailsDescription';
+const RENT = 'agreeWithRentProposedByTenant';
+const RENT_DETAILS = 'landlordProposedRentAmountAndReasons';
 
 describe('prepareLandlordResponseDataForSave', () => {
   describe('yourResponse', () => {
@@ -79,6 +81,7 @@ describe('prepareLandlordResponseDataForSave', () => {
           [TENANCY_DETAILS]: 'Wrong start date',
           [PROPERTY]: 'Yes',
           [PROPERTY_DETAILS]: 'Only two bedrooms',
+          [RENT_DETAILS]: '',
         },
       });
     });
@@ -92,7 +95,13 @@ describe('prepareLandlordResponseDataForSave', () => {
       });
 
       expect(prepareLandlordResponseDataForSave('yourResponse', reqWithAnswers(), saved)).toEqual({
-        landlordResponse: { [TENANCY]: 'No', [TENANCY_DETAILS]: '', [PROPERTY]: 'Yes', [PROPERTY_DETAILS]: 'Saved' },
+        landlordResponse: {
+          [TENANCY]: 'No',
+          [TENANCY_DETAILS]: '',
+          [PROPERTY]: 'Yes',
+          [PROPERTY_DETAILS]: 'Saved',
+          [RENT_DETAILS]: '',
+        },
       });
     });
 
@@ -113,8 +122,35 @@ describe('prepareLandlordResponseDataForSave', () => {
           [TENANCY_DETAILS]: '',
           [PROPERTY]: undefined,
           [PROPERTY_DETAILS]: '',
+          [RENT_DETAILS]: '',
         },
       });
+    });
+
+    it('sends the proposed rent and reasons when the landlord does not agree', () => {
+      const req = reqWithAnswers(CASE_REF, {
+        'review-proposed-rent': { [RENT]: 'No', [`${RENT}.${RENT_DETAILS}`]: '950 a month' },
+      });
+
+      const result = prepareLandlordResponseDataForSave('yourResponse', req, savedResponse({}));
+      expect(result.landlordResponse).toEqual(expect.objectContaining({ [RENT]: 'No', [RENT_DETAILS]: '950 a month' }));
+    });
+
+    it('falls back to the saved proposed rent and reasons for a No', () => {
+      const saved = savedResponse({ [RENT]: 'No', [RENT_DETAILS]: 'Saved reasons' });
+
+      const result = prepareLandlordResponseDataForSave('yourResponse', reqWithAnswers(), saved);
+      expect(result.landlordResponse).toEqual(
+        expect.objectContaining({ [RENT]: 'No', [RENT_DETAILS]: 'Saved reasons' })
+      );
+    });
+
+    it('sends empty reasons when the landlord agrees so the saved reasons are cleared', () => {
+      const req = reqWithAnswers(CASE_REF, { 'review-proposed-rent': { [RENT]: 'Yes' } });
+      const saved = savedResponse({ [RENT]: 'No', [RENT_DETAILS]: 'Old reasons' });
+
+      const result = prepareLandlordResponseDataForSave('yourResponse', req, saved);
+      expect(result.landlordResponse).toEqual(expect.objectContaining({ [RENT]: 'Yes', [RENT_DETAILS]: '' }));
     });
 
     it('does not use saved answers from a different case', () => {
@@ -129,6 +165,7 @@ describe('prepareLandlordResponseDataForSave', () => {
           [TENANCY_DETAILS]: '',
           [PROPERTY]: undefined,
           [PROPERTY_DETAILS]: '',
+          [RENT_DETAILS]: '',
         },
       });
     });

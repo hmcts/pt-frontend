@@ -1,4 +1,43 @@
 {
-  "pageTitle": "cyReview proposed rent(placeholder)",
-  "heading": "cyReview proposed rent(placeholder)"
+  "pageTitle": "cyReview proposed rent",
+  "relatedContent": {
+    "heading": "cyRelated content",
+    "viewTenantsApplication": "cyView the tenant's full application (opens in new tab)"
+  },
+  "proposedRent": {
+    "title": "cyTenant's proposed rent",
+    "rows": {
+      "proposedRent": {
+        "weekly": "cyWeekly rent proposed by the tenant",
+        "fortnightly": "cyFortnightly rent proposed by the tenant",
+        "monthly": "cyMonthly rent proposed by the tenant",
+        "yearly": "cyYearly rent proposed by the tenant",
+        "other": "cyRent proposed by the tenant"
+      },
+      "reasons": "cyReasons for the proposed rent provided by the tenant",
+      "evidence": "cySupporting evidence provided by the tenant",
+      "anythingElse": "cyAnything else the tenant wants the tribunal to consider"
+    }
+  },
+  "ifYouAgree": {
+    "heading": "cyWhat to do if you agree with the tenant's proposed rent",
+    "contactTenant": "cyIf you agree with the tenant's proposed rent, contact them to confirm the agreement.",
+    "stillSubmit": "cyYou should still complete and submit this response to tell the tribunal that you agree.",
+    "tribunalSends": "cyThe tribunal will send your response to the tenant. If you and the tenant agree a rent, the tenant can ask the tribunal to withdraw their application.",
+    "doesNotWithdraw": "cySubmitting your response does not withdraw their application."
+  },
+  "questionTitle": "cyDo you agree with the rent proposed by the tenant?",
+  "details": {
+    "label": "cyTell us how much you want to charge and your reasons for this amount",
+    "hint": "cyYou can upload any supporting documents and evidence next"
+  },
+  "errors": {
+    "agreeWithRentProposedByTenant": {
+      "required": "cySelect whether you agree with the rent proposed by the tenant"
+    },
+    "landlordProposedRentAmountAndReasons": {
+      "required": "cyTell us how much you want to charge and your reasons for this amount",
+      "invalid": "cyTell us how much you want to charge and your reasons for this amount in 500 characters or less"
+    }
+  }
 }
