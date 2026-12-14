@@ -175,6 +175,8 @@ export interface CcdCaseData {
   landlordResponse?: {
     tenancyDetailsResponseEvidence?: CcdCollectionItem<CcdUploadedDocument>[];
     propertyDetailsResponseEvidence?: CcdCollectionItem<CcdUploadedDocument>[];
+    decisionWithoutHearing?: YesNoValue;
+    decisionWithoutHearingReason?: string;
   };
 
   tenancyAgreementDetails?: {
@@ -479,8 +481,12 @@ export interface LandlordResponse {
   respondToTenantAnswersAboutTenancyDetailsDescription?: string;
   respondToTenantAnswersAboutPropertyDetails?: string;
   respondToTenantAnswersAboutPropertyDetailsDescription?: string;
+  agreeWithRentProposedByTenant?: string;
+  landlordProposedRentAmountAndReasons?: string;
   tenancyDetailsResponseEvidence?: PtCaseDocument[];
   propertyDetailsResponseEvidence?: PtCaseDocument[];
+  decisionWithoutHearing?: YesNoValue;
+  decisionWithoutHearingReason?: string;
 }
 
 export interface LandlordResponsePropertyAddress {
