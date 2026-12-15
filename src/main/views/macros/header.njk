@@ -1,6 +1,6 @@
 {% from "govuk/components/service-navigation/macro.njk" import govukServiceNavigation %}
 
-{% macro header(showLogoutLink) %}
+{% macro header(showLogoutLink, serviceName) %}
   <header role="banner">
     {% if showLogoutLink %}
       {% set navigationEnd %}
@@ -13,7 +13,7 @@
     {% endif %}
 
     {{ govukServiceNavigation({
-      serviceName: t('serviceName'),
+      serviceName: serviceName or t('serviceName'),
       serviceUrl: "/",
       navigation: [],
       classes: 'pt-navigation',
