@@ -21,8 +21,10 @@ describe('landlord-response landlords-address step', () => {
       session: { formData: { [CASE_REF]: { [STEP_NAME]: stepData } }, ccdCase },
     }) as unknown as Request;
 
-  const isAnswered = (landlordAddress?: Record<string, unknown>, landlordAddressCorrect?: string): boolean =>
-    capturedConfig.isAnswered(makeReq({}, { landlordResponse: { landlordAddressCorrect, landlordAddress } }));
+  const isAnswered = (landlord?: Record<string, unknown>, landlordAddressCorrect?: string): boolean =>
+    capturedConfig.isAnswered(
+      makeReq({}, { landlordResponse: { landlordAddressCorrect }, landlordDetails: { landlord } })
+    );
 
   describe('extendGetContent', () => {
     it('shows landlordaddress, skipping blank lines', () => {
@@ -176,7 +178,9 @@ describe('landlord-response landlords-address step', () => {
             {
               landlordResponse: {
                 landlordAddressCorrect: 'No',
-                landlordAddress: {
+              },
+              landlordDetails: {
+                landlord: {
                   addressLine1: '1 Main Street',
                   addressLine2: 'Flat 2',
                   postTown: 'London',
