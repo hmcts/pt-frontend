@@ -196,6 +196,12 @@ export interface CcdCaseData {
     extraSupportRequired?: YesNoValue;
     extraSupportRequiredDetails?: string;
   };
+
+  helpWithFeesDetails?: {
+    needHelpWithFees?: YesNoValue;
+    appliedForHelpWithFees?: YesNoValue;
+    referenceNumber?: string;
+  };
 }
 
 export interface PartyDetails {
@@ -258,7 +264,7 @@ export interface StartCallbackData {
  * Case data payload returned from PT API get case(s) calls
  * To reflect ApplicationDto in pt-api
  * */
-export interface PTCaseData extends PropertyDetails, LettingAgentDetails, HelpWithFeesDetails {
+export interface PTCaseData extends LettingAgentDetails {
   caseReference: bigint;
   createdDate: string;
   submittedOn?: string;
@@ -281,6 +287,7 @@ export interface PTCaseData extends PropertyDetails, LettingAgentDetails, HelpWi
   noticeOfRentIncreaseDetails?: NoticeOfRentIncreaseDetails;
   hearingInspectionDetails?: HearingInspectionDetails;
   extraSupportDetails?: ExtraSupportDetails;
+  helpWithFeesDetails?: HelpWithFeesDetails;
   landlordResponse?: LandlordResponse;
 }
 
@@ -469,6 +476,7 @@ export interface ExtraSupportDetails {
 }
 
 export interface HelpWithFeesDetails {
+  needHelpWithFees?: YesNoValue;
   appliedForHelpWithFees?: YesNoValue;
   referenceNumber?: string;
 }

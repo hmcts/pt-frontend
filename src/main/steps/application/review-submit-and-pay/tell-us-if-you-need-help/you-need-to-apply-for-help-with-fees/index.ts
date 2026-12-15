@@ -15,7 +15,10 @@ export const step: StepDefinition = createFormStep({
   customTemplate: `${__dirname}/youNeedToApplyForHelpWithFees.njk`,
   showCancelButton: false,
   isAnswered: req =>
-    Boolean(req.session.ccdCase?.referenceNumber && isValidHelpWithFeesReference(req.session.ccdCase.referenceNumber)),
+    Boolean(
+      req.session.ccdCase?.helpWithFeesDetails?.referenceNumber &&
+      isValidHelpWithFeesReference(req.session.ccdCase.helpWithFeesDetails.referenceNumber)
+    ),
   beforeRedirect: req => {
     const stepData = getFormData(req, stepName);
 

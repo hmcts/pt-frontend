@@ -74,13 +74,16 @@ export const step: StepDefinition = createFormStep({
 });
 
 function isAnswered(ccdCase: PTCaseData | undefined): boolean {
-  if (!ccdCase?.appliedForHelpWithFees) {
+  if (!ccdCase?.helpWithFeesDetails?.appliedForHelpWithFees) {
     return false;
   }
 
-  if (ccdCase.appliedForHelpWithFees === 'Yes') {
-    return Boolean(ccdCase.referenceNumber && isValidHelpWithFeesReference(ccdCase.referenceNumber));
+  if (ccdCase.helpWithFeesDetails.appliedForHelpWithFees === 'Yes') {
+    return Boolean(
+      ccdCase.helpWithFeesDetails.referenceNumber &&
+      isValidHelpWithFeesReference(ccdCase.helpWithFeesDetails.referenceNumber)
+    );
   }
 
-  return ccdCase.appliedForHelpWithFees === 'No';
+  return ccdCase.helpWithFeesDetails.appliedForHelpWithFees === 'No';
 }

@@ -28,11 +28,15 @@ describe('application you-need-to-apply-for-help-with-fees step', () => {
     });
 
     it('is answered when a valid reference number has been saved', () => {
-      expect(capturedConfig.isAnswered(makeReq({}, { referenceNumber: 'HWF-A1B-23C' }))).toBe(true);
+      expect(capturedConfig.isAnswered(makeReq({}, { helpWithFeesDetails: { referenceNumber: 'HWF-A1B-23C' } }))).toBe(
+        true
+      );
     });
 
     it('is not answered when the saved reference number is not in the HWF format', () => {
-      expect(capturedConfig.isAnswered(makeReq({}, { referenceNumber: 'HWF-123' }))).toBe(false);
+      expect(capturedConfig.isAnswered(makeReq({}, { helpWithFeesDetails: { referenceNumber: 'HWF-123' } }))).toBe(
+        false
+      );
     });
   });
 

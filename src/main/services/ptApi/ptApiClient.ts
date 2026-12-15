@@ -24,6 +24,14 @@ export interface CardPaymentStatusResponse {
   status: string;
 }
 
+export const APPLICATION_FEE_CODE = 'APPLICATION_FEE';
+export interface FeeDetails {
+  code: string;
+  description: string;
+  feeAmount: number;
+  version: number;
+}
+
 export class PtApiClient {
   constructor(private readonly client: AxiosInstance) {}
 
@@ -90,6 +98,16 @@ export class PtApiClient {
       return response.data;
     } catch (err) {
       logger.error('Failed to get card payment status', err, { paymentReference });
+      throw err;
+    }
+  }
+
+  async getFeeDetails(feeCode: string): Promise<FeeDetails> {
+    try {
+      const response = await this.client.get<FeeDetails>(`/fees/${feeCode}`);
+      return response.data;
+    } catch (err) {
+      logger.error('Failed to get fee details', err, { feeCode });
       throw err;
     }
   }

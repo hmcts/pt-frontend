@@ -101,15 +101,17 @@ describe('application have-you-applied-for-help step', () => {
     });
 
     it('is answered when the saved answer is No', () => {
-      expect(isAnswered({ appliedForHelpWithFees: 'No' })).toBe(true);
+      expect(isAnswered({ helpWithFeesDetails: { appliedForHelpWithFees: 'No' } })).toBe(true);
     });
 
     it('is answered when the saved answer is Yes with a valid reference number', () => {
-      expect(isAnswered({ appliedForHelpWithFees: 'Yes', referenceNumber: 'HWF-A1B-23C' })).toBe(true);
+      expect(
+        isAnswered({ helpWithFeesDetails: { appliedForHelpWithFees: 'Yes', referenceNumber: 'HWF-A1B-23C' } })
+      ).toBe(true);
     });
 
     it('is not answered when the saved answer is No without a valid reference number', () => {
-      expect(isAnswered({ appliedForHelpWithFees: 'No' })).toBe(true);
+      expect(isAnswered({ helpWithFeesDetails: { appliedForHelpWithFees: 'No' } })).toBe(true);
     });
   });
 });

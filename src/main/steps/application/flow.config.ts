@@ -65,12 +65,23 @@ export const flowConfig: JourneyFlowConfig = {
     'landlord-representative-phone-number': {
       showCondition: (req: Request) => hasLandlordRepresentative(req),
     },
+    'have-you-applied-for-help': {
+      showCondition: (req: Request) => needsHelpWithFees(req),
+    },
     'you-need-to-apply-for-help-with-fees': {
-      showCondition: (req: Request) => getFormData(req, 'have-you-applied-for-help').appliedForHelpWithFees === 'No',
+      showCondition: (req: Request) => needsHelpWithFees(req) && hasNotAppliedForHelpWithFees(req),
     },
   } satisfies Partial<Record<ApplicationStepName, StepConfig>>,
 };
 
 function hasLandlordRepresentative(req: Request): boolean {
   return getFormData(req, 'landlord-has-representative').landlordHasRepresentative === 'Yes';
+}
+
+function needsHelpWithFees(req: Request): boolean {
+  return getFormData(req, 'help-with-fees').needHelpWithFees === 'Yes';
+}
+
+function hasNotAppliedForHelpWithFees(req: Request): boolean {
+  return getFormData(req, 'have-you-applied-for-help').appliedForHelpWithFees === 'No';
 }
