@@ -28,7 +28,8 @@
   })
   }}
   {% block serviceNavigation %}
-    {{ header(true) }}
+    {% set useNonDraftStateServiceName = pagePath == '/' or '/landlord-response' in pagePath %}
+    {{ header(true, t('nonDraftStateServiceName') if useNonDraftStateServiceName) }}
   {% endblock %}
 {% endblock %}
 

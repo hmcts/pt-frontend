@@ -11,7 +11,6 @@ export type CreatedCitizen = {
 };
 
 type CreateCitizenInput = {
-  permanentEmail: string;
   password: string;
   clientSecret: string;
 };
@@ -34,7 +33,6 @@ export async function useTemporaryCitizen(): Promise<void> {
   }
 
   const created = await createTemporaryCitizen({
-    permanentEmail: resolveIdamEmail(),
     password: resolveIdamPassword(),
     clientSecret,
   });
@@ -44,7 +42,7 @@ export async function useTemporaryCitizen(): Promise<void> {
 
 export async function createTemporaryCitizen(input: CreateCitizenInput): Promise<CreatedCitizen> {
   const { tokenBase, testingSupport } = idamServiceUrls();
-  const accessToken = await passwordGrantToken(tokenBase, input);
+  const accessToken = await clientCredentialsToken(tokenBase, input);
   const email = temporaryEmail();
 
   const response = await fetch(`${testingSupport}/test/idam/users`, {
@@ -97,14 +95,12 @@ function temporaryEmail(): string {
   return `TEST_PT_USER.citizen.${threadId}.${randomInt(1000000, 10000000)}@test.test`;
 }
 
-async function passwordGrantToken(tokenBase: string, input: CreateCitizenInput): Promise<string> {
+async function clientCredentialsToken(tokenBase: string, input: CreateCitizenInput): Promise<string> {
   const body = new URLSearchParams({
-    grant_type: 'password',
+    grant_type: 'client_credentials',
     client_id: CLIENT_ID,
     client_secret: input.clientSecret,
-    username: input.permanentEmail,
-    password: input.password,
-    scope: 'openid profile roles',
+    scope: 'profile roles',
   });
 
   const response = await fetch(`${tokenBase}/o/token`, {
