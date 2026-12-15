@@ -78,11 +78,11 @@ export function prepareLandlordResponseDataForSave(
             'No'
           ),
           extraSupportRequired: extraSupportAnswer,
-          extraSupportRequiredDetails: responseDescription(
-            extraSupportAnswer,
-            getFormDataString(req, 'extra-support', 'extraSupportRequired.extraSupportRequiredDetails'),
-            response?.extraSupportRequiredDetails
-          ),
+          extraSupportRequiredDetails:
+            extraSupportAnswer === 'Yes'
+              ? (getFormDataString(req, 'extra-support', 'extraSupportRequired.extraSupportRequiredDetails') ??
+                response?.extraSupportRequiredDetails)
+              : '',
         },
       };
     }

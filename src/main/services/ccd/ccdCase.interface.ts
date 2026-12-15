@@ -481,7 +481,7 @@ export interface LandlordResponse {
   respondToTenantAnswersAboutTenancyDetailsDescription?: string;
   respondToTenantAnswersAboutPropertyDetails?: string;
   respondToTenantAnswersAboutPropertyDetailsDescription?: string;
-  extraSupportRequired?: string;
+  extraSupportRequired?: YesNoValue;
   extraSupportRequiredDetails?: string;
   agreeWithRentProposedByTenant?: string;
   landlordProposedRentAmountAndReasons?: string;

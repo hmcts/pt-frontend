@@ -8,8 +8,8 @@ import type { PTCaseData } from '@services/ccd/ccdCase.interface';
 const journeyName = 'landlord-response';
 const stepName = 'extra-support';
 
-const fieldName = 'extraSupportRequired';
-const detailsFieldName = 'extraSupportRequiredDetails';
+const EXTRA_SUPPORT_REQUIRED = 'extraSupportRequired';
+const EXTRA_SUPPORT_DETAILS = 'extraSupportRequiredDetails';
 
 export const step: StepDefinition = createFormStep({
   stepName,
@@ -25,35 +25,35 @@ export const step: StepDefinition = createFormStep({
   },
   beforeRedirect: req => {
     const stepData = getFormData(req, stepName);
-    if (stepData[fieldName] !== 'Yes') {
-      stepData[`${fieldName}.${detailsFieldName}`] = '';
+    if (stepData[EXTRA_SUPPORT_REQUIRED] !== 'Yes') {
+      stepData[`${EXTRA_SUPPORT_REQUIRED}.${EXTRA_SUPPORT_DETAILS}`] = '';
     }
   },
   fields: [
     {
-      name: fieldName,
+      name: EXTRA_SUPPORT_REQUIRED,
       type: 'radio',
       required: true,
       isPageHeading: false,
       legendClasses: 'govuk-fieldset__legend--m',
       translationKey: { label: 'questionTitle' },
-      errorMessage: `errors.${fieldName}.required`,
+      errorMessage: `errors.${EXTRA_SUPPORT_REQUIRED}.required`,
       options: [
         {
           value: 'Yes',
           translationKey: 'common:yes',
           subFields: {
-            [detailsFieldName]: {
-              name: detailsFieldName,
+            [EXTRA_SUPPORT_DETAILS]: {
+              name: EXTRA_SUPPORT_DETAILS,
               type: 'textarea',
               required: true,
               labelClasses: 'govuk-label--s',
               translationKey: { label: 'details.label' },
-              errorMessage: `errors.${detailsFieldName}.required`,
+              errorMessage: `errors.${EXTRA_SUPPORT_DETAILS}.required`,
               validator: (value): boolean | string =>
                 textAreaIsValidLength(value as string)
-                  ? getTooShortErrorIfUnderMinimumCharacters(value, detailsFieldName)
-                  : `errors.${detailsFieldName}.invalid`,
+                  ? getTooShortErrorIfUnderMinimumCharacters(value, EXTRA_SUPPORT_DETAILS)
+                  : `errors.${EXTRA_SUPPORT_DETAILS}.invalid`,
             },
           },
         },
@@ -63,22 +63,22 @@ export const step: StepDefinition = createFormStep({
   ],
   getInitialFormData: req => {
     const saved = req.session.ccdCase?.landlordResponse;
-    const answer = getFormDataString(req, stepName, fieldName) ?? saved?.[fieldName];
+    const answer = getFormDataString(req, stepName, EXTRA_SUPPORT_REQUIRED) ?? saved?.[EXTRA_SUPPORT_REQUIRED];
     const details =
-      getFormDataString(req, stepName, `${fieldName}.${detailsFieldName}`) ??
-      (answer === 'Yes' ? saved?.[detailsFieldName] : undefined);
+      getFormDataString(req, stepName, `${EXTRA_SUPPORT_REQUIRED}.${EXTRA_SUPPORT_DETAILS}`) ??
+      (answer === 'Yes' ? saved?.[EXTRA_SUPPORT_DETAILS] : undefined);
 
     return {
-      ...(answer && { [fieldName]: answer }),
-      ...(details && { [`${fieldName}.${detailsFieldName}`]: details }),
+      ...(answer && { [EXTRA_SUPPORT_REQUIRED]: answer }),
+      ...(details && { [`${EXTRA_SUPPORT_REQUIRED}.${EXTRA_SUPPORT_DETAILS}`]: details }),
     };
   },
 });
 
 export function isAnswered(ccdCase: PTCaseData | undefined): boolean {
   const response = ccdCase?.landlordResponse;
-  if (response?.[fieldName] === 'Yes') {
-    return Boolean(response[detailsFieldName]);
+  if (response?.[EXTRA_SUPPORT_REQUIRED] === 'Yes') {
+    return Boolean(response[EXTRA_SUPPORT_DETAILS]);
   }
-  return response?.[fieldName] === 'No';
+  return response?.[EXTRA_SUPPORT_REQUIRED] === 'No';
 }
