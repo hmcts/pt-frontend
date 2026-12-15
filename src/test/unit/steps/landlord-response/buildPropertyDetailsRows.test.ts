@@ -50,7 +50,8 @@ describe('buildPropertyDetailsRows', () => {
       ['propertyDetails.rows.propertyFloorPlanAvailable', 'common:yes'],
       ['propertyDetails.rows.floorPlanDocuments', 'floorplan.pdf'],
       ['propertyDetails.rows.indoorFeatures', 'Two bedrooms<br>One &lt;b&gt;bathroom&lt;/b&gt;'],
-      ['propertyDetails.rows.otherFacilitiesAvailable', 'A garden'],
+      ['propertyDetails.rows.otherFacilitiesAvailable', 'common:yes'],
+      ['propertyDetails.rows.otherFacilitiesDetails', 'A garden'],
       ['propertyDetails.rows.sharePropertyWithLandlord', 'common:no'],
       ['propertyDetails.rows.outsidePropertyDocuments', 'outside.png'],
       ['propertyDetails.rows.propertyRoomsDocuments', 'room1.png<br>room2.png'],
@@ -128,9 +129,10 @@ describe('buildPropertyDetailsRows', () => {
     ]);
   });
 
-  it('shows the other facilities for a Yes in any casing, and Yes if they are missing', () => {
+  it('shows the other facilities under the answer for a Yes in any casing, and no row when they are blank', () => {
     expect(rowsFor({ otherFacilitiesAvailable: 'YES', otherFacilitiesDetails: 'A shed' })).toEqual([
-      ['propertyDetails.rows.otherFacilitiesAvailable', 'A shed'],
+      ['propertyDetails.rows.otherFacilitiesAvailable', 'common:yes'],
+      ['propertyDetails.rows.otherFacilitiesDetails', 'A shed'],
     ]);
     expect(rowsFor({ otherFacilitiesAvailable: 'Yes', otherFacilitiesDetails: ' ' })).toEqual([
       ['propertyDetails.rows.otherFacilitiesAvailable', 'common:yes'],

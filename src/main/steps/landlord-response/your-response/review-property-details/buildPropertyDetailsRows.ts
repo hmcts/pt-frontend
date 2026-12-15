@@ -59,9 +59,10 @@ export function buildPropertyDetailsRows(req: Request, t: TFunction): SummaryLis
   }
 
   push('indoorFeatures', [propertyDetails.indoorFeatures]);
-  const otherFacilities = propertyDetails.otherFacilitiesAvailable;
-  const otherFacilitiesDetails = yesDetails(otherFacilities, propertyDetails.otherFacilitiesDetails);
-  push('otherFacilitiesAvailable', [otherFacilitiesDetails?.trim() ? otherFacilitiesDetails : answer(otherFacilities)]);
+  push('otherFacilitiesAvailable', [answer(propertyDetails.otherFacilitiesAvailable)]);
+  push('otherFacilitiesDetails', [
+    yesDetails(propertyDetails.otherFacilitiesAvailable, propertyDetails.otherFacilitiesDetails),
+  ]);
   push('sharePropertyWithLandlord', [answer(propertyDetails.sharePropertyWithLandlord)]);
   push('outsidePropertyDocuments', filenames(propertyDetails.outsidePropertyDocuments));
   push('propertyRoomsDocuments', filenames(propertyDetails.propertyRoomsDocuments));
