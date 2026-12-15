@@ -12,7 +12,7 @@ export const idamLogin = {
   idamHost: 'hmcts-access',
   idamOrigin: 'https://hmcts-access.aat.platform.hmcts.net',
   propertyTribunalHeading: 'Property Tribunal',
-  postLoginServiceName: 'Apply for an open market rent determination',
+  postLoginServiceName: 'Open market rent determination',
   postLoginHeading: 'My applications',
   logoutLink: 'Logout',
   loginErrorHeading: 'Your password you entered is not correct',
