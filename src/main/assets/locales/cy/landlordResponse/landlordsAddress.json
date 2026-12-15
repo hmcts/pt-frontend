@@ -3,7 +3,7 @@
   "heading": "cyCheck the landlord's address",
   "address": "cyLandlord's address given by the tenant",
   "question": "cyHas the tenant provided the correct address for the landlord?",
-  "correctAddressHint": "<p class=\"govuk-hint\">cyEnter the landlord’s address</p>",
+  "correctAddressHint": "<p class=\"govuk-hint\">cyEnter the landlord's address</p>",
   "labels": {
     "addressLine1": "cyAddress line 1",
     "addressLine2": "cyAddress line 2 (optional)",

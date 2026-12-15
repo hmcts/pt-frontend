@@ -3,6 +3,7 @@ import { flowConfig } from '../../flow.config';
 import { createFormStep, getFormData, getFormDataString } from '@modules/steps';
 import type { StepDefinition } from '@modules/steps/stepFormData.interface';
 import { PTCaseData } from '@services/ccd/ccdCase.interface';
+import { escapeWithLineBreaks } from 'steps/application/section-cya/cyaRow';
 
 const journeyName = 'landlord-response';
 const stepName = 'landlords-address';
@@ -45,6 +46,7 @@ export const step: StepDefinition = createFormStep({
         ccdCase?.landlordDetails?.landlord?.country,
       ]
         .filter(Boolean)
+        .map(line => escapeWithLineBreaks(line as string))
         .join('<br>'),
     };
   },
@@ -200,7 +202,7 @@ export const step: StepDefinition = createFormStep({
   ],
   getInitialFormData: req => {
     const caseData: PTCaseData | undefined = req.session.ccdCase;
-    const landlordAddress = caseData?.landlordResponse?.landlordAddress;
+    const landlordAddress = caseData?.landlordDetails?.landlord;
 
     const landlordAddressCorrect: string | null | undefined =
       getFormDataString(req, 'landlords-address', 'landlordAddressCorrect') ??
@@ -242,10 +244,15 @@ export const step: StepDefinition = createFormStep({
   },
 });
 
+// TODO: Once the landlord's address response is stored separately,
+// update isAnswered to validate against the submitted address values
+// rather than the existing landlord address.
 function isAnswered(ccdCase: PTCaseData | undefined): boolean {
-  const landlordAddress = ccdCase?.landlordResponse?.landlordAddress;
+  const landlord = ccdCase?.landlordDetails?.landlord;
+
   if (ccdCase?.landlordResponse?.landlordAddressCorrect === 'No') {
-    return Boolean(landlordAddress?.addressLine1 && landlordAddress?.postTown && landlordAddress?.country);
+    return Boolean(landlord?.addressLine1 && landlord?.postTown && landlord?.country);
   }
+
   return ccdCase?.landlordResponse?.landlordAddressCorrect === 'Yes';
 }

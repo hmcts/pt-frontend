@@ -68,7 +68,10 @@ export function prepareLandlordResponseDataForSave(
           ),
           landlordAddressCorrect: landlordAddressAnswer,
           landlordAddress:
-            landlordAddressAnswer === 'No'
+            landlordAddressAnswer === 'No' &&
+            getFormDataString(req, 'landlords-address', 'landlordAddressCorrect.addressLine1') &&
+            getFormDataString(req, 'landlords-address', 'landlordAddressCorrect.postTown') &&
+            getFormDataString(req, 'landlords-address', 'landlordAddressCorrect.country')
               ? {
                   addressLine1:
                     getFormDataString(req, 'landlords-address', 'landlordAddressCorrect.addressLine1') ??

@@ -4,6 +4,7 @@ import { createFormStep, getFormData } from '@modules/steps';
 import type { StepDefinition } from '@modules/steps/stepFormData.interface';
 import { PTCaseData } from '@services/ccd/ccdCase.interface';
 import { isValidPostcode } from '@utils/postcode';
+import { escapeWithLineBreaks } from 'steps/application/section-cya/cyaRow';
 
 const journeyName = 'landlord-response';
 const stepName = 'property-address';
@@ -42,6 +43,7 @@ export const step: StepDefinition = createFormStep({
         ccdCase?.propertyDetails?.postcode,
       ]
         .filter(Boolean)
+        .map(line => escapeWithLineBreaks(line as string))
         .join('<br>'),
     };
   },
