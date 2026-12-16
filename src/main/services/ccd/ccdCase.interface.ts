@@ -177,6 +177,7 @@ export interface CcdCaseData {
     propertyDetailsResponseEvidence?: CcdCollectionItem<CcdUploadedDocument>[];
     decisionWithoutHearing?: YesNoValue;
     decisionWithoutHearingReason?: string;
+    proposedRentResponseEvidence?: CcdCollectionItem<CcdUploadedDocument>[];
   };
 
   tenancyAgreementDetails?: {
