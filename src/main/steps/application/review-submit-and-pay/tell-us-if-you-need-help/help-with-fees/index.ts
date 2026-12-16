@@ -1,4 +1,6 @@
 import { flowConfig } from '../../../flow.config';
+import { getValidatedCase } from '../../../section-cya/cyaRow';
+import { getHelpWithFeesAnswers } from '../check-your-answers-help-with-fees/helpWithFeesAnswers';
 
 import { createFormStep } from '@modules/steps';
 import type { StepDefinition } from '@modules/steps/stepFormData.interface';
@@ -41,5 +43,9 @@ export const step: StepDefinition = createFormStep({
     return {
       feeAmount,
     };
+  },
+  getInitialFormData: req => {
+    const { needHelpWithFees } = getHelpWithFeesAnswers(req, getValidatedCase(req)?.helpWithFeesDetails);
+    return { ...(needHelpWithFees && { needHelpWithFees }) };
   },
 });

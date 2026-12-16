@@ -1,15 +1,9 @@
 import type { Request } from 'express';
 
-import { getFormDataString } from '@modules/steps';
+import { getFormDataString } from '@modules/steps/formBuilder/helpers';
 import type { HelpWithFeesDetails } from '@services/ccd/ccdCase.interface';
 
-interface HelpWithFeesAnswers {
-  needHelpWithFees?: string;
-  appliedForHelpWithFees?: string;
-  referenceNumber?: string;
-}
-
-export function getHelpWithFeesAnswers(req: Request, saved: HelpWithFeesDetails | undefined): HelpWithFeesAnswers {
+export function getHelpWithFeesAnswers(req: Request, saved: HelpWithFeesDetails | undefined): HelpWithFeesDetails {
   const needHelpWithFees = getFormDataString(req, 'help-with-fees', 'needHelpWithFees') ?? saved?.needHelpWithFees;
 
   if (needHelpWithFees !== 'Yes') {
@@ -28,7 +22,7 @@ export function getHelpWithFeesAnswers(req: Request, saved: HelpWithFeesDetails 
 
   return {
     needHelpWithFees,
-    appliedForHelpWithFees: appliedForHelpWithFees ?? undefined,
+    appliedForHelpWithFees,
     referenceNumber: enteredReference ?? savedReference,
   };
 }

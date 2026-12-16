@@ -22,12 +22,6 @@ describe('getHelpWithFeesAnswers', () => {
       expect(getHelpWithFeesAnswers(makeReq(), undefined)).toStrictEqual({ needHelpWithFees: undefined });
     });
 
-    it('converts a saved null answer to undefined', () => {
-      expect(getHelpWithFeesAnswers(makeReq(), { needHelpWithFees: null })).toStrictEqual({
-        needHelpWithFees: undefined,
-      });
-    });
-
     it('drops the later answers when the applicant changes their answer to No', () => {
       const req = makeReq({
         'help-with-fees': { needHelpWithFees: 'No' },
@@ -81,16 +75,6 @@ describe('getHelpWithFeesAnswers', () => {
         expect(getHelpWithFeesAnswers(makeReq(), saved)).toStrictEqual(saved);
       }
     );
-
-    it('converts a saved null appliedForHelpWithFees to undefined', () => {
-      const saved: HelpWithFeesDetails = { needHelpWithFees: 'Yes', appliedForHelpWithFees: null };
-
-      expect(getHelpWithFeesAnswers(makeReq(), saved)).toStrictEqual({
-        needHelpWithFees: 'Yes',
-        appliedForHelpWithFees: undefined,
-        referenceNumber: undefined,
-      });
-    });
 
     it('prefers the reference number in the session over the saved one', () => {
       const req = makeReq({ 'you-need-to-apply-for-help-with-fees': { referenceNumber: OTHER_REFERENCE } });

@@ -3,8 +3,13 @@ import type { Environment } from 'nunjucks';
 
 import { step } from '../../../../main/steps/application/review-submit-and-pay/tell-us-if-you-need-help/help-with-fees';
 
+import { createFormStep } from '@modules/steps';
 import { getFee } from '@services/fees/feeService';
 
+jest.mock('@modules/steps', () => {
+  const actual = jest.requireActual('@modules/steps');
+  return { ...actual, createFormStep: jest.fn(actual.createFormStep) };
+});
 jest.mock('@services/fees/feeService', () => ({ getFee: jest.fn() }));
 jest.mock('../../../../main/modules/steps/i18n', () => ({
   loadStepNamespace: jest.fn(),
@@ -88,6 +93,37 @@ describe('application help-with-fees step', () => {
 
     it('is answered when the saved answer is Yes', () => {
       expect(isAnswered({ helpWithFeesDetails: { needHelpWithFees: 'Yes' } })).toBe(true);
+    });
+  });
+
+  describe('getInitialFormData', () => {
+    const config = (createFormStep as jest.Mock).mock.calls[0][0];
+
+    const getInitialFormData = (
+      formData: Record<string, unknown> = {},
+      helpWithFeesDetails?: Record<string, unknown>
+    ): unknown =>
+      config.getInitialFormData({
+        params: { caseReference: CASE_REF },
+        session: {
+          formData: { [CASE_REF]: formData },
+          ccdCase: { caseReference: CASE_REF, helpWithFeesDetails },
+        },
+      } as unknown as Request);
+
+    it('returns nothing when the question has not been answered', () => {
+      expect(getInitialFormData()).toEqual({});
+      expect(getInitialFormData({}, { needHelpWithFees: null })).toEqual({});
+    });
+
+    it.each(['Yes', 'No'])('falls back to the saved case when the answer is %s', needHelpWithFees => {
+      expect(getInitialFormData({}, { needHelpWithFees })).toEqual({ needHelpWithFees });
+    });
+
+    it('prefers form data over the saved case', () => {
+      const formData = { 'help-with-fees': { needHelpWithFees: 'No' } };
+
+      expect(getInitialFormData(formData, { needHelpWithFees: 'Yes' })).toEqual({ needHelpWithFees: 'No' });
     });
   });
 });
