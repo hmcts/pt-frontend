@@ -21,7 +21,7 @@ export enum YesNoEnum {
   PREFER_NOT_TO_SAY = 'PREFER_NOT_TO_SAY',
 }
 export type FrequencyValue = 'WEEKLY' | 'MONTHLY';
-export type PaymentFrequency = 'weekly' | 'fortnightly' | 'monthly' | 'yearly';
+export type PaymentFrequency = 'weekly' | 'fortnightly' | 'monthly' | 'yearly' | 'other';
 export type RentPaymentFrequencyValue = PaymentFrequency | null;
 export type CouncilTaxFrequencyValue = PaymentFrequency | 'other' | null;
 export type UtilitiesPaidFrequencyValue = PaymentFrequency | 'other' | null;
@@ -69,8 +69,19 @@ export type CaseData = CcdCaseData;
 export interface CcdCaseData {
   applicantFirstName?: string;
   applicantLastName?: string;
+  email?: string;
+  postcode?: string;
   applicationType?: string;
   tenancyType?: string;
+  targetState?: string;
+  documentIdToDelete?: string;
+  ttl?: TTL;
+  formattedPropertyAddress?: string;
+  formattedCaseName?: string;
+  vettingInfoRequested?: string;
+  vettingInfoOther?: string;
+  waysToPay?: WaysToPay;
+  casePaymentHistoryViewer?: string;
 
   applicantContactPreferences?: {
     textUpdates?: string | boolean;
@@ -109,6 +120,7 @@ export interface CcdCaseData {
     postTown?: string;
     county?: string;
     postcode?: string;
+    country?: string;
     propertyType?: string;
     rentingFlatDetails?: string;
     rentingRoomDetails?: string;
@@ -173,6 +185,15 @@ export interface CcdCaseData {
   };
 
   landlordResponse?: {
+    respondToTenantAnswersAboutTenancyDetails?: string | boolean;
+    respondToTenantAnswersAboutTenancyDetailsDescription?: string;
+    respondToTenantAnswersAboutPropertyDetails?: string | boolean;
+    respondToTenantAnswersAboutPropertyDetailsDescription?: string;
+    agreeWithRentProposedByTenant?: string | boolean;
+    landlordProposedRentAmountAndReasons?: string | boolean;
+    landlordAddressCorrect?: string | boolean;
+    landlordAddress?: AddressDetails;
+    landlordPhoneNumber?: string;
     tenancyDetailsResponseEvidence?: CcdCollectionItem<CcdUploadedDocument>[];
     propertyDetailsResponseEvidence?: CcdCollectionItem<CcdUploadedDocument>[];
     decisionWithoutHearing?: YesNoValue;
@@ -188,6 +209,7 @@ export interface CcdCaseData {
 
   landlordDetails?: {
     landlordPartyDetails?: PartyDetails;
+    hasRepresentative?: string | boolean;
     representativeType?: string;
     lettingAgentPartyDetails?: PartyDetails;
     representativePartyDetails?: PartyDetails;
@@ -208,11 +230,29 @@ export interface PartyDetails {
   postTown?: string;
   county?: string;
   postcode?: string;
+  country?: string;
   emailAddress?: string;
   phoneNumber?: string;
   dxNumber?: string;
   pcqId?: string;
 }
+
+export interface AddressDetails {
+  addressLine1?: string;
+  addressLine2?: string;
+  postTown?: string;
+  county?: string;
+  postcode?: string;
+  country?: string;
+}
+
+export interface TTL {
+  systemTTL?: string;
+  suspended?: string | boolean;
+  overrideTTL?: string;
+}
+
+export type WaysToPay = { _: never };
 
 /** Case representation used by services: id + case_data. */
 export interface CcdCase {
@@ -322,7 +362,7 @@ export interface LettingAgentDetails {
 
 export interface LandlordDetails {
   landlord?: Party;
-  hasRepresentative?: string;
+  hasRepresentative?: YesNoNotSureValue;
   representative?: Party;
 }
 
@@ -362,7 +402,7 @@ export interface Party {
 }
 
 export interface NoticeOfRentIncreaseDetails {
-  receivedLandlordNoticeProposingNewRent?: string | boolean;
+  receivedLandlordNoticeProposingNewRent?: YesNoValue;
   noUploadOfNoticeProposingNewRentReason?: string;
   landlordNoticeProposingNewRentDocument?: PtCaseDocument;
   noticeLegallyValid?: string;
@@ -379,26 +419,27 @@ export interface PropertyDetails {
   postTown?: string;
   county?: string;
   postcode?: string;
+  country?: string;
   propertyType?: string;
   rentingRoomDetails?: string;
   rentingFlatDetails?: string;
   otherMethodRentingDetails?: string;
-  propertyFloorPlanAvailable?: string | boolean;
+  propertyFloorPlanAvailable?: YesNoValue;
   floorPlanManualDetails?: string;
   indoorFeatures?: string;
   outsidePropertyDocuments?: PtCaseDocument[];
-  otherFacilitiesAvailable?: string | boolean;
+  otherFacilitiesAvailable?: YesNoValue;
   otherFacilitiesDetails?: string;
-  sharePropertyWithLandlord?: string | boolean;
+  sharePropertyWithLandlord?: YesNoValue;
   sharePropertyWithLandlordDetails?: string;
   propertyRoomsDocuments?: PtCaseDocument[];
-  furnitureProvidedInTenancy?: string | boolean;
+  furnitureProvidedInTenancy?: YesNoValue;
   furnitureProvidedInTenancyDetails?: string;
-  additionalServicesProvidedInTenancy?: string | boolean;
+  additionalServicesProvidedInTenancy?: YesNoValue;
   additionalServicesProvidedInTenancyDetails?: string;
   landlordRepairsDetails?: string;
   tenantRepairsDetails?: string;
-  anyTenantsMadePropertyRepairs?: string | boolean;
+  anyTenantsMadePropertyRepairs?: YesNoValue;
   tenantsPropertyRepairsDetails?: string;
   floorPlanDocuments?: PtCaseDocument[];
   repairsEvidenceDocuments?: { url?: string }[];
@@ -449,7 +490,7 @@ export interface RentDetails {
 
   // market rent
   applicantSuggestedMarketRent?: number;
-  applicantSuggestedMarketRentFrequency?: string;
+  applicantSuggestedMarketRentFrequency?: RentPaymentFrequencyValue;
   applicantSuggestedMarketRentFrequencyOther?: string;
   applicantSuggestedMarketRentReasons?: string;
   suggestedMarketRentEvidence?: PtCaseDocument[];
@@ -482,7 +523,7 @@ export interface LandlordResponse {
   respondToTenantAnswersAboutTenancyDetailsDescription?: string;
   respondToTenantAnswersAboutPropertyDetails?: string;
   respondToTenantAnswersAboutPropertyDetailsDescription?: string;
-  agreeWithRentProposedByTenant?: string;
+  agreeWithRentProposedByTenant?: YesNoValue;
   landlordProposedRentAmountAndReasons?: string;
   tenancyDetailsResponseEvidence?: PtCaseDocument[];
   propertyDetailsResponseEvidence?: PtCaseDocument[];
@@ -491,7 +532,7 @@ export interface LandlordResponse {
 }
 
 export interface LandlordResponsePropertyAddress {
-  tenantProvidedCorrectAddress?: string;
+  tenantProvidedCorrectAddress?: YesNoValue;
   addressLine1?: string;
   addressLine2?: string;
   postTown?: string;
