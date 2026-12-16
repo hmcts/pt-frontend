@@ -2,7 +2,7 @@ import { flowConfig } from '../../../flow.config';
 import { getValidatedCase } from '../../../section-cya/cyaRow';
 import { getHelpWithFeesAnswers } from '../check-your-answers-help-with-fees/helpWithFeesAnswers';
 
-import { createFormStep } from '@modules/steps';
+import { createFormStep, getFormDataString, getScopedFormData } from '@modules/steps';
 import type { StepDefinition } from '@modules/steps/stepFormData.interface';
 import { getFee } from '@services/fees/feeService';
 import { APPLICATION_FEE_CODE } from '@services/ptApi/ptApiClient';
@@ -47,5 +47,19 @@ export const step: StepDefinition = createFormStep({
   getInitialFormData: req => {
     const { needHelpWithFees } = getHelpWithFeesAnswers(req, getValidatedCase(req)?.helpWithFeesDetails);
     return { ...(needHelpWithFees && { needHelpWithFees }) };
+  },
+  beforeRedirect: req => {
+    if (getFormDataString(req, stepName, 'needHelpWithFees') !== 'No') {
+      return;
+    }
+
+    const formData = getScopedFormData(req);
+    delete formData['have-you-applied-for-help'];
+    delete formData['you-need-to-apply-for-help-with-fees'];
+
+    const savedCase = getValidatedCase(req);
+    if (savedCase) {
+      savedCase.helpWithFeesDetails = { needHelpWithFees: 'No' };
+    }
   },
 });

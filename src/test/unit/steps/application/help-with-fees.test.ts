@@ -126,4 +126,47 @@ describe('application help-with-fees step', () => {
       expect(getInitialFormData(formData, { needHelpWithFees: 'Yes' })).toEqual({ needHelpWithFees: 'No' });
     });
   });
+
+  describe('beforeRedirect', () => {
+    const config = (createFormStep as jest.Mock).mock.calls[0][0];
+
+    const makeReq = (needHelpWithFees: string): Request =>
+      ({
+        params: { caseReference: CASE_REF },
+        session: {
+          formData: {
+            [CASE_REF]: {
+              'help-with-fees': { needHelpWithFees },
+              'have-you-applied-for-help': { appliedForHelpWithFees: 'No' },
+              'you-need-to-apply-for-help-with-fees': { referenceNumber: 'HWF-A1B-23C' },
+            },
+          },
+          ccdCase: {
+            caseReference: CASE_REF,
+            helpWithFeesDetails: {
+              needHelpWithFees: 'Yes',
+              appliedForHelpWithFees: 'No',
+              referenceNumber: 'HWF-A1B-23C',
+            },
+          },
+        },
+      }) as unknown as Request;
+
+    it('clears the later answers when help is not needed', () => {
+      const req = makeReq('No');
+
+      config.beforeRedirect(req);
+
+      expect(req.session.formData![CASE_REF]).toEqual({ 'help-with-fees': { needHelpWithFees: 'No' } });
+      expect(req.session.ccdCase?.helpWithFeesDetails).toEqual({ needHelpWithFees: 'No' });
+    });
+
+    it('keeps the later answers when help is needed', () => {
+      const req = makeReq('Yes');
+
+      config.beforeRedirect(req);
+
+      expect(req.session).toEqual(makeReq('Yes').session);
+    });
+  });
 });
