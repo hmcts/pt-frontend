@@ -120,6 +120,8 @@ export const step: StepDefinition = createFormStep({
 
 function isAnswered(ccdCase: PTCaseData | undefined): boolean {
   return Boolean(
-    ccdCase?.landlordDetails?.representative?.addressLine1 && ccdCase?.landlordDetails?.representative?.postTown
+    ccdCase?.landlordDetails?.representative?.addressLine1 &&
+    ccdCase?.landlordDetails?.representative?.postTown &&
+    ccdCase?.landlordDetails?.representative?.postcode
   );
 }
