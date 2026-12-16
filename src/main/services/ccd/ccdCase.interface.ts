@@ -476,8 +476,8 @@ export interface ExtraSupportDetails {
 }
 
 export interface HelpWithFeesDetails {
-  needHelpWithFees?: YesNoValue;
-  appliedForHelpWithFees?: YesNoValue;
+  needHelpWithFees?: string;
+  appliedForHelpWithFees?: string;
   referenceNumber?: string;
 }
 

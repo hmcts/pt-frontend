@@ -73,4 +73,37 @@ describe('application you-need-to-apply-for-help-with-fees step', () => {
       expect(validate('HWF-123')).toBe('errors.referenceNumber.invalid');
     });
   });
+
+  describe('getInitialFormData', () => {
+    const getInitialFormData = (
+      stepData: Record<string, unknown> = {},
+      helpWithFeesDetails?: Record<string, unknown>
+    ): unknown =>
+      capturedConfig.getInitialFormData(makeReq(stepData, { caseReference: CASE_REF, helpWithFeesDetails }));
+
+    it('returns nothing when no reference number has been entered', () => {
+      expect(getInitialFormData()).toEqual({});
+      expect(getInitialFormData({}, { needHelpWithFees: 'Yes', appliedForHelpWithFees: 'No' })).toEqual({});
+    });
+
+    it('falls back to the saved case', () => {
+      const saved = { needHelpWithFees: 'Yes', appliedForHelpWithFees: 'No', referenceNumber: 'HWF-A1B-23C' };
+
+      expect(getInitialFormData({}, saved)).toEqual({ referenceNumber: 'HWF-A1B-23C' });
+    });
+
+    it('prefers form data over the saved case', () => {
+      const saved = { needHelpWithFees: 'Yes', appliedForHelpWithFees: 'No', referenceNumber: 'HWF-A1B-23C' };
+
+      expect(getInitialFormData({ referenceNumber: 'HWF-Z9Y-87X' }, saved)).toEqual({
+        referenceNumber: 'HWF-Z9Y-87X',
+      });
+    });
+
+    it('does not prefill a reference number entered on the have-you-applied page', () => {
+      const saved = { needHelpWithFees: 'Yes', appliedForHelpWithFees: 'Yes', referenceNumber: 'HWF-A1B-23C' };
+
+      expect(getInitialFormData({}, saved)).toEqual({});
+    });
+  });
 });

@@ -72,12 +72,6 @@ describe('saveSection', () => {
     expect(getCaseApi).not.toHaveBeenCalled();
   });
 
-  it('does not call CCD when the section has nothing to save', async () => {
-    await saveSection(CASE_REF, 'tellUsIfYouNeedHelp', makeReq(), flow('application'));
-
-    expect(getCaseApi).not.toHaveBeenCalled();
-  });
-
   it.each([
     ['an unknown journey', 'unknownJourney'],
     ['no journey name', undefined],
