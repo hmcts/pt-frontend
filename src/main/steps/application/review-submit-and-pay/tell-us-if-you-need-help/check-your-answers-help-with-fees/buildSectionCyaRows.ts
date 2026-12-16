@@ -13,7 +13,7 @@ export function buildSectionCyaRows(req: Request, t: TFunction): SummaryListRow[
   if (!ctx) {
     return [];
   }
-  const { rows, validatedCase, change, yesNoNotSure } = ctx;
+  const { rows, validatedCase, change } = ctx;
 
   const { needHelpWithFees, appliedForHelpWithFees, referenceNumber } = getHelpWithFeesAnswers(
     req,
@@ -39,12 +39,7 @@ export function buildSectionCyaRows(req: Request, t: TFunction): SummaryListRow[
     'help-with-fees',
     needHelpWithFees && t(`rows.needHelpWithFees.options.${needHelpWithFees}`)
   );
-  addRow(
-    'appliedForHelpWithFees',
-    appliedForHelpWithFees,
-    'have-you-applied-for-help',
-    appliedForHelpWithFees && yesNoNotSure(appliedForHelpWithFees)
-  );
+  addRow('appliedForHelpWithFees', appliedForHelpWithFees, 'have-you-applied-for-help');
   addRow('referenceNumber', referenceNumber, referenceNumberStep);
 
   return rows;

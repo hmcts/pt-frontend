@@ -54,14 +54,14 @@ describe('buildSectionCyaRows for help with fees', () => {
     const rows = buildSectionCyaRows(buildReq(alreadyApplied), t);
 
     expect(keysOf(rows)).toEqual(ALL_LABELS);
-    expect(valuesOf(rows)).toEqual(['rows.needHelpWithFees.options.Yes', 'options.yes', REFERENCE]);
+    expect(valuesOf(rows)).toEqual(['rows.needHelpWithFees.options.Yes', 'Yes', REFERENCE]);
   });
 
   it('shows the reference number when the applicant had not already applied', () => {
     const rows = buildSectionCyaRows(buildReq(notYetApplied), t);
 
     expect(keysOf(rows)).toEqual(ALL_LABELS);
-    expect(valuesOf(rows)).toEqual(['rows.needHelpWithFees.options.Yes', 'options.no', OTHER_REFERENCE]);
+    expect(valuesOf(rows)).toEqual(['rows.needHelpWithFees.options.Yes', 'No', OTHER_REFERENCE]);
   });
 
   it('only shows one row when help is not needed', () => {
@@ -101,11 +101,7 @@ describe('buildSectionCyaRows for help with fees', () => {
         t
       );
 
-      expect(valuesOf(rows)).toEqual([
-        'rows.needHelpWithFees.options.Yes',
-        `options.${appliedForHelpWithFees.toLowerCase()}`,
-        REFERENCE,
-      ]);
+      expect(valuesOf(rows)).toEqual(['rows.needHelpWithFees.options.Yes', `${appliedForHelpWithFees}`, REFERENCE]);
       expect(pathsOf(rows)[2]).toBe(`/${CASE_REF}/${referenceNumberStep}`);
     }
   );
