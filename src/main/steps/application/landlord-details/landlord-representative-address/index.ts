@@ -79,10 +79,10 @@ export const step: StepDefinition = createFormStep({
     {
       name: 'representativePostcode',
       type: 'text',
-      required: false,
+      required: true,
       isPageHeading: false,
       classes: 'govuk-!-width-one-third',
-      translationKey: { label: 'labels.representativePostcode', hint: 'hints.representativePostcode' },
+      translationKey: { label: 'labels.representativePostcode' },
       validator: (value): boolean | string => {
         if (value && !isValidPostcode(value as string)) {
           return 'errors.postcode.invalid';
