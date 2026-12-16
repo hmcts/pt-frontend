@@ -81,14 +81,16 @@ describe('application what-are-you-renting step', () => {
       capturedConfig.fields[0].options.find((option: { value: string }) => option.value === optionValue).subFields[key];
 
     it.each([
-      ['room', 'roomDescription', 'errors.roomDescription.invalid'],
-      ['flat', 'flatFloor', 'errors.flatFloor.invalid'],
-      ['other', 'otherDescription', 'errors.otherDescription.invalid'],
-    ])('limits the %s detail to the maximum length', (optionValue, key, errorKey) => {
+      ['room', 'roomDescription'],
+      ['flat', 'flatFloor'],
+      ['other', 'otherDescription'],
+    ])('limits the %s detail to between 2 characters and the maximum length', (optionValue, key) => {
       const { validator } = subField(optionValue, key);
 
       expect(validator('a'.repeat(MAX_LENGTH))).toBe(true);
-      expect(validator('a'.repeat(MAX_LENGTH + 1))).toBe(errorKey);
+      expect(validator('a'.repeat(MAX_LENGTH - 1) + '\r\n')).toBe(true);
+      expect(validator('a'.repeat(MAX_LENGTH + 1))).toBe(`errors.${key}.tooLong`);
+      expect(validator('a')).toBe(`errors.${key}.tooShort`);
     });
   });
 

@@ -33,14 +33,17 @@
     },
     "roomDescription": {
       "required": "Enter a description of the room or rooms you are renting",
-      "invalid": "Enter a valid description of the room or rooms you are renting"
+      "tooShort": "Description of the room or rooms must be 2 characters or more",
+      "tooLong": "Description of the room or rooms must be 500 characters or less"
     },
     "flatFloor": {
-      "invalid": "Enter a valid floor that your flat is on"
+      "tooShort": "Floor or floors must be 2 characters or more",
+      "tooLong": "Floor or floors must be 500 characters or less"
     },
     "otherDescription": {
       "required": "Enter what type of property you are renting",
-      "invalid": "Enter a valid description of the type of property you are renting"
+      "tooShort": "Description of the property you are renting must be 2 characters or more",
+      "tooLong": "Description of the property you are renting must be 500 characters or less"
     }
   }
 }

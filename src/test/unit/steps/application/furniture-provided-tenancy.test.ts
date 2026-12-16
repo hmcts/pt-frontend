@@ -59,14 +59,15 @@ describe('application furniture-provided-tenancy step', () => {
     it('accepts details between 2 characters and the limit', () => {
       expect(validate('ab')).toBe(true);
       expect(validate('a'.repeat(MAX_LENGTH))).toBe(true);
+      expect(validate('a'.repeat(MAX_LENGTH - 1) + '\r\n')).toBe(true);
     });
 
     it('returns the error key when the details are a single character', () => {
-      expect(validate('a')).toBe('errors.furnitureProvidedInTenancyDetails.invalid');
+      expect(validate('a')).toBe('errors.furnitureProvidedInTenancyDetails.tooShort');
     });
 
     it('returns the error key when the details are too long', () => {
-      expect(validate('a'.repeat(MAX_LENGTH + 1))).toBe('errors.furnitureProvidedInTenancyDetails.invalid');
+      expect(validate('a'.repeat(MAX_LENGTH + 1))).toBe('errors.furnitureProvidedInTenancyDetails.tooLong');
     });
   });
 

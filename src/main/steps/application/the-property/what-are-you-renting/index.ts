@@ -1,4 +1,4 @@
-import { textAreaIsValidLength } from '../../../utils/fieldValidators';
+import { getTextLengthError, textAreaIsValidLength } from '../../../utils/fieldValidators';
 import { flowConfig } from '../../flow.config';
 import { getValidatedCase } from '../../section-cya/cyaRow';
 
@@ -33,7 +33,7 @@ export const step: StepDefinition = createFormStep({
           subFields: {
             roomDescription: {
               name: 'rentingRoomDetails',
-              type: 'textarea',
+              type: 'character-count',
               maxLength: 500,
               required: false,
               errorMessage: 'errors.roomOrRoomsDescription.required',
@@ -42,10 +42,8 @@ export const step: StepDefinition = createFormStep({
                 hint: 'options.room.roomDescriptionHint',
               },
               validator: (value): boolean | string => {
-                if (value && String(value).length > 500) {
-                  return 'errors.roomDescription.invalid';
-                }
-                return true;
+                const lengthError = getTextLengthError(value as string, 2, 500);
+                return lengthError ? `errors.roomDescription.${lengthError}` : true;
               },
             },
           },
@@ -64,10 +62,8 @@ export const step: StepDefinition = createFormStep({
                 label: 'options.flat.flatFloor',
               },
               validator: (value): boolean | string => {
-                if (value && String(value).length > 500) {
-                  return 'errors.flatFloor.invalid';
-                }
-                return true;
+                const lengthError = getTextLengthError(value as string, 2, 500);
+                return lengthError ? `errors.flatFloor.${lengthError}` : true;
               },
             },
           },
@@ -89,7 +85,7 @@ export const step: StepDefinition = createFormStep({
           subFields: {
             otherDescription: {
               name: 'otherMethodRentingDetails',
-              type: 'textarea',
+              type: 'character-count',
               maxLength: 500,
               required: true,
               errorMessage: 'errors.otherDescription.required',
@@ -98,10 +94,8 @@ export const step: StepDefinition = createFormStep({
                 hint: 'options.other.otherDescriptionHint',
               },
               validator: (value): boolean | string => {
-                if (value && String(value).length > 500) {
-                  return 'errors.otherDescription.invalid';
-                }
-                return true;
+                const lengthError = getTextLengthError(value as string, 2, 500);
+                return lengthError ? `errors.otherDescription.${lengthError}` : true;
               },
             },
           },
