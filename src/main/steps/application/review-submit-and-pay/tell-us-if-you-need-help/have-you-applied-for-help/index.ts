@@ -1,4 +1,6 @@
 import { flowConfig } from '../../../flow.config';
+import { getValidatedCase } from '../../../section-cya/cyaRow';
+import { getHelpWithFeesAnswers } from '../check-your-answers-help-with-fees/helpWithFeesAnswers';
 
 import { createFormStep, getFormData } from '@modules/steps';
 import type { StepDefinition } from '@modules/steps/stepFormData.interface';
@@ -71,16 +73,31 @@ export const step: StepDefinition = createFormStep({
       ],
     },
   ],
+  getInitialFormData: req => {
+    const { appliedForHelpWithFees, referenceNumber } = getHelpWithFeesAnswers(
+      req,
+      getValidatedCase(req)?.helpWithFeesDetails
+    );
+
+    return {
+      ...(appliedForHelpWithFees && { appliedForHelpWithFees }),
+      ...(appliedForHelpWithFees === 'Yes' &&
+        referenceNumber && { 'appliedForHelpWithFees.referenceNumber': referenceNumber }),
+    };
+  },
 });
 
 function isAnswered(ccdCase: PTCaseData | undefined): boolean {
-  if (!ccdCase?.appliedForHelpWithFees) {
+  if (!ccdCase?.helpWithFeesDetails?.appliedForHelpWithFees) {
     return false;
   }
 
-  if (ccdCase.appliedForHelpWithFees === 'Yes') {
-    return Boolean(ccdCase.referenceNumber && isValidHelpWithFeesReference(ccdCase.referenceNumber));
+  if (ccdCase.helpWithFeesDetails.appliedForHelpWithFees === 'Yes') {
+    return Boolean(
+      ccdCase.helpWithFeesDetails.referenceNumber &&
+      isValidHelpWithFeesReference(ccdCase.helpWithFeesDetails.referenceNumber)
+    );
   }
 
-  return ccdCase.appliedForHelpWithFees === 'No';
+  return ccdCase.helpWithFeesDetails.appliedForHelpWithFees === 'No';
 }
