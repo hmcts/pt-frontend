@@ -1,4 +1,24 @@
 {
-  "pageTitle": "cyCheck your answers - Help with fees(placeholder)",
-  "heading": "cyCheck your answers - Help with fees(placeholder)"
+  "pageTitle": "cy Check your answers - Help with fees",
+  "heading": "cy Check your answers",
+  "cardTitle": "cy Help with fees",
+  "rows": {
+    "needHelpWithFees": {
+      "label": "cy Do you need help with paying the fee for this application?",
+      "changeHidden": "cy need help with paying the fee",
+      "options": {
+        "Yes": "cy Yes, I need help with paying the fee",
+        "No": "cy No, I do not need help with paying the fee"
+      }
+    },
+    "appliedForHelpWithFees": {
+      "label": "cy Have you already applied for help with your application fee?",
+      "changeHidden": "cy already applied for help with fees"
+    },
+    "referenceNumber": {
+      "label": "cy Help with fees reference number",
+      "changeHidden": "cy help with fees reference number"
+    }
+  },
+  "reviewAndChangeInfo": "cy You can review and change your answers before you submit your application."
 }
