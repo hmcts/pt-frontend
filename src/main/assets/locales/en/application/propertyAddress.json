@@ -25,7 +25,8 @@
     },
     "postcode": {
       "required": "Enter postcode",
-      "invalid": "Enter a valid postcode"
+      "invalid": "Enter a valid postcode",
+      "tooLong": "Postcode must be 16 characters or less"
     }
   }
 }

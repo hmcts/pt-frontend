@@ -75,6 +75,10 @@ describe('application landlord-representative-address step', () => {
           expect(validatorFor('representativePostcode')(postcode)).toBe('errors.postcode.invalid');
         }
       );
+
+      it('returns the too long error key for a valid postcode padded past the limit', () => {
+        expect(validatorFor('representativePostcode')(`LS1 1AA${' '.repeat(10)}`)).toBe('errors.postcode.tooLong');
+      });
     });
   });
 

@@ -1,3 +1,4 @@
+import { getTextLengthError } from '../../../utils/fieldValidators';
 import { flowConfig } from '../../flow.config';
 
 import { createFormStep, getFormDataString } from '@modules/steps';
@@ -95,6 +96,7 @@ export const step: StepDefinition = createFormStep({
     {
       name: 'postcode',
       type: 'text',
+      maxLength: 16,
       required: true,
       isPageHeading: false,
       classes: 'govuk-!-width-one-third',
@@ -107,7 +109,8 @@ export const step: StepDefinition = createFormStep({
         if (value && !isValidPostcode(value as string)) {
           return 'errors.postcode.invalid';
         }
-        return true;
+        const lengthError = getTextLengthError(value as string, 0, 16);
+        return lengthError ? `errors.postcode.${lengthError}` : true;
       },
     },
   ],
