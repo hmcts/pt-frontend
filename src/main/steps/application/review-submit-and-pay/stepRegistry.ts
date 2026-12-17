@@ -1,4 +1,5 @@
-import { step as checkYourAnswersAndSubmit } from './check-your-answers-and-submit';
+import { step as checkYourAnswersAndSubmit } from './submit-application/check-your-answers-and-submit';
+import { step as submissionConfirmation } from './submit-application/submission-confirmation';
 import { step as checkYourAnswersHelpWithFees } from './tell-us-if-you-need-help/check-your-answers-help-with-fees';
 import { step as haveYouAppliedForHelp } from './tell-us-if-you-need-help/have-you-applied-for-help';
 import { step as helpWithFees } from './tell-us-if-you-need-help/help-with-fees';
@@ -12,4 +13,5 @@ export const reviewSubmitAndPayStepRegistry = {
   'you-need-to-apply-for-help-with-fees': youNeedToApplyForHelpWithFees,
   'check-your-answers-help-with-fees': checkYourAnswersHelpWithFees,
   'check-your-answers-and-submit': checkYourAnswersAndSubmit,
+  'submission-confirmation': submissionConfirmation,
 } satisfies Record<string, StepDefinition>;
