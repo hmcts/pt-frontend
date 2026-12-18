@@ -14,6 +14,7 @@ Feature: Validate Have you already applied for help with your application fee? p
         And I click "Continue"
         Then check that the user is redirected to the task-list citizen dashboard page
         When I click "Tell us if you are eligible for help with fees" link
+        And I select "Yes, I need help with paying the fee" for the question "Do you need help with paying the fee for this application?"
         And I click "Save and continue"
         Then I check that the text "Have you already applied for help with your application fee?" is displayed on the page
 
