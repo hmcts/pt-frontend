@@ -40,6 +40,7 @@ Feature: Verify Upload evidence of repairs or improvements page
         Then I check that the text "Repairs and improvements" is displayed on the page
         And I click "Save and continue"
         When I select "Yes" for the question "Have you or any past tenants made any changes or repairs to the property?"
+        And I enter "paining and cleaning" for the label "Describe the repairs and improvements work"
         And I click "Save and continue"
         Then I check that the text "Upload evidence of the repairs or improvements (optional)" is displayed on the page
 

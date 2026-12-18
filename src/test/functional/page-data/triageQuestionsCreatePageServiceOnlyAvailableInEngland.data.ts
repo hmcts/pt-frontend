@@ -4,7 +4,7 @@ export const ptNonEnglishPostCode = {
   scotlandLink: 'Scotland',
   walesLink: 'Wales',
   guidanceLink: 'guidance on GOV.UK',
-  renterRightsHeading: 'Know your renting rights',
+  renterRightsHeading: 'Rented housing',
   renterRightsUrl: 'https://rentersrights.campaign.gov.scot/',
   noticeVariationRentFromUrl: 'https://www.gov.wales/notice-variation-rent-form-rhw12',
   guidanceUrl: 'https://www.gov.uk/guidance/apply-for-an-open-market-rent-determination',

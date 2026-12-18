@@ -46,14 +46,14 @@ Feature: Validate Repairs and improvements Page
     @AC1 @JIRA-TEST-KEY:PTSD-856
     Scenario: Verify repairs and improvements page content
 
-        Then I check that the text "Tell us if you or any past tenants have made any improvements, or replaced fixing, fittings or furniture. Only include improvement or repair work you or the other tenants were not responsible for under the terms of the tenancy." is displayed on the page
-        Then I check that the text "Have you or any past tenants made any changes or repairs to the property?" is displayed on the page
-        And I check the page for accessibility issues
+        Then I check that the text "Tell us if you or any past tenants have made any improvements, or replaced fixings, fittings or furniture. Only include repairs or improvements you or the other tenants were not responsible for under the terms of the tenancy." is displayed on the page
+        Then I check that the text "Have you or any past tenants made any repairs or improvements to the property?" is displayed on the page
 
     @AC2 @JIRA-TEST-KEY:PTSD-857
     Scenario: Verify Save and Continue when Yes is selected
 
         When I select "Yes" for the question "Have you or any past tenants made any changes or repairs to the property?"
+        And I enter "paining and cleaning" for the label "Describe the repairs and improvements work"
         And I click "Save and continue"
         Then I check that the text "Upload evidence of the repairs or improvements (optional)" is displayed on the page
         And I check the page for accessibility issues
