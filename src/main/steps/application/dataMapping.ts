@@ -2,6 +2,8 @@ import type { Request } from 'express';
 
 import { caseForThisRequest, dateParts, toIsoDate, toNumber } from '../utils/dataMappingHelpers';
 
+import { getHelpWithFeesAnswers } from './review-submit-and-pay/tell-us-if-you-need-help/check-your-answers-help-with-fees/helpWithFeesAnswers';
+
 import { getFormDataString } from '@modules/steps/formBuilder/helpers';
 import type { PTCaseData } from '@services/ccd/ccdCase.interface';
 
@@ -597,9 +599,9 @@ export function prepareApplicationDataForSave(
         },
       };
     }
-    // case 'tellUsIfYouNeedHelp': {
-    //   return {};
-    // }
+    case 'tellUsIfYouNeedHelp': {
+      return { helpWithFeesDetails: getHelpWithFeesAnswers(req, saved?.helpWithFeesDetails) };
+    }
     // case 'checkYourAnswersAndSubmit': {
     //   return {};
     // }
