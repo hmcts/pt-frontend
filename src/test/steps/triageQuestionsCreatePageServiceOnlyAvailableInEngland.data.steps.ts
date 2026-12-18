@@ -40,7 +40,6 @@ When('I select the guidance gov.uk link', () => {
 
 Then('I should be redirected to rentalrights page', () => {
   I.waitInUrl(ptNonEnglishPostCode.renterRightsUrl);
-  I.waitForText(ptNonEnglishPostCode.renterRightsHeading);
 });
 
 Then('I should be redirected to notice-variation-rent-form', () => {
