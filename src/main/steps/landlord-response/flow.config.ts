@@ -33,10 +33,6 @@ export const flowConfig: JourneyFlowConfig = {
       showCondition: (req: Request) => getFormData(req, 'review-proposed-rent').agreeWithRentProposedByTenant === 'No',
     },
     hardship: {
-      showCondition: (req: Request) =>
-        req.session.ccdCase?.noticeOfRentIncreaseDetails?.rentIncreaseToCauseHardship === 'Yes',
-    },
-    hardship: {
       showCondition: (req: Request) => {
         const rentIncreaseToCauseHardship =
           req.session.ccdCase?.noticeOfRentIncreaseDetails?.rentIncreaseToCauseHardship;

@@ -61,20 +61,6 @@ describe('landlord response flow config show conditions', () => {
     expect(isShown('upload-evidence-proposed-rent', answer())).toBe(false);
   });
 
-  it('shows the hardship page only when the rent increase causes hardship', () => {
-    const withHardship = (value?: string) =>
-      makeReq(
-        undefined,
-        {},
-        value === undefined ? {} : { noticeOfRentIncreaseDetails: { rentIncreaseToCauseHardship: value } }
-      );
-
-    expect(isShown('hardship', withHardship('Yes'))).toBe(true);
-    expect(isShown('hardship', withHardship('No'))).toBe(false);
-    expect(isShown('hardship', withHardship())).toBe(false);
-    expect(isShown('hardship', makeReq())).toBe(false);
-  });
-
   it.each([
     ['Yes', true],
     ['No', true],
