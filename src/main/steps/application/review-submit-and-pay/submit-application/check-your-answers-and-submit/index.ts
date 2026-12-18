@@ -1,4 +1,4 @@
-import { flowConfig } from '../../flow.config';
+import { flowConfig } from '../../../flow.config';
 
 import { createFormStep } from '@modules/steps';
 import type { StepDefinition } from '@modules/steps/stepFormData.interface';
