@@ -47,7 +47,7 @@ describe('application flow config show conditions', () => {
       'Yes',
       ['No'],
     ],
-    ['you-need-to-apply-for-help-with-fees', 'have-you-applied-for-help', 'appliedForHelpWithFees', 'No', ['Yes']],
+    ['have-you-applied-for-help', 'help-with-fees', 'needHelpWithFees', 'Yes', ['No']],
   ];
 
   it.each(singleAnswerGates)('shows %s when %s.%s is %s', (stepName, parentStep, field, showValue) => {
@@ -102,5 +102,28 @@ describe('application flow config show conditions', () => {
     } as unknown as Request;
 
     expect(isShown('upload-tenancy-agreement', req)).toBe(false);
+  });
+
+  describe('you-need-to-apply-for-help-with-fees', () => {
+    it.each([
+      ['Yes', 'No', true],
+      ['Yes', 'Yes', false],
+      ['No', 'No', false],
+      ['No', 'Yes', false],
+      ['No', undefined, false],
+      [undefined, 'No', false],
+      [undefined, undefined, false],
+    ])(
+      'when needHelpWithFees is %s and appliedForHelpWithFees is %s, shown is %s',
+      (needHelpWithFees, appliedForHelpWithFees, shown) => {
+        const stepName = 'you-need-to-apply-for-help-with-fees';
+        const req = makeReq({
+          'help-with-fees': { needHelpWithFees },
+          'have-you-applied-for-help': { appliedForHelpWithFees },
+        });
+
+        expect(isShown(stepName, req)).toBe(shown);
+      }
+    );
   });
 });

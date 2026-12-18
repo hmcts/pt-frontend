@@ -1,4 +1,17 @@
 {
-  "pageTitle": "cyThe fee for this application(placeholder)",
-  "heading": "cyThe fee for this application(placeholder)"
+  "pageTitle": "cy The fee for this application",
+  "heading": "cy The fee for this application",
+  "feeAmount": "cyThis application costs £{{ feeAmount }}.",
+  "hwfInfo": "cy You may be able to get help with paying the fee if you have little or no savings, and either:",
+  "hwfBullet1": "cy get certain benefits",
+  "hwfBullet2": "cy are on a low income",
+  "hwfEligibilityLink": "cy <a class=\"govuk-link govuk-link--no-visited-state\" href=\"https://www.gov.uk/get-help-with-court-fees\" target=\"_blank\" rel=\"noopener noreferrer\">See if you are eligible for help with fees.</a>",
+  "needHelpWithFees": "cy Do you need help with paying the fee for this application?",
+  "hwfYes": "cy Yes, I need help with paying the fee",
+  "hwfNo": "cy No, I do not need help with paying the fee",
+  "errors": {
+    "needHelpWithFees": {
+      "required": "cy Select whether you need help with paying the fee for this application"
+    }
+  }
 }
