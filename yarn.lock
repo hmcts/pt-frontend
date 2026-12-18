@@ -11602,9 +11602,9 @@ __metadata:
   linkType: hard
 
 "libphonenumber-js@npm:^1.13.11":
-  version: 1.13.18
-  resolution: "libphonenumber-js@npm:1.13.18"
-  checksum: 10/5009fe4eb29835270dad7606c06eea46e1f79ed01951598c5baecd94660a1bf1540fef12c0e22e1e5a966a6e10f4e8f770bc0422df22897d23f15e60bfa41253
+  version: 1.13.19
+  resolution: "libphonenumber-js@npm:1.13.19"
+  checksum: 10/40912688d6d32df7fe322534ecc5c82c99ab7e05a92a1bae71fc5c36385672a03148b20de0bd3642336ea6186570f58c4254dd1f673d17836759554087d407b2
   languageName: node
   linkType: hard
 
