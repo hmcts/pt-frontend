@@ -4,7 +4,8 @@
   "errors": {
     "representativeEmailAddress": {
       "required": "Enter an email address",
-      "invalid": "Email address must be in the correct format, like name@example.com"
+      "invalid": "Email address must be in the correct format, like name@example.com",
+      "tooLong": "Email address must be 100 characters or less"
     }
   }
 }

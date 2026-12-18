@@ -12,7 +12,8 @@
     },
     "furnitureProvidedInTenancyDetails": {
       "required": "Enter what furniture is provided in your tenancy",
-      "invalid": "Details about furniture provided must be 2 characters or more"
+      "tooShort": "Details about furniture provided must be 2 characters or more",
+      "tooLong": "Details about furniture provided must be 500 characters or less"
     }
   }
 }

@@ -60,10 +60,15 @@ describe('application do-you-share-the-property-with-landlord step', () => {
 
     it('accepts details up to the limit', () => {
       expect(validate('a'.repeat(MAX_LENGTH))).toBe(true);
+      expect(validate('a'.repeat(MAX_LENGTH - 1) + '\r\n')).toBe(true);
     });
 
     it('returns the error key when the details are too long', () => {
-      expect(validate('a'.repeat(MAX_LENGTH + 1))).toBe('errors.sharePropertyWithLandlordDetails.invalid');
+      expect(validate('a'.repeat(MAX_LENGTH + 1))).toBe('errors.sharePropertyWithLandlordDetails.tooLong');
+    });
+
+    it('returns the too short error key for a single character', () => {
+      expect(validate('a')).toBe('errors.sharePropertyWithLandlordDetails.tooShort');
     });
   });
 

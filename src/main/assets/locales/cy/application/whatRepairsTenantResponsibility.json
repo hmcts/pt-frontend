@@ -3,7 +3,8 @@
   "hint": "cyThis is sometimes written in your tenancy agreement",
   "errors": {
     "tenantRepairsDetails": {
-      "invalid": "cyEnter a valid description of the repairs the tenant is responsible for"
+      "tooShort": "cyRepairs the tenant is responsible for must be 2 characters or more",
+      "tooLong": "cyRepairs the tenant is responsible for must be 500 characters or less"
     }
   }
 }

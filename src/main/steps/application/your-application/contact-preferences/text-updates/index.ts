@@ -1,3 +1,4 @@
+import { getTextLengthError } from '../../../../utils/fieldValidators';
 import { flowConfig } from '../../../flow.config';
 
 import { createFormStep, getFormDataString } from '@modules/steps';
@@ -33,18 +34,19 @@ export const step: StepDefinition = createFormStep({
             textUpdatesPhoneNumber: {
               name: 'textUpdatesPhoneNumber',
               type: 'text',
-              maxLength: 20,
+              maxLength: 16,
               required: true,
-              errorMessage: 'errors.textUpdatesPhoneNumber',
+              errorMessage: 'errors.textUpdatesPhoneNumber.required',
               classes: 'govuk-input--width-10',
               translationKey: {
                 label: 'options.yesTextBox.label',
               },
               validator: (value): boolean | string => {
                 if (value && !isValidMobilePhoneNumber(value as string)) {
-                  return 'errors.textUpdatesPhoneNumber';
+                  return 'errors.textUpdatesPhoneNumber.invalid';
                 }
-                return true;
+                const lengthError = getTextLengthError(value as string, 0, 16);
+                return lengthError ? `errors.textUpdatesPhoneNumber.${lengthError}` : true;
               },
             },
           },

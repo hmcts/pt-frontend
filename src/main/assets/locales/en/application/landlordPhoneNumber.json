@@ -3,7 +3,8 @@
   "questionHint": "Enter the landlord's phone number written on your notice proposing a new rent or tenancy agreement",
   "errors": {
     "landlordPhoneNumber": {
-      "invalid": "Enter a valid phone number for your landlord"
+      "invalid": "Enter a valid phone number for your landlord",
+      "tooLong": "Phone number must be 16 characters or less"
     }
   }
 }

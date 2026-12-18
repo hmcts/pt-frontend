@@ -1,3 +1,4 @@
+import { getTextLengthError } from '../../../utils/fieldValidators';
 import { flowConfig } from '../../flow.config';
 
 import { createFormStep, getFormDataString } from '@modules/steps';
@@ -25,6 +26,7 @@ export const step: StepDefinition = createFormStep({
     {
       name: 'addressLine1',
       type: 'text',
+      maxLength: 100,
       required: true,
       isPageHeading: false,
       classes: 'govuk-!-width-full',
@@ -34,15 +36,14 @@ export const step: StepDefinition = createFormStep({
         autocomplete: 'address-line1',
       },
       validator: (value): boolean | string => {
-        if (value && String(value).length < 2) {
-          return 'errors.addressLine1.invalid';
-        }
-        return true;
+        const lengthError = getTextLengthError(value as string, 2, 100);
+        return lengthError ? `errors.addressLine1.${lengthError}` : true;
       },
     },
     {
       name: 'addressLine2',
       type: 'text',
+      maxLength: 100,
       required: false,
       isPageHeading: false,
       classes: 'govuk-!-width-full',
@@ -51,15 +52,14 @@ export const step: StepDefinition = createFormStep({
         autocomplete: 'address-line2',
       },
       validator: (value): boolean | string => {
-        if (value && String(value).length < 2) {
-          return 'errors.addressLine2.invalid';
-        }
-        return true;
+        const lengthError = getTextLengthError(value as string, 2, 100);
+        return lengthError ? `errors.addressLine2.${lengthError}` : true;
       },
     },
     {
       name: 'postTown',
       type: 'text',
+      maxLength: 100,
       required: true,
       isPageHeading: false,
       classes: 'govuk-!-width-two-thirds',
@@ -69,15 +69,14 @@ export const step: StepDefinition = createFormStep({
         autocomplete: 'address-level2',
       },
       validator: (value): boolean | string => {
-        if (value && String(value).length < 2) {
-          return 'errors.postTown.invalid';
-        }
-        return true;
+        const lengthError = getTextLengthError(value as string, 2, 100);
+        return lengthError ? `errors.postTown.${lengthError}` : true;
       },
     },
     {
       name: 'county',
       type: 'text',
+      maxLength: 100,
       required: false,
       isPageHeading: false,
       classes: 'govuk-!-width-two-thirds',
@@ -86,15 +85,14 @@ export const step: StepDefinition = createFormStep({
         autocomplete: 'address-level1',
       },
       validator: (value): boolean | string => {
-        if (value && String(value).length < 2) {
-          return 'errors.county.invalid';
-        }
-        return true;
+        const lengthError = getTextLengthError(value as string, 2, 100);
+        return lengthError ? `errors.county.${lengthError}` : true;
       },
     },
     {
       name: 'postcode',
       type: 'text',
+      maxLength: 16,
       required: true,
       isPageHeading: false,
       classes: 'govuk-!-width-one-third',
@@ -107,7 +105,8 @@ export const step: StepDefinition = createFormStep({
         if (value && !isValidPostcode(value as string)) {
           return 'errors.postcode.invalid';
         }
-        return true;
+        const lengthError = getTextLengthError(value as string, 0, 16);
+        return lengthError ? `errors.postcode.${lengthError}` : true;
       },
     },
   ],

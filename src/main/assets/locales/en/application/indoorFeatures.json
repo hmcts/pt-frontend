@@ -7,7 +7,8 @@
   "questionTitle": "Tell us about the property's indoor features (optional)",
   "errors": {
     "indoorFeatures": {
-      "invalid": "Enter a valid description of the property's indoor features"
+      "tooShort": "Details about the property's indoor features must be 2 characters or more",
+      "tooLong": "Details about the property's indoor features must be 500 characters or less"
     }
   }
 }

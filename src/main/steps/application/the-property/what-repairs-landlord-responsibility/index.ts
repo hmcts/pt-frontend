@@ -1,4 +1,4 @@
-import { textAreaIsValidLength } from '../../../utils/fieldValidators';
+import { getTextLengthError, textAreaIsValidLength } from '../../../utils/fieldValidators';
 import { flowConfig } from '../../flow.config';
 
 import { createFormStep, getFormDataString } from '@modules/steps';
@@ -21,16 +21,15 @@ export const step: StepDefinition = createFormStep({
   fields: [
     {
       name: 'landlordRepairsDetails',
-      type: 'textarea',
+      type: 'character-count',
+      maxLength: 500,
       required: false,
       isPageHeading: true,
       labelClasses: 'govuk-label--l',
       translationKey: { label: 'pageTitle', hint: 'hint' },
       validator: (value): boolean | string => {
-        if (value && String(value).length > 500) {
-          return 'errors.landlordRepairsDetails.invalid';
-        }
-        return true;
+        const lengthError = getTextLengthError(value as string, 2, 500);
+        return lengthError ? `errors.landlordRepairsDetails.${lengthError}` : true;
       },
     },
   ],

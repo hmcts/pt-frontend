@@ -2,6 +2,7 @@ import {
   getTextLengthError,
   getTooShortErrorIfUnderMinimumCharacters,
   looksLikeHtml,
+  normaliseLineBreaks,
   stripHtmlTags,
   textAreaIsValidLength,
 } from '../../../../main/steps/utils/fieldValidators';
@@ -50,6 +51,12 @@ describe('stripHtmlTags', () => {
   it('leaves plain-text XSS-style attribute injection unchanged (spike gap)', () => {
     const input = '" onfocus="alert(1)';
     expect(stripHtmlTags(input)).toBe(input);
+  });
+});
+
+describe('normaliseLineBreaks', () => {
+  it('turns a CRLF or a lone CR into a single LF', () => {
+    expect(normaliseLineBreaks('a\r\nb\rc\nd')).toBe('a\nb\nc\nd');
   });
 });
 
@@ -118,6 +125,12 @@ describe('textAreaIsValidLength', () => {
 
     it('returns true set to min 3 characters and 3 characters or more', () => {
       expect(getTooShortErrorIfUnderMinimumCharacters('abc', 'landlordAddressLine1')).toBe(true);
+    });
+
+    it('counts a line break as one character', () => {
+      expect(getTooShortErrorIfUnderMinimumCharacters('ab\r\n', 'landlordAddressLine1', 4)).toBe(
+        'errors.landlordAddressLine1.tooShort'
+      );
     });
 
     it('returns true when blank value', () => {

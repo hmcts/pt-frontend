@@ -11,21 +11,26 @@
   "errors": {
     "addressLine1": {
       "required": "Enter address line 1",
-      "invalid": "Address line 1 must be 2 characters or more"
+      "tooShort": "Address line 1 must be 2 characters or more",
+      "tooLong": "Address line 1 must be 100 characters or less"
     },
     "addressLine2": {
-      "invalid": "Address line 2 must be 2 characters or more"
+      "tooShort": "Address line 2 must be 2 characters or more",
+      "tooLong": "Address line 2 must be 100 characters or less"
     },
     "postTown": {
       "required": "Enter town or city",
-      "invalid": "Town or city must be 2 characters or more"
+      "tooShort": "Town or city must be 2 characters or more",
+      "tooLong": "Town or city must be 100 characters or less"
     },
     "county": {
-      "invalid": "County must be 2 characters or more"
+      "tooShort": "County must be 2 characters or more",
+      "tooLong": "County must be 100 characters or less"
     },
     "postcode": {
       "required": "Enter postcode",
-      "invalid": "Enter a valid postcode"
+      "invalid": "Enter a valid postcode",
+      "tooLong": "Postcode must be 16 characters or less"
     }
   }
 }

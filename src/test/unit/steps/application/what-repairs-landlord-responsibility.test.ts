@@ -42,10 +42,15 @@ describe('application what-repairs-landlord-responsibility step', () => {
 
     it('accepts an answer up to the limit', () => {
       expect(validate('a'.repeat(MAX_LENGTH))).toBe(true);
+      expect(validate('a'.repeat(MAX_LENGTH - 1) + '\r\n')).toBe(true);
     });
 
     it('returns the error key when the answer is too long', () => {
-      expect(validate('a'.repeat(MAX_LENGTH + 1))).toBe('errors.landlordRepairsDetails.invalid');
+      expect(validate('a'.repeat(MAX_LENGTH + 1))).toBe('errors.landlordRepairsDetails.tooLong');
+    });
+
+    it('returns the too short error key for a single character', () => {
+      expect(validate('a')).toBe('errors.landlordRepairsDetails.tooShort');
     });
   });
 

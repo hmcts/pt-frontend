@@ -1,3 +1,4 @@
+import { getTextLengthError } from '../../../utils/fieldValidators';
 import { flowConfig } from '../../flow.config';
 
 import { createFormStep, getFormDataString } from '@modules/steps';
@@ -22,6 +23,7 @@ export const step: StepDefinition = createFormStep({
     {
       name: 'landlordEmailAddress',
       type: 'text',
+      maxLength: 100,
       required: false,
       isPageHeading: true,
       labelClasses: 'govuk-label--l',
@@ -32,7 +34,8 @@ export const step: StepDefinition = createFormStep({
         if (value && !isValidEmail(value as string)) {
           return 'errors.landlordEmailAddress.invalid';
         }
-        return true;
+        const lengthError = getTextLengthError(value as string, 0, 100);
+        return lengthError ? `errors.landlordEmailAddress.${lengthError}` : true;
       },
     },
   ],

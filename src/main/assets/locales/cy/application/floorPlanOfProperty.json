@@ -11,7 +11,8 @@
       "required": "cy Enter whether you have a floor plan of the property"
     },
     "floorPlanManualDetails": {
-      "invalid": "cy Enter a valid description of the property layout"
+      "tooShort": "cyRooms and their sizes must be 2 characters or more",
+      "tooLong": "cyRooms and their sizes must be 500 characters or less"
     }
   }
 }
