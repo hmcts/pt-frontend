@@ -169,6 +169,33 @@ describe('prepareLandlordResponseDataForSave', () => {
         },
       });
     });
+    it('maps the corrected landlord address from session form data', () => {
+      const req = reqWithAnswers(CASE_REF, {
+        'landlords-address': {
+          landlordAddressCorrect: 'No',
+          'landlordAddressCorrect.addressLine1': '1 Main Street',
+          'landlordAddressCorrect.addressLine2': 'Flat 2',
+          'landlordAddressCorrect.postTown': 'London',
+          'landlordAddressCorrect.county': 'Greater London',
+          'landlordAddressCorrect.postcode': 'SW1A 1AA',
+          'landlordAddressCorrect.country': 'GB',
+        },
+      });
+
+      expect(prepareLandlordResponseDataForSave('yourResponse', req, savedResponse({}))).toEqual({
+        landlordResponse: expect.objectContaining({
+          landlordAddressCorrect: 'No',
+          landlordAddress: {
+            addressLine1: '1 Main Street',
+            addressLine2: 'Flat 2',
+            postTown: 'London',
+            county: 'Greater London',
+            postcode: 'SW1A 1AA',
+            country: 'GB',
+          },
+        }),
+      });
+    });
   });
 
   it.each(['unknownSection', 'yourPhoneNumber'])('returns an empty object for the unmapped section %s', sectionId => {
