@@ -149,7 +149,7 @@ export function prepareApplicationDataForSave(
         noticeOfRentIncreaseDetails: {
           receivedLandlordNoticeProposingNewRent,
           noUploadOfNoticeProposingNewRentReason: hasNotice
-            ? undefined
+            ? ''
             : (getFormDataString(
                 req,
                 'have-landlords-notice',
@@ -163,12 +163,12 @@ export function prepareApplicationDataForSave(
                   'your-notice-proposing-a-new-rent',
                   'noticeLegallyValid.noticeNotLegallyValidDetails'
                 ) ?? noticeDetails?.noticeNotLegallyValidDetails)
-              : undefined,
+              : '',
           rentIncreaseToCauseHardship,
           rentIncreaseToCauseHardshipDetails: causesHardship
             ? (getFormDataString(req, 'hardship', 'rentIncreaseToCauseHardship.rentIncreaseToCauseHardshipDetails') ??
               noticeDetails?.rentIncreaseToCauseHardshipDetails)
-            : undefined,
+            : '',
         },
       };
     }

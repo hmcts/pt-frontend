@@ -1,7 +1,7 @@
 import { textAreaIsValidLength } from '../../../../utils/fieldValidators';
 import { flowConfig } from '../../../flow.config';
 
-import { createFormStep, getFormData } from '@modules/steps';
+import { createFormStep, getFormData, getFormDataString } from '@modules/steps';
 import type { StepDefinition } from '@modules/steps/stepFormData.interface';
 import { PTCaseData } from '@services/ccd/ccdCase.interface';
 
@@ -20,7 +20,7 @@ export const step: StepDefinition = createFormStep({
     const stepData = getFormData(req, stepName);
 
     if (stepData.noticeLegallyValid !== 'No') {
-      delete stepData.noticeNotLegallyValidDetails;
+      delete stepData['noticeLegallyValid.noticeNotLegallyValidDetails'];
     }
   },
   translationKeys: {
@@ -59,6 +59,20 @@ export const step: StepDefinition = createFormStep({
       ],
     },
   ],
+  getInitialFormData: req => {
+    const details = req.session.ccdCase?.noticeOfRentIncreaseDetails;
+    const noticeLegallyValid = getFormDataString(req, stepName, 'noticeLegallyValid') ?? details?.noticeLegallyValid;
+    const noticeNotLegallyValidDetails =
+      getFormDataString(req, stepName, 'noticeLegallyValid.noticeNotLegallyValidDetails') ??
+      (noticeLegallyValid === 'No' ? details?.noticeNotLegallyValidDetails : undefined);
+
+    return {
+      ...(noticeLegallyValid && { noticeLegallyValid }),
+      ...(noticeNotLegallyValidDetails && {
+        'noticeLegallyValid.noticeNotLegallyValidDetails': noticeNotLegallyValidDetails,
+      }),
+    };
+  },
 });
 
 function isAnswered(ccdCase: PTCaseData | undefined): boolean {
