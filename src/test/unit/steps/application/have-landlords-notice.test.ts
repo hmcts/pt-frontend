@@ -115,5 +115,60 @@ describe('application have-landlords-notice step', () => {
     it('returns nothing when the question has not been answered', () => {
       expect(capturedConfig.getInitialFormData(makeReq())).toEqual({});
     });
+
+    it('does not prefill the saved reason when the answer in the session is Yes', () => {
+      const req = makeReq(
+        { 'have-landlords-notice': { receivedLandlordNoticeProposingNewRent: 'Yes' } },
+        { receivedLandlordNoticeProposingNewRent: 'No', noUploadOfNoticeProposingNewRentReason: 'Stale case reason' }
+      );
+
+      expect(capturedConfig.getInitialFormData(req)).toEqual({ receivedLandlordNoticeProposingNewRent: 'Yes' });
+    });
+
+    it('does not prefill the saved reason when the saved answer is Yes', () => {
+      const req = makeReq(
+        {},
+        { receivedLandlordNoticeProposingNewRent: 'Yes', noUploadOfNoticeProposingNewRentReason: 'Stale case reason' }
+      );
+
+      expect(capturedConfig.getInitialFormData(req)).toEqual({ receivedLandlordNoticeProposingNewRent: 'Yes' });
+    });
+
+    it('does not bring back an emptied reason from the saved case', () => {
+      const req = makeReq(
+        {
+          'have-landlords-notice': {
+            receivedLandlordNoticeProposingNewRent: 'No',
+            'receivedLandlordNoticeProposingNewRent.noUploadOfNoticeProposingNewRentReason': '',
+          },
+        },
+        { receivedLandlordNoticeProposingNewRent: 'No', noUploadOfNoticeProposingNewRentReason: 'Stale case reason' }
+      );
+
+      expect(capturedConfig.getInitialFormData(req)).toEqual({ receivedLandlordNoticeProposingNewRent: 'No' });
+    });
+  });
+
+  describe('beforeRedirect', () => {
+    const stepName = 'have-landlords-notice';
+    const reasonField = 'receivedLandlordNoticeProposingNewRent.noUploadOfNoticeProposingNewRentReason';
+    const run = (stepData: Record<string, unknown>): Record<string, unknown> => {
+      const req = makeReq({ [stepName]: stepData });
+      capturedConfig.beforeRedirect(req);
+      return stepData;
+    };
+
+    it('keeps the reason when the answer is No', () => {
+      expect(run({ receivedLandlordNoticeProposingNewRent: 'No', [reasonField]: 'some text' })).toEqual({
+        receivedLandlordNoticeProposingNewRent: 'No',
+        [reasonField]: 'some text',
+      });
+    });
+
+    it('clears the previously saved reason when the answer changes to Yes', () => {
+      expect(run({ receivedLandlordNoticeProposingNewRent: 'Yes', [reasonField]: 'stale text' })).toEqual({
+        receivedLandlordNoticeProposingNewRent: 'Yes',
+      });
+    });
   });
 });
