@@ -20,7 +20,7 @@ export const step: StepDefinition = createFormStep({
     const stepData = getFormData(req, stepName);
 
     if (stepData.receivedLandlordNoticeProposingNewRent !== 'No') {
-      delete stepData.noUploadOfNoticeProposingNewRentReason;
+      delete stepData['receivedLandlordNoticeProposingNewRent.noUploadOfNoticeProposingNewRentReason'];
     }
   },
   translationKeys: {
@@ -77,7 +77,10 @@ export const step: StepDefinition = createFormStep({
         req,
         'have-landlords-notice',
         'receivedLandlordNoticeProposingNewRent.noUploadOfNoticeProposingNewRentReason'
-      ) ?? caseData?.noticeOfRentIncreaseDetails?.noUploadOfNoticeProposingNewRentReason;
+      ) ??
+      (receivedLandlordNoticeProposingNewRent === 'No'
+        ? caseData?.noticeOfRentIncreaseDetails?.noUploadOfNoticeProposingNewRentReason
+        : undefined);
 
     return {
       ...(receivedLandlordNoticeProposingNewRent && { receivedLandlordNoticeProposingNewRent }),
