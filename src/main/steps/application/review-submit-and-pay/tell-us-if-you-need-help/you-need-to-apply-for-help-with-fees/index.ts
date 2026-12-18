@@ -1,4 +1,6 @@
 import { flowConfig } from '../../../flow.config';
+import { getValidatedCase } from '../../../section-cya/cyaRow';
+import { getHelpWithFeesAnswers } from '../check-your-answers-help-with-fees/helpWithFeesAnswers';
 
 import { createFormStep, getFormData } from '@modules/steps';
 import type { StepDefinition } from '@modules/steps/stepFormData.interface';
@@ -15,7 +17,10 @@ export const step: StepDefinition = createFormStep({
   customTemplate: `${__dirname}/youNeedToApplyForHelpWithFees.njk`,
   showCancelButton: false,
   isAnswered: req =>
-    Boolean(req.session.ccdCase?.referenceNumber && isValidHelpWithFeesReference(req.session.ccdCase.referenceNumber)),
+    Boolean(
+      req.session.ccdCase?.helpWithFeesDetails?.referenceNumber &&
+      isValidHelpWithFeesReference(req.session.ccdCase.helpWithFeesDetails.referenceNumber)
+    ),
   beforeRedirect: req => {
     const stepData = getFormData(req, stepName);
 
@@ -52,4 +57,14 @@ export const step: StepDefinition = createFormStep({
       },
     },
   ],
+  getInitialFormData: req => {
+    const { appliedForHelpWithFees, referenceNumber } = getHelpWithFeesAnswers(
+      req,
+      getValidatedCase(req)?.helpWithFeesDetails
+    );
+
+    return {
+      ...(appliedForHelpWithFees === 'No' && referenceNumber && { referenceNumber }),
+    };
+  },
 });

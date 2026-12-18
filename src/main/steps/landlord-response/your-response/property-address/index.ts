@@ -1,3 +1,5 @@
+import escapeHtml from 'escape-html';
+
 import { flowConfig } from '../../flow.config';
 
 import { createFormStep, getFormData } from '@modules/steps';
@@ -42,6 +44,7 @@ export const step: StepDefinition = createFormStep({
         ccdCase?.propertyDetails?.postcode,
       ]
         .filter(Boolean)
+        .map(line => escapeHtml(line as string))
         .join('<br>'),
     };
   },

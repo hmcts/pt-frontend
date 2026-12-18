@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-import { PtApiClient } from '@services/ptApi/ptApiClient';
+import { APPLICATION_FEE_CODE, PtApiClient } from '@services/ptApi/ptApiClient';
 
 jest.mock('@modules/logger', () => ({
   Logger: {
@@ -217,5 +217,41 @@ describe('getCardPaymentStatus', () => {
     await expect(ptApiInstance.getCardPaymentStatus('RC-1234-5678-9012-3456')).rejects.toThrow(
       'Card payment status could not be fetched'
     );
+  });
+});
+
+describe('getFeeDetails', () => {
+  beforeEach(() => jest.clearAllMocks());
+
+  test('Should get the fee details', async () => {
+    const mockedAxios = axios as jest.Mocked<typeof axios>;
+    mockedAxios.get.mockResolvedValue({
+      data: {
+        code: 'APPLICATION_FEE_CODE',
+        description: 'application fee',
+        feeAmount: 47,
+        version: 1,
+      },
+    });
+
+    const ptApiInstance = new PtApiClient(mockedAxios);
+    const result = await ptApiInstance.getFeeDetails(APPLICATION_FEE_CODE);
+
+    expect(mockedAxios.get).toHaveBeenCalledWith('/fees/APPLICATION_FEE');
+    expect(result).toEqual({
+      code: 'APPLICATION_FEE_CODE',
+      description: 'application fee',
+      feeAmount: 47,
+      version: 1,
+    });
+  });
+
+  test('Should throw error when the fee details could not be fetched', async () => {
+    const mockedAxios = axios as jest.Mocked<typeof axios>;
+    mockedAxios.get.mockRejectedValue(new Error('Failed to get fee details'));
+
+    const ptApiInstance = new PtApiClient(mockedAxios);
+
+    await expect(ptApiInstance.getFeeDetails(APPLICATION_FEE_CODE)).rejects.toThrow('Failed to get fee details');
   });
 });

@@ -1,4 +1,24 @@
 {
-  "pageTitle": "Check your answers - Help with fees(placeholder)",
-  "heading": "Check your answers - Help with fees(placeholder)"
+  "pageTitle": "Check your answers - Help with fees",
+  "heading": "Check your answers",
+  "cardTitle": "Help with fees",
+  "rows": {
+    "needHelpWithFees": {
+      "label": "Do you need help with paying the fee for this application?",
+      "changeHidden": "need help with paying the fee",
+      "options": {
+        "Yes": "Yes, I need help with paying the fee",
+        "No": "No, I do not need help with paying the fee"
+      }
+    },
+    "appliedForHelpWithFees": {
+      "label": "Have you already applied for help with your application fee?",
+      "changeHidden": "already applied for help with fees"
+    },
+    "referenceNumber": {
+      "label": "Help with fees reference number",
+      "changeHidden": "help with fees reference number"
+    }
+  },
+  "reviewAndChangeInfo": "You can review and change your answers before you submit your application."
 }

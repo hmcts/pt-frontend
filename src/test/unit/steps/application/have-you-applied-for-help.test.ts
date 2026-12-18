@@ -3,6 +3,13 @@ import type { Environment } from 'nunjucks';
 
 import { step } from '../../../../main/steps/application/review-submit-and-pay/tell-us-if-you-need-help/have-you-applied-for-help';
 
+import { createFormStep } from '@modules/steps';
+
+jest.mock('@modules/steps', () => {
+  const actual = jest.requireActual('@modules/steps');
+  return { ...actual, createFormStep: jest.fn(actual.createFormStep) };
+});
+
 jest.mock('../../../../main/modules/steps/i18n', () => ({
   loadStepNamespace: jest.fn(),
   getStepTranslations: jest.fn(() => ({})),
@@ -101,15 +108,64 @@ describe('application have-you-applied-for-help step', () => {
     });
 
     it('is answered when the saved answer is No', () => {
-      expect(isAnswered({ appliedForHelpWithFees: 'No' })).toBe(true);
+      expect(isAnswered({ helpWithFeesDetails: { appliedForHelpWithFees: 'No' } })).toBe(true);
     });
 
     it('is answered when the saved answer is Yes with a valid reference number', () => {
-      expect(isAnswered({ appliedForHelpWithFees: 'Yes', referenceNumber: 'HWF-A1B-23C' })).toBe(true);
+      expect(
+        isAnswered({ helpWithFeesDetails: { appliedForHelpWithFees: 'Yes', referenceNumber: 'HWF-A1B-23C' } })
+      ).toBe(true);
     });
 
     it('is not answered when the saved answer is No without a valid reference number', () => {
-      expect(isAnswered({ appliedForHelpWithFees: 'No' })).toBe(true);
+      expect(isAnswered({ helpWithFeesDetails: { appliedForHelpWithFees: 'No' } })).toBe(true);
+    });
+  });
+
+  describe('getInitialFormData', () => {
+    const config = (createFormStep as jest.Mock).mock.calls[0][0];
+
+    const getInitialFormData = (
+      formData: Record<string, unknown> = {},
+      helpWithFeesDetails?: Record<string, unknown>
+    ): unknown =>
+      config.getInitialFormData({
+        params: { caseReference: CASE_REF },
+        session: {
+          formData: { [CASE_REF]: formData },
+          ccdCase: { caseReference: CASE_REF, helpWithFeesDetails },
+        },
+      } as unknown as Request);
+
+    it('returns nothing when the question has not been answered', () => {
+      expect(getInitialFormData()).toEqual({});
+    });
+
+    it('falls back to the saved case', () => {
+      const saved = { needHelpWithFees: 'Yes', appliedForHelpWithFees: 'Yes', referenceNumber: 'HWF-A1B-23C' };
+
+      expect(getInitialFormData({}, saved)).toEqual({
+        appliedForHelpWithFees: 'Yes',
+        [referenceNumberField]: 'HWF-A1B-23C',
+      });
+    });
+
+    it('prefers form data over the saved case', () => {
+      const formData = {
+        'have-you-applied-for-help': { appliedForHelpWithFees: 'Yes', [referenceNumberField]: 'HWF-Z9Y-87X' },
+      };
+      const saved = { needHelpWithFees: 'Yes', appliedForHelpWithFees: 'Yes', referenceNumber: 'HWF-A1B-23C' };
+
+      expect(getInitialFormData(formData, saved)).toEqual({
+        appliedForHelpWithFees: 'Yes',
+        [referenceNumberField]: 'HWF-Z9Y-87X',
+      });
+    });
+
+    it('does not prefill a reference number entered on the you-need-to-apply page', () => {
+      const saved = { needHelpWithFees: 'Yes', appliedForHelpWithFees: 'No', referenceNumber: 'HWF-A1B-23C' };
+
+      expect(getInitialFormData({}, saved)).toEqual({ appliedForHelpWithFees: 'No' });
     });
   });
 });
