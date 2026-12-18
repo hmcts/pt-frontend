@@ -5,7 +5,7 @@
   "hwfInfo": "You may be able to get help with paying the fee if you have little or no savings, and either:",
   "hwfBullet1": "get certain benefits",
   "hwfBullet2": "are on a low income",
-  "hwfEligibilityLink": "<a class=\"govuk-link govuk-link--no-visited-state\" href=\"\">See if you are eligible for help with fees.</a>",
+  "hwfEligibilityLink": "<a class=\"govuk-link govuk-link--no-visited-state\" href=\"https://www.gov.uk/get-help-with-court-fees\" target=\"_blank\" rel=\"noopener noreferrer\">See if you are eligible for help with fees.</a>",
   "needHelpWithFees": "Do you need help with paying the fee for this application?",
   "hwfYes": "Yes, I need help with paying the fee",
   "hwfNo": "No, I do not need help with paying the fee",
