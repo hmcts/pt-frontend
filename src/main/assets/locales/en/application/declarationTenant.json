@@ -1,0 +1,15 @@
+{
+  "pageTitle": "Declaration",
+  "heading": "Declaration",
+  "checkbox": {
+    "fieldLabel": "Declaration",
+    "option": "I confirm that, to the best of my knowledge the information I have provided in this application is accurate and true."
+  },
+  "buttons": {
+    "saveAndContinue": "Save and continue",
+    "submitApplication": "Submit application"
+  },
+  "errors": {
+    "declaration": "Select to confirm that the information you have provided is true"
+  }
+}
