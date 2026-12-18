@@ -160,7 +160,7 @@ const sectionDefs = [
       'extraSupport',
       'tellUsIfYouNeedHelp',
     ],
-    steps: ['check-your-answers-and-submit'],
+    steps: ['check-your-answers-and-submit', 'declaration-tenant', 'pay-fee', 'submission-confirmation'],
   },
 ] as const satisfies readonly {
   id: string;
