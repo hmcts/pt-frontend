@@ -4,6 +4,8 @@ import { requireCaseState } from '../../../main/middleware/requireCaseState';
 
 const CASE_REFERENCE = '1234123412341234';
 const DRAFT = 'AWAITING_SUBMISSION_TO_HMCTS';
+const SUBMITTED = 'PENDING_CASE_ISSUED';
+const PENDING_DISPOSAL = 'PendingDisposal';
 
 const getCaseMock = jest.fn();
 
@@ -28,6 +30,11 @@ describe('requireCaseState', () => {
     return { req, res, next };
   };
 
+  const stepStates = {
+    'submission-confirmation': [SUBMITTED],
+    'delete-application-success': [PENDING_DISPOSAL],
+  };
+
   beforeEach(() => {
     getCaseMock.mockReset();
   });
@@ -46,13 +53,13 @@ describe('requireCaseState', () => {
   it('allows any of several allowed states', async () => {
     getCaseMock.mockResolvedValue({ state: 'CASE_ISSUED' });
 
-    const { next } = await run({ allowedStates: ['PENDING_CASE_ISSUED', 'CASE_ISSUED'] });
+    const { next } = await run({ allowedStates: [SUBMITTED, 'CASE_ISSUED'] });
 
     expect(next).toHaveBeenCalledWith();
   });
 
   it('redirects home when the case is in another state', async () => {
-    getCaseMock.mockResolvedValue({ state: 'PENDING_CASE_ISSUED' });
+    getCaseMock.mockResolvedValue({ state: SUBMITTED });
 
     const { res, next } = await run({ allowedStates: [DRAFT] });
 
@@ -61,7 +68,7 @@ describe('requireCaseState', () => {
   });
 
   it('redirects to redirectTo when given', async () => {
-    getCaseMock.mockResolvedValue({ state: 'PENDING_CASE_ISSUED' });
+    getCaseMock.mockResolvedValue({ state: SUBMITTED });
 
     const { res } = await run({ allowedStates: [DRAFT], redirectTo: '/case-overview' });
 
@@ -77,27 +84,51 @@ describe('requireCaseState', () => {
     expect(next).not.toHaveBeenCalled();
   });
 
-  it('skips the check for exempt steps without calling the API', async () => {
-    const { res, next } = await run(
-      { allowedStates: [DRAFT], except: ['submission-confirmation'] },
-      `/${CASE_REFERENCE}/submission-confirmation`
-    );
+  it.each([
+    ['submission-confirmation', SUBMITTED],
+    ['delete-application-success', PENDING_DISPOSAL],
+  ])('allows %s when the case is in its step state %s', async (step, state) => {
+    getCaseMock.mockResolvedValue({ state });
 
-    expect(getCaseMock).not.toHaveBeenCalled();
+    const { req, res, next } = await run({ allowedStates: [DRAFT], stepStates }, `/${CASE_REFERENCE}/${step}`);
+
+    expect(getCaseMock).toHaveBeenCalledWith(CASE_REFERENCE);
+    expect(req.session.ccdCase).toEqual({ state });
     expect(next).toHaveBeenCalledWith();
     expect(res.redirect).not.toHaveBeenCalled();
   });
 
-  it('still checks steps that are not exempt', async () => {
-    getCaseMock.mockResolvedValue({ state: 'PENDING_CASE_ISSUED' });
+  it.each(['submission-confirmation', 'delete-application-success'])(
+    'redirects from %s when the case is still a draft',
+    async step => {
+      getCaseMock.mockResolvedValue({ state: DRAFT });
 
-    const { res } = await run(
-      { allowedStates: [DRAFT], except: ['submission-confirmation'] },
+      const { res, next } = await run({ allowedStates: [DRAFT], stepStates }, `/${CASE_REFERENCE}/${step}`);
+
+      expect(res.redirect).toHaveBeenCalledWith(303, '/');
+      expect(next).not.toHaveBeenCalled();
+    }
+  );
+
+  it('uses allowedStates for steps without their own states', async () => {
+    getCaseMock.mockResolvedValue({ state: SUBMITTED });
+
+    const { res, next } = await run(
+      { allowedStates: [DRAFT], stepStates },
       `/${CASE_REFERENCE}/check-your-answers-and-submit`
     );
 
-    expect(getCaseMock).toHaveBeenCalled();
     expect(res.redirect).toHaveBeenCalledWith(303, '/');
+    expect(next).not.toHaveBeenCalled();
+  });
+
+  it('ignores inherited object keys as step names', async () => {
+    getCaseMock.mockResolvedValue({ state: DRAFT });
+
+    const { res, next } = await run({ allowedStates: [DRAFT], stepStates }, `/${CASE_REFERENCE}/constructor`);
+
+    expect(next).toHaveBeenCalledWith();
+    expect(res.redirect).not.toHaveBeenCalled();
   });
 
   it('passes API errors to next', async () => {

@@ -69,7 +69,10 @@ export const journeyRegistry: Record<string, JourneyConfig> = {
       requireCaseRole(CaseRole.CREATOR),
       requireCaseState({
         allowedStates: ['AWAITING_SUBMISSION_TO_HMCTS'],
-        except: ['submission-confirmation', 'delete-application-success'],
+        stepStates: {
+          'submission-confirmation': ['PENDING_CASE_ISSUED'],
+          'delete-application-success': ['PendingDisposal'],
+        },
       }),
     ],
     default: {
