@@ -1,3 +1,4 @@
+import { getTextLengthError } from '../../../utils/fieldValidators';
 import { flowConfig } from '../../flow.config';
 
 import { createFormStep, getFormDataString } from '@modules/steps';
@@ -18,17 +19,16 @@ export const step: StepDefinition = createFormStep({
   fields: [
     {
       name: 'indoorFeatures',
-      type: 'textarea',
+      type: 'character-count',
+      maxLength: 500,
       required: false,
       isPageHeading: false,
       labelClasses: 'govuk-label--m',
       legendClasses: 'govuk-fieldset__legend--m',
       translationKey: { label: 'questionTitle' },
       validator: (value): boolean | string => {
-        if (value && String(value).length > 500) {
-          return 'errors.indoorFeatures.invalid';
-        }
-        return true;
+        const lengthError = getTextLengthError(value as string, 2, 500);
+        return lengthError ? `errors.indoorFeatures.${lengthError}` : true;
       },
     },
   ],

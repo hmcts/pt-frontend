@@ -12,7 +12,8 @@
     },
     "otherFacilitiesDetails": {
       "required": "cy Enter what other facilities your tenancy includes",
-      "invalid": "cy Enter a valid description of the other facilities your tenancy includes"
+      "tooShort": "cyOther facilities must be 2 characters or more",
+      "tooLong": "cyOther facilities must be 500 characters or less"
     }
   }
 }

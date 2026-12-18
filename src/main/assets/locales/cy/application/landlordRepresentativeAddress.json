@@ -31,7 +31,8 @@
     "representativePostTownMaxLength": "cyTown or city must be 100 characters or less",
     "representativeCountyMaxLength": "cyCounty must be 100 characters or less",
     "postcode": {
-      "invalid": "cyEnter a valid postcode"
+      "invalid": "cyEnter a valid postcode",
+      "tooLong": "cyPostcode must be 16 characters or less"
     }
   }
 }

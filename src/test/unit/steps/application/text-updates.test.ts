@@ -59,7 +59,11 @@ describe('application text-updates step', () => {
     });
 
     it('returns the error key for a number that is not a mobile', () => {
-      expect(validate('01303 715342')).toBe('errors.textUpdatesPhoneNumber');
+      expect(validate('01303 715342')).toBe('errors.textUpdatesPhoneNumber.invalid');
+    });
+
+    it('returns the too long error key for a valid mobile number over the limit', () => {
+      expect(validate('+44 (0) 7400 123 456')).toBe('errors.textUpdatesPhoneNumber.tooLong');
     });
   });
 

@@ -12,7 +12,8 @@
     },
     "additionalServicesProvidedInTenancyDetails": {
       "required": "cy Enter the services provided in your tenancy",
-      "invalid": "cy Details about the services provided must be 2 characters or more"
+      "tooShort": "cyDetails about the services provided must be 2 characters or more",
+      "tooLong": "cyDetails about the services provided must be 500 characters or less"
     }
   }
 }
