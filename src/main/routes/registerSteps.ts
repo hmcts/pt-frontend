@@ -53,8 +53,7 @@ function buildGetMiddleware(
 }
 
 /**
- * Build the guard for steps whose section declares depe
- ndsOn
+ * Build the guard for steps whose section declares dependsOn
  */
 function buildSectionGuards(
   stepName: string,
