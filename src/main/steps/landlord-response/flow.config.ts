@@ -32,5 +32,9 @@ export const flowConfig: JourneyFlowConfig = {
     'upload-evidence-proposed-rent': {
       showCondition: (req: Request) => getFormData(req, 'review-proposed-rent').agreeWithRentProposedByTenant === 'No',
     },
+    hardship: {
+      showCondition: (req: Request) =>
+        req.session.ccdCase?.noticeOfRentIncreaseDetails?.rentIncreaseToCauseHardship === 'Yes',
+    },
   } satisfies Partial<Record<LandlordResponseStepName, StepConfig>>,
 };

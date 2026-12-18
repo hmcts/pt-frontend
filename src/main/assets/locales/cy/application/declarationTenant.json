@@ -1,0 +1,15 @@
+{
+  "pageTitle": "cyDeclaration",
+  "heading": "cyDeclaration",
+  "checkbox": {
+    "fieldLabel": "cyDeclaration",
+    "option": "cyI confirm that, to the best of my knowledge the information I have provided in this application is accurate and true."
+  },
+  "buttons": {
+    "saveAndContinue": "cySave and continue",
+    "submitApplication": "cySubmit application"
+  },
+  "errors": {
+    "declaration": "cySelect to confirm that the information you have provided is true"
+  }
+}

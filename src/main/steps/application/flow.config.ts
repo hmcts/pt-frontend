@@ -1,5 +1,6 @@
 import type { Request } from 'express';
 
+import { getValidatedCase } from './section-cya/cyaRow';
 import { applicationSections } from './sections.config';
 import type { ApplicationStepName } from './stepRegistry';
 
@@ -53,6 +54,12 @@ export const flowConfig: JourneyFlowConfig = {
       showCondition: (req: Request) =>
         getFormData(req, 'other-household-management-charges').anyOtherHouseholdManagementCharges === 'Yes',
     },
+    'pay-fee': {
+      showCondition: (req: Request) => isFeePayable(req),
+    },
+    'submission-confirmation': {
+      preventBack: true,
+    },
     'landlord-representative-details': {
       showCondition: (req: Request) => hasLandlordRepresentative(req),
     },
@@ -84,4 +91,9 @@ function needsHelpWithFees(req: Request): boolean {
 
 function hasNotAppliedForHelpWithFees(req: Request): boolean {
   return getFormData(req, 'have-you-applied-for-help').appliedForHelpWithFees === 'No';
+}
+
+// The fee is not payable once a Help with Fees reference has been provided.
+export function isFeePayable(req: Request): boolean {
+  return !getValidatedCase(req)?.helpWithFeesDetails?.referenceNumber;
 }
