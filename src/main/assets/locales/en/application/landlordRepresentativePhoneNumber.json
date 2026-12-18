@@ -3,7 +3,8 @@
   "heading": "The landlord's representative’s contact phone number (optional)",
   "errors": {
     "representativePhoneNumber": {
-      "invalid": "Phone number must be in the correct format, like 01632 960 001, 07700 900 982 or +44 808 157 0192"
+      "invalid": "Phone number must be in the correct format, like 01632 960 001, 07700 900 982 or +44 808 157 0192",
+      "tooLong": "Phone number must be 16 characters or less"
     }
   }
 }

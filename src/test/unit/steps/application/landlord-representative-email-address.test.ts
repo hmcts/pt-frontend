@@ -20,6 +20,10 @@ describe('application landlord-representative-email-address step', () => {
     it('returns the invalid error key for an email address in the wrong format', () => {
       expect(validate('name.example.com')).toBe('errors.representativeEmailAddress.invalid');
     });
+
+    it('returns the too long error key for a valid email address over the limit', () => {
+      expect(validate(`${'a'.repeat(89)}@example.com`)).toBe('errors.representativeEmailAddress.tooLong');
+    });
   });
 
   describe('getInitialFormData', () => {

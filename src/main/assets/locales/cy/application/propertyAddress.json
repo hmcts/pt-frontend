@@ -29,7 +29,8 @@
     },
     "postcode": {
       "required": "cyEnter postcode",
-      "invalid": "cyEnter a valid postcode"
+      "invalid": "cyEnter a valid postcode",
+      "tooLong": "cyPostcode must be 16 characters or less"
     }
   }
 }
