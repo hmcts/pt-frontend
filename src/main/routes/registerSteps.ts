@@ -2,12 +2,13 @@ import { Application, IRouter, Request, Router } from 'express';
 import type { RequestHandler } from 'express';
 
 import { caseReferenceParamMiddleware, caseSessionScopeMiddleware, oidcMiddleware } from '../middleware';
-import { getFlowConfigForJourney, getStepForJourney, getStepsForJourney, journeyRegistry } from '../steps';
+import { requireSectionAvailable } from '../middleware/requireSectionAvailable';
 
 import { Logger } from '@modules/logger';
 import { getValidatedLanguage, stepDependencyCheckMiddleware, withStepContext } from '@modules/steps';
 import type { JourneyFlowConfig } from '@modules/steps/stepFlow.interface';
 import type { StepDefinition } from '@modules/steps/stepFormData.interface';
+import { getFlowConfigForJourney, getStepForJourney, getStepsForJourney, journeyRegistry } from '@steps';
 
 const logger = Logger.getLogger('registerSteps');
 
@@ -40,14 +41,27 @@ function buildGetMiddleware(
   requiresAuth: boolean,
   flowConfig: JourneyFlowConfig | ((req: Request) => JourneyFlowConfig),
   stepContext: RequestHandler,
+  sectionGuards: RequestHandler[],
   stepMiddleware?: RequestHandler[]
 ): RequestHandler[] {
   const authMiddlewares = requiresAuth ? [oidcMiddleware] : [];
   const dependencyCheck = stepDependencyCheckMiddleware(flowConfig);
 
   return stepMiddleware
-    ? [stepContext, ...authMiddlewares, dependencyCheck, ...stepMiddleware]
-    : [stepContext, ...authMiddlewares, dependencyCheck];
+    ? [stepContext, ...authMiddlewares, ...sectionGuards, dependencyCheck, ...stepMiddleware]
+    : [stepContext, ...authMiddlewares, ...sectionGuards, dependencyCheck];
+}
+
+/**
+ * Build the guard for steps whose section declares dependsOn
+ */
+function buildSectionGuards(
+  stepName: string,
+  flowConfig: JourneyFlowConfig,
+  stepRegistry: Record<string, StepDefinition>
+): RequestHandler[] {
+  const section = flowConfig.sections?.find(({ steps }) => steps.includes(stepName));
+  return section?.dependsOn?.length ? [requireSectionAvailable(section.id, flowConfig, stepRegistry)] : [];
 }
 
 /**
@@ -84,6 +98,7 @@ function registerStepRoutes(
   router: IRouter,
   step: StepDefinition,
   flowConfig: JourneyFlowConfig,
+  stepRegistry: Record<string, StepDefinition>,
   journeyName: string,
   stats: StepRegistrationStats
 ): void {
@@ -92,14 +107,21 @@ function registerStepRoutes(
   const requiresAuth = stepConfig?.requiresAuth !== false;
   const authMiddlewares = requiresAuth ? [oidcMiddleware] : [];
   const stepContext = withStepContext({ name: step.name, journey: journeyName });
+  const sectionGuards = buildSectionGuards(step.name, flowConfig, stepRegistry);
 
   if (step.getController) {
-    const allGetMiddleware = buildGetMiddleware(requiresAuth, flowConfigResolver, stepContext, step.middleware);
+    const allGetMiddleware = buildGetMiddleware(
+      requiresAuth,
+      flowConfigResolver,
+      stepContext,
+      sectionGuards,
+      step.middleware
+    );
     router.get(step.url, ...allGetMiddleware, createGetHandler(step, journeyName));
   }
 
   if (step.postController?.post) {
-    router.post(step.url, stepContext, ...authMiddlewares, (req, res, next) => {
+    router.post(step.url, stepContext, ...authMiddlewares, ...sectionGuards, (req, res, next) => {
       const resolvedStep = getStepForJourney(journeyName, step.name) || step;
       return resolvedStep.postController?.post ? resolvedStep.postController.post(req, res, next) : next();
     });
@@ -127,7 +149,7 @@ export function registerSteps(router: IRouter, specificJourney?: string): void {
   const journeysToRegister = getJourneysToRegister(specificJourney);
 
   for (const [journeyName, journey] of journeysToRegister) {
-    const flowConfig = journey.default.flowConfig;
+    const { flowConfig, stepRegistry } = journey.default;
     const journeySteps = getStepsForJourney(journeyName);
     stats.journeyProtectedSteps = 0;
 
@@ -137,7 +159,7 @@ export function registerSteps(router: IRouter, specificJourney?: string): void {
     });
 
     for (const step of journeySteps) {
-      registerStepRoutes(router, step, flowConfig, journeyName, stats);
+      registerStepRoutes(router, step, flowConfig, stepRegistry, journeyName, stats);
     }
 
     logger.debug(`Journey ${journeyName} registered`, {

@@ -1,4 +1,11 @@
 {
-  "pageTitle": "Submission confirmation (placeholder)",
-  "heading": "Submission confirmation (placeholder)"
+  "pageTitle": "You have submitted your application to the tribunal",
+  "panelHeading": "You have submitted your application to the tribunal",
+  "panelText": "Your reference number<br><strong>{{ caseReference }}</strong>",
+  "whatHappensNext": "What happens next",
+  "whatHappensNextInfo1": "We will review your application and supporting evidence. If we need more information to accept your application we will contact you.",
+  "whatHappensNextInfo2": "The tribunal will then send a copy of this application and any attachments to the landlord. The landlord has 28 days to respond.",
+  "whatHappensNextInfo3": "We will contact you if the landlord responds or if there are any other updates to your case.",
+  "whatHappensNextInfo4": "You will manage your case in your case overview.",
+  "buttonText": "Go to your case overview"
 }

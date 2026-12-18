@@ -60,6 +60,7 @@ export const flowConfig: JourneyFlowConfig = {
     'submission-confirmation': {
       preventBack: true,
     },
+    'delete-application-success': { preventBack: true },
     'landlord-representative-details': {
       showCondition: (req: Request) => hasLandlordRepresentative(req),
     },

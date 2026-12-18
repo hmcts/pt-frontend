@@ -1,4 +1,11 @@
 {
-  "pageTitle": "cySubmission confirmation (placeholder)",
-  "heading": "cySubmission confirmation (placeholder)"
+  "pageTitle": "cy You have submitted your application to the tribunal",
+  "panelHeading": "cy You have submitted your application to the tribunal",
+  "panelText": "cy Your reference number<br><strong>{{ caseReference }}</strong>",
+  "whatHappensNext": "cy What happens next",
+  "whatHappensNextInfo1": "cy We will review your application and supporting evidence. If we need more information to accept your application we will contact you.",
+  "whatHappensNextInfo2": "cy The tribunal will then send a copy of this application and any attachments to the landlord. The landlord has 28 days to respond.",
+  "whatHappensNextInfo3": "cy We will contact you if the landlord responds or if there are any other updates to your case.",
+  "whatHappensNextInfo4": "cy You will manage your case in your case overview.",
+  "buttonText": "cy Go to your case overview"
 }
