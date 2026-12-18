@@ -3,6 +3,7 @@ import type { Request } from 'express';
 import { DOCUMENT_FIELDS, type DocumentFieldDefinition, documentFieldFor } from './documentFields';
 
 import { Logger } from '@modules/logger';
+import { getScopedFormData } from '@modules/steps/formBuilder/helpers';
 import { getCaseApi } from '@services/ccd/ccdApiClient';
 import {
   CITIZEN_DELETE_DOCUMENT,
@@ -156,5 +157,30 @@ export const deleteDocumentById = async (req: Request, fieldKey: string, documen
   const field = requireField(fieldKey);
 
   await submitEvent(req, documentEventsFor(field).delete, { documentIdToDelete: String(documentId) });
+  forgetDeletedDocument(req, field, documentId);
   logger.info('Deleted document', { fieldKey, documentId });
+};
+
+// The section CYAs read uploads from the session (a step's saved `documents`, then the case cached by the
+// task list), so a deleted document has to leave both or its row keeps showing until the session is cleared.
+const forgetDeletedDocument = (req: Request, field: DocumentFieldDefinition, documentId: number): void => {
+  const isDeleted = (doc: unknown): boolean => (doc as { id?: number } | null)?.id === documentId;
+
+  const slice = (req.session.ccdCase as PtApiApplication | undefined)?.[field.slice] as
+    | Record<string, unknown>
+    | undefined;
+  if (slice) {
+    const cached = slice[field.ptApiField];
+    if (Array.isArray(cached)) {
+      slice[field.ptApiField] = cached.filter(doc => !isDeleted(doc));
+    } else if (isDeleted(cached)) {
+      slice[field.ptApiField] = null;
+    }
+  }
+
+  for (const stepData of Object.values(getScopedFormData(req))) {
+    if (Array.isArray(stepData?.documents)) {
+      stepData.documents = stepData.documents.filter((doc: unknown) => !isDeleted(doc));
+    }
+  }
 };
