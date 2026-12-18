@@ -1,6 +1,7 @@
 import type { Request, RequestHandler } from 'express';
 
 import { requireCaseRole } from '../middleware/requireCaseRole';
+import { requireCaseState } from '../middleware/requireCaseState';
 
 import { flowConfig as applicationFlowConfig } from './application/flow.config';
 import { stepRegistry as applicationStepRegistry } from './application/stepRegistry';
@@ -64,7 +65,13 @@ export const journeyRegistry: Record<string, JourneyConfig> = {
   application: {
     name: 'application',
     slug: 'application',
-    routeMiddleware: [requireCaseRole(CaseRole.CREATOR)],
+    routeMiddleware: [
+      requireCaseRole(CaseRole.CREATOR),
+      requireCaseState({
+        allowedStates: ['AWAITING_SUBMISSION_TO_HMCTS'],
+        except: ['submission-confirmation', 'delete-application-success'],
+      }),
+    ],
     default: {
       flowConfig: applicationFlowConfig,
       stepRegistry: applicationStepRegistry,

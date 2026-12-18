@@ -71,6 +71,8 @@ export const flowConfig: JourneyFlowConfig = {
     'you-need-to-apply-for-help-with-fees': {
       showCondition: (req: Request) => needsHelpWithFees(req) && hasNotAppliedForHelpWithFees(req),
     },
+    'submission-confirmation': { preventBack: true },
+    'delete-application-success': { preventBack: true },
   } satisfies Partial<Record<ApplicationStepName, StepConfig>>,
 };
 
