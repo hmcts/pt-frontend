@@ -4,11 +4,18 @@ import { flowConfig } from '../../../../main/steps/landlord-response/flow.config
 
 const CASE_REF = '1234123412341234';
 
-const makeReq = (applicationType?: string, answers: Record<string, Record<string, unknown>> = {}): Request =>
+const makeReq = (
+  applicationType?: string,
+  answers: Record<string, Record<string, unknown>> = {},
+  ccdCaseFields: Record<string, unknown> = {}
+): Request =>
   ({
     params: { caseReference: CASE_REF },
     session: {
-      ccdCase: applicationType === undefined ? undefined : { applicationType },
+      ccdCase:
+        applicationType === undefined && Object.keys(ccdCaseFields).length === 0
+          ? undefined
+          : { ...(applicationType !== undefined && { applicationType }), ...ccdCaseFields },
       formData: { [CASE_REF]: answers },
     },
   }) as unknown as Request;
@@ -52,5 +59,19 @@ describe('landlord response flow config show conditions', () => {
     expect(isShown('upload-evidence-proposed-rent', answer('No'))).toBe(true);
     expect(isShown('upload-evidence-proposed-rent', answer('Yes'))).toBe(false);
     expect(isShown('upload-evidence-proposed-rent', answer())).toBe(false);
+  });
+
+  it('shows the hardship page only when the rent increase causes hardship', () => {
+    const withHardship = (value?: string) =>
+      makeReq(
+        undefined,
+        {},
+        value === undefined ? {} : { noticeOfRentIncreaseDetails: { rentIncreaseToCauseHardship: value } }
+      );
+
+    expect(isShown('hardship', withHardship('Yes'))).toBe(true);
+    expect(isShown('hardship', withHardship('No'))).toBe(false);
+    expect(isShown('hardship', withHardship())).toBe(false);
+    expect(isShown('hardship', makeReq())).toBe(false);
   });
 });
