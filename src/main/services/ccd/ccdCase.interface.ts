@@ -500,6 +500,8 @@ export interface LandlordResponse {
   extraSupportRequiredDetails?: string;
   agreeWithRentProposedByTenant?: string;
   landlordProposedRentAmountAndReasons?: string;
+  respondToTribunalAboutTenantExperiencingHardshipAnswers?: string;
+  tenantsAnswersExperiencingHardshipResponse?: string;
   tenancyDetailsResponseEvidence?: PtCaseDocument[];
   propertyDetailsResponseEvidence?: PtCaseDocument[];
   decisionWithoutHearing?: YesNoValue;
