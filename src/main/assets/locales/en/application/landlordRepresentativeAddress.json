@@ -5,11 +5,8 @@
     "representativeAddressLine1": "Address line 1",
     "representativeAddressLine2": "Address line 2 (optional)",
     "representativePostTown": "Town or city",
-    "representativeCounty": "County or region (optional)",
-    "representativePostcode": "Postcode or area code (optional)"
-  },
-  "hints": {
-    "representativePostcode": "Leave blank if the address does not have one"
+    "representativeCounty": "County (optional)",
+    "representativePostcode": "Postcode"
   },
   "errors": {
     "representativeAddressLine1": {
@@ -24,14 +21,18 @@
       "tooShort": "Town or city must be 2 characters or more"
     },
     "representativeCounty": {
-      "tooShort": "County or region must be 2 characters or more"
+      "tooShort": "County must be 2 characters or more"
+    },
+    "representativePostcode": {
+      "required": "Enter postcode"
     },
     "representativeAddressLine1MaxLength": "Address line 1 must be 100 characters or less",
-    "representativeAddressLine2MaxLength": "Address line 2 must be less than 100 characters or less",
+    "representativeAddressLine2MaxLength": "Address line 2 must be 100 characters or less",
     "representativePostTownMaxLength": "Town or city must be 100 characters or less",
-    "representativeCountyMaxLength": "County or region must be 100 characters or less",
+    "representativeCountyMaxLength": "County must be 100 characters or less",
     "postcode": {
-      "invalid": "Enter a valid postcode"
+      "invalid": "Enter a valid postcode",
+      "tooLong": "Postcode must be 16 characters or less"
     }
   }
 }

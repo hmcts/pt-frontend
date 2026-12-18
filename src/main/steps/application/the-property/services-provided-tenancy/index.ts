@@ -1,4 +1,4 @@
-import { textAreaIsValidLength } from '../../../utils/fieldValidators';
+import { getTextLengthError, textAreaIsValidLength } from '../../../utils/fieldValidators';
 import { flowConfig } from '../../flow.config';
 
 import { createFormStep, getFormDataString } from '@modules/steps';
@@ -33,7 +33,7 @@ export const step: StepDefinition = createFormStep({
           subFields: {
             additionalServicesProvidedInTenancyDetails: {
               name: 'additionalServicesProvidedInTenancyDetails',
-              type: 'textarea',
+              type: 'character-count',
               maxLength: 500,
               required: true,
               errorMessage: 'errors.additionalServicesProvidedInTenancyDetails.required',
@@ -41,10 +41,8 @@ export const step: StepDefinition = createFormStep({
                 label: 'options.additionalServicesProvidedInTenancyDetails.label',
               },
               validator: (value): boolean | string => {
-                if (value && (String(value).length < 2 || String(value).length > 500)) {
-                  return 'errors.additionalServicesProvidedInTenancyDetails.invalid';
-                }
-                return true;
+                const lengthError = getTextLengthError(value as string, 2, 500);
+                return lengthError ? `errors.additionalServicesProvidedInTenancyDetails.${lengthError}` : true;
               },
             },
           },

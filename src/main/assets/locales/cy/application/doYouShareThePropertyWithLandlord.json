@@ -12,7 +12,8 @@
     },
     "sharePropertyWithLandlordDetails": {
       "required": "cy Enter how you share the property with your landlord",
-      "invalid": "cy How you share your property must be 1 characters or more"
+      "tooShort": "cyHow you share the property must be 2 characters or more",
+      "tooLong": "cyHow you share the property must be 500 characters or less"
     }
   }
 }

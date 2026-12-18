@@ -3,7 +3,8 @@
   "heading": "cyThe landlord's representative’s contact phone number (optional)",
   "errors": {
     "representativePhoneNumber": {
-      "invalid": "cyPhone number must be in the correct format, like 01632 960 001, 07700 900 982 or +44 808 157 0192"
+      "invalid": "cyPhone number must be in the correct format, like 01632 960 001, 07700 900 982 or +44 808 157 0192",
+      "tooLong": "cyPhone number must be 16 characters or less"
     }
   }
 }

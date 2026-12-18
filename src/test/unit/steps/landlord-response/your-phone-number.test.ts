@@ -54,7 +54,7 @@ describe('landlord-response your-phone-number step', () => {
   describe('validator', () => {
     const validate = (value: unknown): boolean | string => capturedConfig.fields[0].validator(value);
 
-    it.each(['01303 715342', '07123 456789', '+44 808 157 0192', '+33 1 42 34 56 78'])(
+    it.each(['01303 715342', '07123 456789', '+44 808 157 0192', '+33 142345678'])(
       'accepts a valid phone number %s',
       value => {
         expect(validate(value)).toBe(true);
@@ -67,6 +67,10 @@ describe('landlord-response your-phone-number step', () => {
         expect(validate(value)).toBe('errors.landlordPhoneNumber.invalid');
       }
     );
+
+    it('returns the too long error key for a valid phone number over the limit', () => {
+      expect(validate('+33 1 42 34 56 78')).toBe('errors.landlordPhoneNumber.tooLong');
+    });
   });
 
   describe('getInitialFormData', () => {

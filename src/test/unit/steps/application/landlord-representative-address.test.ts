@@ -20,7 +20,7 @@ describe('application landlord-representative-address step', () => {
   };
 
   // The same answers as pt-api returns them.
-  const savedRepresentative = { addressLine1: '1 High Street', postTown: 'Leeds' };
+  const savedRepresentative = { addressLine1: '1 High Street', postTown: 'Leeds', postcode: 'LS1 1AA' };
 
   describe('isAnswered', () => {
     it('is not answered when nothing has been saved', () => {
@@ -34,7 +34,7 @@ describe('application landlord-representative-address step', () => {
       );
     });
 
-    it.each(['addressLine1', 'postTown'])('is not answered when %s is missing', missing => {
+    it.each(['addressLine1', 'postTown', 'postcode'])('is not answered when %s is missing', missing => {
       expect(
         capturedConfig.isAnswered(
           makeReq({ landlordDetails: { representative: { ...savedRepresentative, [missing]: undefined } } })
@@ -75,6 +75,10 @@ describe('application landlord-representative-address step', () => {
           expect(validatorFor('representativePostcode')(postcode)).toBe('errors.postcode.invalid');
         }
       );
+
+      it('returns the too long error key for a valid postcode padded past the limit', () => {
+        expect(validatorFor('representativePostcode')(`LS1 1AA${' '.repeat(10)}`)).toBe('errors.postcode.tooLong');
+      });
     });
   });
 
@@ -126,6 +130,7 @@ describe('application landlord-representative-address step', () => {
       expect(capturedConfig.getInitialFormData(req)).toEqual({
         representativeAddressLine1: 'Amended Line 1',
         representativePostTown: 'Amended Town',
+        representativePostcode: 'LS1 1AA',
       });
     });
 

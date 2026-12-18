@@ -1,4 +1,4 @@
-import { getTooShortErrorIfUnderMinimumCharacters } from '../../../utils/fieldValidators';
+import { getTextLengthError, getTooShortErrorIfUnderMinimumCharacters } from '../../../utils/fieldValidators';
 import { flowConfig } from '../../flow.config';
 
 import { createFormStep, getFormDataString } from '@modules/steps';
@@ -79,16 +79,18 @@ export const step: StepDefinition = createFormStep({
     {
       name: 'representativePostcode',
       type: 'text',
-      required: false,
+      required: true,
       isPageHeading: false,
       classes: 'govuk-!-width-one-third',
-      translationKey: { label: 'labels.representativePostcode', hint: 'hints.representativePostcode' },
+      translationKey: { label: 'labels.representativePostcode' },
       validator: (value): boolean | string => {
         if (value && !isValidPostcode(value as string)) {
           return 'errors.postcode.invalid';
         }
-        return true;
+        const lengthError = getTextLengthError(value as string, 0, 16);
+        return lengthError ? `errors.postcode.${lengthError}` : true;
       },
+      maxLength: 16,
     },
   ],
 
@@ -120,6 +122,8 @@ export const step: StepDefinition = createFormStep({
 
 function isAnswered(ccdCase: PTCaseData | undefined): boolean {
   return Boolean(
-    ccdCase?.landlordDetails?.representative?.addressLine1 && ccdCase?.landlordDetails?.representative?.postTown
+    ccdCase?.landlordDetails?.representative?.addressLine1 &&
+    ccdCase?.landlordDetails?.representative?.postTown &&
+    ccdCase?.landlordDetails?.representative?.postcode
   );
 }

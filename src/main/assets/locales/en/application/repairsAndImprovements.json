@@ -18,7 +18,8 @@
     },
     "tenantsPropertyRepairsDetails": {
       "required": "Enter the repairs and improvements work",
-      "invalid": "Description of the repairs and improvements work must be 500 characters or less"
+      "tooShort": "Description of the repairs and improvements work must be 2 characters or more",
+      "tooLong": "Description of the repairs and improvements work must be 500 characters or less"
     }
   }
 }

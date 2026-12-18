@@ -1,8 +1,11 @@
 import { parsePhoneNumberFromString } from 'libphonenumber-js/max';
 
 // Parses the number; defaults to GB when no country code is given (e.g. 07...).
+// extract: false stops a number being picked out of other text, like "call me on 07400 123456",
+// and an extension is rejected, so only a number on its own is accepted.
 function parsePhoneNumber(phoneNumber: string) {
-  return parsePhoneNumberFromString(phoneNumber, 'GB');
+  const parsedPhoneNumber = parsePhoneNumberFromString(phoneNumber, { defaultCountry: 'GB', extract: false });
+  return parsedPhoneNumber?.ext ? undefined : parsedPhoneNumber;
 }
 
 // Valid UK or international landline or mobile.

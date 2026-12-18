@@ -20,10 +20,15 @@ describe('application floor-plan-of-property step', () => {
 
     it('accepts a description up to the limit', () => {
       expect(validate('a'.repeat(MAX_LENGTH))).toBe(true);
+      expect(validate('a'.repeat(MAX_LENGTH - 1) + '\r\n')).toBe(true);
     });
 
     it('returns the error key when the description is too long', () => {
-      expect(validate('a'.repeat(MAX_LENGTH + 1))).toBe('errors.floorPlanManualDetails.invalid');
+      expect(validate('a'.repeat(MAX_LENGTH + 1))).toBe('errors.floorPlanManualDetails.tooLong');
+    });
+
+    it('returns the too short error key for a single character', () => {
+      expect(validate('a')).toBe('errors.floorPlanManualDetails.tooShort');
     });
   });
 
