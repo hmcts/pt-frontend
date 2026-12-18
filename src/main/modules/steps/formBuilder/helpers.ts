@@ -2,7 +2,7 @@ import type { Request } from 'express';
 import type { TFunction } from 'i18next';
 import _ from 'lodash';
 
-import { stripHtmlTags } from '../../../steps/utils/fieldValidators';
+import { normaliseLineBreaks, stripHtmlTags } from '../../../steps/utils/fieldValidators';
 
 import { getNestedFieldName, isOptionSelected } from './conditionalFields';
 import { getDateTranslationKey, validateDateField } from './dateValidation';
@@ -84,7 +84,7 @@ export function normalizeCheckboxFields(req: Request, fields: FormFieldConfig[])
 function normaliseLineEndings(req: Request, key: string): void {
   const value = req.body[key];
   if (typeof value === 'string') {
-    req.body[key] = value.replace(/\r\n?/g, '\n');
+    req.body[key] = normaliseLineBreaks(value);
   }
 }
 
@@ -521,7 +521,7 @@ export function validateForm(
         // MaxLength validation
         // A submitted form sends every line break as CRLF, which the character count on the page
         // counts as one character, so measure it the same way the citizen was shown.
-        if (field.maxLength && typeof value === 'string' && value.replace(/\r\n?/g, '\n').length > field.maxLength) {
+        if (field.maxLength && typeof value === 'string' && normaliseLineBreaks(value).length > field.maxLength) {
           if (!errors[fieldName]) {
             const fieldSpecificMaxLengthMsg = translations?.[`${fieldName}.maxLength`];
             const defaultMaxLengthMsg = translations?.defaultMaxLength?.replace('{max}', field.maxLength.toString());

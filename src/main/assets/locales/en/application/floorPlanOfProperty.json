@@ -11,7 +11,8 @@
       "required": "Enter whether you have a floor plan of the property"
     },
     "floorPlanManualDetails": {
-      "invalid": "Enter a valid description of the property layout"
+      "tooShort": "Rooms and their sizes must be 2 characters or more",
+      "tooLong": "Rooms and their sizes must be 500 characters or less"
     }
   }
 }
