@@ -33,6 +33,9 @@ export function prepareLandlordResponseDataForSave(
       const proposedRentAnswer =
         getFormDataString(req, 'review-proposed-rent', 'agreeWithRentProposedByTenant') ??
         response?.agreeWithRentProposedByTenant;
+      const hardshipAnswer =
+        getFormDataString(req, 'hardship', 'respondToTribunalAboutTenantExperiencingHardshipAnswers') ??
+        response?.respondToTribunalAboutTenantExperiencingHardshipAnswers;
       const decisionWithoutHearing =
         getFormDataString(req, 'hearing', 'decisionWithoutHearing') ?? response?.decisionWithoutHearing;
       const extraSupportAnswer =
@@ -125,6 +128,16 @@ export function prepareLandlordResponseDataForSave(
               ? (getFormDataString(req, 'extra-support', 'extraSupportRequired.extraSupportRequiredDetails') ??
                 response?.extraSupportRequiredDetails)
               : '',
+          respondToTribunalAboutTenantExperiencingHardshipAnswers: hardshipAnswer,
+          tenantsAnswersExperiencingHardshipResponse: responseDescription(
+            hardshipAnswer,
+            getFormDataString(
+              req,
+              'hardship',
+              'respondToTribunalAboutTenantExperiencingHardshipAnswers.tenantsAnswersExperiencingHardshipResponse'
+            ),
+            response?.tenantsAnswersExperiencingHardshipResponse
+          ),
         },
       };
     }

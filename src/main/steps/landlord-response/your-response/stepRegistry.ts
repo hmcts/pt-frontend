@@ -16,6 +16,7 @@ import { step as reviewPropertyDetails } from './review-property-details';
 import { step as reviewProposedRent } from './review-proposed-rent';
 import { step as reviewTenancyDetails } from './review-tenancy-details';
 import { step as servedNoticeProposingNewRent } from './served-notice-proposing-new-rent';
+import { step as uploadEvidenceHardship } from './upload-evidence-hardship';
 import { step as uploadEvidencePropertyDetails } from './upload-evidence-property-details';
 import { step as uploadEvidenceProposedRent } from './upload-evidence-proposed-rent';
 import { step as uploadEvidenceTenancyDetails } from './upload-evidence-tenancy-details';
@@ -40,6 +41,7 @@ export const yourResponseRegistry = {
   hearing,
   inspection,
   hardship,
+  'upload-evidence-hardship': uploadEvidenceHardship,
   'extra-support': extraSupport,
   'anything-else': anythingElse,
   declaration,
