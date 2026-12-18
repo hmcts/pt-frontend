@@ -179,6 +179,8 @@ export interface CcdCaseData {
     propertyDetailsResponseEvidence?: CcdCollectionItem<CcdUploadedDocument>[];
     decisionWithoutHearing?: YesNoValue;
     decisionWithoutHearingReason?: string;
+    agreeToDecisionWithoutInspection?: YesNoValue;
+    noDecisionWithoutInspectionReason?: string;
     proposedRentResponseEvidence?: CcdCollectionItem<CcdUploadedDocument>[];
   };
 
@@ -502,6 +504,8 @@ export interface LandlordResponse {
   propertyDetailsResponseEvidence?: PtCaseDocument[];
   decisionWithoutHearing?: YesNoValue;
   decisionWithoutHearingReason?: string;
+  agreeToDecisionWithoutInspection?: YesNoValue;
+  noDecisionWithoutInspectionReason?: string;
 }
 
 export interface LandlordResponsePropertyAddress {

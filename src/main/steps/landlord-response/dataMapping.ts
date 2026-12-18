@@ -38,6 +38,9 @@ export function prepareLandlordResponseDataForSave(
       const extraSupportAnswer =
         getFormDataString(req, 'extra-support', 'extraSupportRequired') ?? response?.extraSupportRequired;
 
+      const agreeToDecisionWithoutInspection =
+        getFormDataString(req, 'inspection', 'agreeToDecisionWithoutInspection') ??
+        response?.agreeToDecisionWithoutInspection;
       return {
         landlordResponse: {
           landlordPhoneNumber:
@@ -106,6 +109,16 @@ export function prepareLandlordResponseDataForSave(
             response?.landlordProposedRentAmountAndReasons,
             'No'
           ),
+          agreeToDecisionWithoutInspection,
+
+          noDecisionWithoutInspectionReason:
+            agreeToDecisionWithoutInspection === 'No'
+              ? (getFormDataString(
+                  req,
+                  'inspection',
+                  'agreeToDecisionWithoutInspection.noDecisionWithoutInspectionReason'
+                ) ?? response?.noDecisionWithoutInspectionReason)
+              : undefined,
           extraSupportRequired: extraSupportAnswer,
           extraSupportRequiredDetails:
             extraSupportAnswer === 'Yes'
