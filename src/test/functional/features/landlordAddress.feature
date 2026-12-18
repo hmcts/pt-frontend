@@ -37,7 +37,7 @@ Feature: Landlord's address
         And I enter "United Kingdom" for the label "Country"
         And I click "Save and continue"
         Then the page URL should be "landlord-email-address"
-        And I should see the text field labelled "What is your landlord's email address?"
+        And I should see the text field labelled "What is your landlord's email address? (optional)"
 
     @AC3 @JIRA-TEST-KEY:PTSD-1145
     Scenario: Save for later returns to the application dashboard
@@ -51,7 +51,7 @@ Feature: Landlord's address
         And I enter "United Kingdom" for the label "Country"
         And I click "Save and continue"
         Then the page URL should be "landlord-email-address"
-        And I should see the text field labelled "What is your landlord's email address?"
+        And I should see the text field labelled "What is your landlord's email address? (optional)"
         When I click "Save for later"
         Then check that the user is redirected to the task-list citizen dashboard page
 
@@ -63,7 +63,7 @@ Feature: Landlord's address
         And I enter "<postcode>" for the label "Postcode or area code (optional)"
         And I click "Save and continue"
         Then the page URL should be "landlord-email-address"
-        And I should see the text field labelled "What is your landlord's email address?"
+        And I should see the text field labelled "What is your landlord's email address? (optional)"
         When I click "Save for later"
         Then check that the user is redirected to the task-list citizen dashboard page
         Examples:

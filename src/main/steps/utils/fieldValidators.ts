@@ -25,9 +25,14 @@ export function stripHtmlTags(text: string): string {
   return htmlStripFilter.process(text);
 }
 
-// Normalises line endings and returns the length of the string.
+// A submitted form sends every line break as CRLF, while the character count on the page counts it as
+// one character. Every length check and the stored value use this, so all three count the same way.
+export function normaliseLineBreaks(value: string): string {
+  return value.replace(/\r\n?/g, '\n');
+}
+
 function normalisedLength(value: string): number {
-  return String(value).replace(/\r\n?/g, '\n').length;
+  return normaliseLineBreaks(String(value)).length;
 }
 
 export function getTextLengthError(
@@ -70,7 +75,7 @@ export function getTooShortErrorIfUnderMinimumCharacters(
   fieldName: string,
   minCharacters: number = 2
 ): boolean | string {
-  if (value && String(value).length < minCharacters) {
+  if (value && normalisedLength(String(value)) < minCharacters) {
     return `errors.${fieldName}.tooShort`;
   }
   return true;

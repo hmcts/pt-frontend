@@ -18,7 +18,8 @@
     },
     "tenantsPropertyRepairsDetails": {
       "required": "cy Enter the repairs and improvements work",
-      "invalid": "cy Description of the repairs and improvements work must be 500 characters or less"
+      "tooShort": "cyDescription of the repairs and improvements work must be 2 characters or more",
+      "tooLong": "cyDescription of the repairs and improvements work must be 500 characters or less"
     }
   }
 }

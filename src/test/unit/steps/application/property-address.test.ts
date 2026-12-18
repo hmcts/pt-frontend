@@ -40,15 +40,15 @@ describe('application property-address step', () => {
     const validatorFor = (name: string): ((value: unknown) => boolean | string) =>
       capturedConfig.fields.find((field: { name: string }) => field.name === name).validator;
 
-    it.each([
-      ['addressLine1', 'errors.addressLine1.invalid'],
-      ['addressLine2', 'errors.addressLine2.invalid'],
-      ['postTown', 'errors.postTown.invalid'],
-      ['county', 'errors.county.invalid'],
-    ])('rejects a one character %s', (name, errorKey) => {
-      expect(validatorFor(name)('ab')).toBe(true);
-      expect(validatorFor(name)('a')).toBe(errorKey);
-    });
+    it.each([['addressLine1'], ['addressLine2'], ['postTown'], ['county']])(
+      'limits %s to between 2 and 100 characters',
+      name => {
+        expect(validatorFor(name)('ab')).toBe(true);
+        expect(validatorFor(name)('a'.repeat(100))).toBe(true);
+        expect(validatorFor(name)('a')).toBe(`errors.${name}.tooShort`);
+        expect(validatorFor(name)('a'.repeat(101))).toBe(`errors.${name}.tooLong`);
+      }
+    );
 
     it('accepts a valid postcode and returns the error key for an invalid one', () => {
       expect(validatorFor('postcode')('LS1 1AA')).toBe(true);
