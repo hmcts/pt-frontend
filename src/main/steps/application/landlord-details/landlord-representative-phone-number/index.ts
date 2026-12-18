@@ -1,3 +1,4 @@
+import { getTextLengthError } from '../../../utils/fieldValidators';
 import { flowConfig } from '../../flow.config';
 
 import { createFormStep, getFormDataString } from '@modules/steps';
@@ -22,6 +23,7 @@ export const step: StepDefinition = createFormStep({
     {
       name: 'representativePhoneNumber',
       type: 'text',
+      maxLength: 16,
       required: false,
       isPageHeading: true,
       labelClasses: 'govuk-label--l',
@@ -31,7 +33,8 @@ export const step: StepDefinition = createFormStep({
         if (value && !isValidPhoneNumber(value as string)) {
           return 'errors.representativePhoneNumber.invalid';
         }
-        return true;
+        const lengthError = getTextLengthError(value as string, 0, 16);
+        return lengthError ? `errors.representativePhoneNumber.${lengthError}` : true;
       },
     },
   ],

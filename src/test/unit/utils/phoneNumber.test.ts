@@ -25,4 +25,15 @@ describe('phone number validation', () => {
     expect(isValidMobilePhoneNumber('+1 800 555 0199')).toBe(false);
     expect(isValidMobilePhoneNumber('invalid')).toBe(false);
   });
+
+  it('should reject a number with other text or an extension', () => {
+    expect(isValidPhoneNumber('call me on 07400 123456')).toBe(false);
+    expect(isValidPhoneNumber('07400 123456 please')).toBe(false);
+    expect(isValidPhoneNumber('07400 123456 ext 123')).toBe(false);
+    expect(isValidPhoneNumber('07400123456x12')).toBe(false);
+    expect(isValidMobilePhoneNumber('call me on 07400 123456')).toBe(false);
+    expect(isValidMobilePhoneNumber('07400 123456 ext 123')).toBe(false);
+    expect(isValidPhoneNumber('+44 (0) 7400 123 456')).toBe(true);
+    expect(isValidPhoneNumber('07400-123-456')).toBe(true);
+  });
 });

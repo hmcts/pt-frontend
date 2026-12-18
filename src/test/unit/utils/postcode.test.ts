@@ -16,6 +16,14 @@ describe('isValidPostcode', () => {
     expect(isValidPostcode('123')).toBe(false);
     expect(isValidPostcode('invalid')).toBe(false);
   });
+
+  it('should reject text before or after a postcode', () => {
+    expect(isValidPostcode('GIR 0AA')).toBe(true);
+    expect(isValidPostcode('SW1A 1AA')).toBe(true);
+    expect(isValidPostcode('hello SW1A 1AA')).toBe(false);
+    expect(isValidPostcode('my postcode is SW1A 1AA')).toBe(false);
+    expect(isValidPostcode('GIR 0AA rubbish')).toBe(false);
+  });
 });
 
 describe('isNotValidUnitedKingdomPostcode', () => {
