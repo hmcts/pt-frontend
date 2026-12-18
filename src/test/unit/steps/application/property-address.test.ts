@@ -53,6 +53,8 @@ describe('application property-address step', () => {
     it('accepts a valid postcode and returns the error key for an invalid one', () => {
       expect(validatorFor('postcode')('LS1 1AA')).toBe(true);
       expect(validatorFor('postcode')('not a postcode')).toBe('errors.postcode.invalid');
+      expect(validatorFor('postcode')('hello LS1 1AA')).toBe('errors.postcode.invalid');
+      expect(validatorFor('postcode')(`LS1 1AA${' '.repeat(10)}`)).toBe('errors.postcode.tooLong');
     });
   });
 

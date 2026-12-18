@@ -20,6 +20,10 @@ describe('application landlord-representative-phone-number step', () => {
     it('returns the invalid error key for a phone number in the wrong format', () => {
       expect(validate('07l23456789')).toBe('errors.representativePhoneNumber.invalid');
     });
+
+    it('returns the too long error key for a valid phone number over the limit', () => {
+      expect(validate('+44 (0) 7400 123 456')).toBe('errors.representativePhoneNumber.tooLong');
+    });
   });
 
   describe('getInitialFormData', () => {
