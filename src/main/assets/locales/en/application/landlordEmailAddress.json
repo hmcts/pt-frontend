@@ -4,7 +4,8 @@
   "questionHint": "Enter the landlord's email address written on your notice proposing a new rent or tenancy agreement",
   "errors": {
     "landlordEmailAddress": {
-      "invalid": "Email address must be in the correct format, like name@example.com"
+      "invalid": "Email address must be in the correct format, like name@example.com",
+      "tooLong": "Email address must be 100 characters or less"
     }
   }
 }

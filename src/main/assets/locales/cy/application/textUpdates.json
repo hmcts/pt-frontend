@@ -14,6 +14,10 @@
     "textUpdates": {
       "required": "cy Select whether you want to receive text updates"
     },
-    "textUpdatesPhoneNumber": "cy Phone number must be a mobile phone number, like 07700 900 982 or +44 7808157019"
+    "textUpdatesPhoneNumber": {
+      "required": "cy Phone number must be a mobile phone number, like 07700 900 982 or +44 7808157019",
+      "invalid": "cy Phone number must be a mobile phone number, like 07700 900 982 or +44 7808157019",
+      "tooLong": "cy Mobile phone number must be 16 characters or less"
+    }
   }
 }

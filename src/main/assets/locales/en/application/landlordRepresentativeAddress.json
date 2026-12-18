@@ -31,7 +31,8 @@
     "representativePostTownMaxLength": "Town or city must be 100 characters or less",
     "representativeCountyMaxLength": "County must be 100 characters or less",
     "postcode": {
-      "invalid": "Enter a valid postcode"
+      "invalid": "Enter a valid postcode",
+      "tooLong": "Postcode must be 16 characters or less"
     }
   }
 }

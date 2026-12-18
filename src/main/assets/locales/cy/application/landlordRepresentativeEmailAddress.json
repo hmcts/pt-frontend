@@ -4,7 +4,8 @@
   "errors": {
     "representativeEmailAddress": {
       "required": "cyEnter an email address",
-      "invalid": "cyEmail address must be in the correct format, like name@example.com"
+      "invalid": "cyEmail address must be in the correct format, like name@example.com",
+      "tooLong": "cyEmail address must be 100 characters or less"
     }
   }
 }
