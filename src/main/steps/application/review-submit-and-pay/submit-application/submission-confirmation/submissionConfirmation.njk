@@ -1,9 +1,24 @@
 {% extends "stepsTemplate.njk" %}
 
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/panel/macro.njk" import govukPanel %}
+
 {% block pageTitle %}{{ pageTitle }} &ndash; HM Courts &amp; Tribunals Service &ndash; GOV.UK{% endblock %}
 
 {% block mainContent %}
-  {% if heading %}
-    <h1 class="govuk-heading-l">{{ heading }}</h1>
-  {% endif %}
+  {{ govukPanel({
+    titleText: t('panelHeading'),
+    html: panelText
+  }) }}
+
+  <h2 class="govuk-heading-m">{{ t('whatHappensNext') }}</h2>
+  <p class="govuk-body">{{ t('whatHappensNextInfo1') }}</p>
+  <p class="govuk-body">{{ t('whatHappensNextInfo2') }}</p>
+  <p class="govuk-body">{{ t('whatHappensNextInfo3') }}</p>
+  <p class="govuk-body">{{ t('whatHappensNextInfo4') }}</p>
+
+  {{ govukButton({
+    text: t('buttonText'),
+    href: '/'
+  }) }}
 {% endblock %}
