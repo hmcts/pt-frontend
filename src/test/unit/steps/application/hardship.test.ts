@@ -3,6 +3,13 @@ import type { Environment } from 'nunjucks';
 
 import { step } from '../../../../main/steps/application/application-documents/landlords-notice/hardship';
 
+import { createFormStep } from '@modules/steps';
+
+jest.mock('@modules/steps', () => {
+  const actual = jest.requireActual('@modules/steps');
+  return { ...actual, createFormStep: jest.fn((config: unknown) => actual.createFormStep(config)) };
+});
+
 jest.mock('../../../../main/modules/steps/i18n', () => ({
   loadStepNamespace: jest.fn(),
   getStepTranslations: jest.fn(() => ({})),
@@ -19,6 +26,7 @@ jest.mock('@services/ccd/ccdApiClient', () => ({
 }));
 
 const CASE_REF = '1234123412341234';
+const capturedConfig = (createFormStep as jest.Mock).mock.calls[0][0];
 
 describe('application hardship step', () => {
   const nunjucksEnv = { render: jest.fn(() => '') } as unknown as Environment;
@@ -61,7 +69,7 @@ describe('application hardship step', () => {
     const { req, res } = await post({
       action: 'continue',
       rentIncreaseToCauseHardship: 'No',
-      rentIncreaseToCauseHardshipDetails: 'some reason',
+      'rentIncreaseToCauseHardship.rentIncreaseToCauseHardshipDetails': 'some reason',
     });
 
     expect(res.redirect).toHaveBeenCalled();
@@ -113,6 +121,86 @@ describe('application hardship step', () => {
 
     it('is answered when the citizen said the increase would not cause hardship', () => {
       expect(isAnswered({ rentIncreaseToCauseHardship: 'No' })).toBe(true);
+    });
+  });
+
+  describe('getInitialFormData', () => {
+    const detailsField = 'rentIncreaseToCauseHardship.rentIncreaseToCauseHardshipDetails';
+    const makeReq = (
+      stepFormData: Record<string, unknown> = {},
+      noticeOfRentIncreaseDetails?: Record<string, unknown>
+    ): Request =>
+      ({
+        params: { caseReference: CASE_REF },
+        session: {
+          formData: { [CASE_REF]: { [stepName]: stepFormData } },
+          ccdCase: { noticeOfRentIncreaseDetails },
+        },
+      }) as unknown as Request;
+
+    it('prefills the saved answer and details from the case', () => {
+      const req = makeReq(
+        {},
+        { rentIncreaseToCauseHardship: 'Yes', rentIncreaseToCauseHardshipDetails: 'some hardship' }
+      );
+
+      expect(capturedConfig.getInitialFormData(req)).toEqual({
+        rentIncreaseToCauseHardship: 'Yes',
+        [detailsField]: 'some hardship',
+      });
+    });
+
+    it('prefills the saved answer without details when none were given', () => {
+      expect(capturedConfig.getInitialFormData(makeReq({}, { rentIncreaseToCauseHardship: 'Yes' }))).toEqual({
+        rentIncreaseToCauseHardship: 'Yes',
+      });
+    });
+
+    it('does not prefill details when the saved answer is No', () => {
+      const req = makeReq({}, { rentIncreaseToCauseHardship: 'No', rentIncreaseToCauseHardshipDetails: 'stale text' });
+
+      expect(capturedConfig.getInitialFormData(req)).toEqual({ rentIncreaseToCauseHardship: 'No' });
+    });
+
+    it('prefers the values in the session over the saved case', () => {
+      const req = makeReq(
+        { rentIncreaseToCauseHardship: 'Yes', [detailsField]: 'from session' },
+        { rentIncreaseToCauseHardship: 'No', rentIncreaseToCauseHardshipDetails: 'from case' }
+      );
+
+      expect(capturedConfig.getInitialFormData(req)).toEqual({
+        rentIncreaseToCauseHardship: 'Yes',
+        [detailsField]: 'from session',
+      });
+    });
+
+    it('returns nothing when the question has not been answered', () => {
+      expect(capturedConfig.getInitialFormData(makeReq())).toEqual({});
+    });
+  });
+
+  describe('beforeRedirect', () => {
+    const detailsField = 'rentIncreaseToCauseHardship.rentIncreaseToCauseHardshipDetails';
+    const run = (stepData: Record<string, unknown>): Record<string, unknown> => {
+      const req = {
+        params: { caseReference: CASE_REF },
+        session: { formData: { [CASE_REF]: { [stepName]: stepData } } },
+      } as unknown as Request;
+      capturedConfig.beforeRedirect(req);
+      return stepData;
+    };
+
+    it('keeps the details when the answer is Yes', () => {
+      expect(run({ rentIncreaseToCauseHardship: 'Yes', [detailsField]: 'some text' })).toEqual({
+        rentIncreaseToCauseHardship: 'Yes',
+        [detailsField]: 'some text',
+      });
+    });
+
+    it('clears the previously saved details when the answer changes to No', () => {
+      expect(run({ rentIncreaseToCauseHardship: 'No', [detailsField]: 'stale text' })).toEqual({
+        rentIncreaseToCauseHardship: 'No',
+      });
     });
   });
 });
