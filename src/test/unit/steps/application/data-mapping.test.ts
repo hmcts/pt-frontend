@@ -1452,7 +1452,7 @@ describe('prepareApplicationDataForSave', () => {
       });
     });
 
-    it('should clear conditional details when they do not apply', () => {
+    it('should send empty strings for conditional details that do not apply so saved text is cleared', () => {
       const mockReq = {
         params: { caseReference: CASE_REF },
         session: {
@@ -1480,11 +1480,11 @@ describe('prepareApplicationDataForSave', () => {
       expect(mappedData).toEqual({
         noticeOfRentIncreaseDetails: {
           receivedLandlordNoticeProposingNewRent: 'Yes',
-          noUploadOfNoticeProposingNewRentReason: undefined,
+          noUploadOfNoticeProposingNewRentReason: '',
           noticeLegallyValid: 'Yes',
-          noticeNotLegallyValidDetails: undefined,
+          noticeNotLegallyValidDetails: '',
           rentIncreaseToCauseHardship: 'No',
-          rentIncreaseToCauseHardshipDetails: undefined,
+          rentIncreaseToCauseHardshipDetails: '',
         },
       });
     });

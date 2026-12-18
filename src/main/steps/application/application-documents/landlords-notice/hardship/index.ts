@@ -1,7 +1,7 @@
 import { textAreaIsValidLength } from '../../../../utils/fieldValidators';
 import { flowConfig } from '../../../flow.config';
 
-import { createFormStep, getFormData } from '@modules/steps';
+import { createFormStep, getFormData, getFormDataString } from '@modules/steps';
 import type { StepDefinition } from '@modules/steps/stepFormData.interface';
 import { PTCaseData } from '@services/ccd/ccdCase.interface';
 
@@ -20,7 +20,7 @@ export const step: StepDefinition = createFormStep({
     const stepData = getFormData(req, stepName);
 
     if (stepData.rentIncreaseToCauseHardship !== 'Yes') {
-      delete stepData.rentIncreaseToCauseHardshipDetails;
+      delete stepData['rentIncreaseToCauseHardship.rentIncreaseToCauseHardshipDetails'];
     }
   },
   translationKeys: {
@@ -59,6 +59,21 @@ export const step: StepDefinition = createFormStep({
       ],
     },
   ],
+  getInitialFormData: req => {
+    const details = req.session.ccdCase?.noticeOfRentIncreaseDetails;
+    const rentIncreaseToCauseHardship =
+      getFormDataString(req, stepName, 'rentIncreaseToCauseHardship') ?? details?.rentIncreaseToCauseHardship;
+    const rentIncreaseToCauseHardshipDetails =
+      getFormDataString(req, stepName, 'rentIncreaseToCauseHardship.rentIncreaseToCauseHardshipDetails') ??
+      (rentIncreaseToCauseHardship === 'Yes' ? details?.rentIncreaseToCauseHardshipDetails : undefined);
+
+    return {
+      ...(rentIncreaseToCauseHardship && { rentIncreaseToCauseHardship }),
+      ...(rentIncreaseToCauseHardshipDetails && {
+        'rentIncreaseToCauseHardship.rentIncreaseToCauseHardshipDetails': rentIncreaseToCauseHardshipDetails,
+      }),
+    };
+  },
 });
 
 function isAnswered(ccdCase: PTCaseData | undefined): boolean {
