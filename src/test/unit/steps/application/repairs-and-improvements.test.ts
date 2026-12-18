@@ -34,6 +34,21 @@ describe('application repairs-and-improvements step', () => {
     });
   });
 
+  describe('details validator', () => {
+    const validate = (value: unknown): boolean | string =>
+      capturedConfig.fields[0].options[0].subFields.tenantsPropertyRepairsDetails.validator(value);
+
+    it('accepts details between 2 characters and the limit, counting a line break as one character', () => {
+      expect(validate('ab')).toBe(true);
+      expect(validate('a'.repeat(499) + '\r\n')).toBe(true);
+    });
+
+    it('returns the too short and too long error keys', () => {
+      expect(validate('a')).toBe('errors.tenantsPropertyRepairsDetails.tooShort');
+      expect(validate('a'.repeat(501))).toBe('errors.tenantsPropertyRepairsDetails.tooLong');
+    });
+  });
+
   describe('getInitialFormData', () => {
     it.each(['Yes', 'No', 'NotSure'])('prefills the saved %s answer', answer => {
       expect(capturedConfig.getInitialFormData(makeReq({}, { anyTenantsMadePropertyRepairs: answer }))).toEqual({

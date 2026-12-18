@@ -3,7 +3,8 @@
   "hint": "This is sometimes written in your tenancy agreement",
   "errors": {
     "landlordRepairsDetails": {
-      "invalid": "Enter a valid description of the repairs the landlord is responsible for"
+      "tooShort": "Repairs the landlord is responsible for must be 2 characters or more",
+      "tooLong": "Repairs the landlord is responsible for must be 500 characters or less"
     }
   }
 }
