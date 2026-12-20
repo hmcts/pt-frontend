@@ -1,6 +1,6 @@
-import type { SectionConfig } from '../../modules/steps/stepFlow.interface';
-
 import type { LandlordResponseStepName } from './stepRegistry';
+
+import type { SectionConfig } from '@modules/steps/stepFlow.interface';
 
 // Visual groups on the task-list page. Section order within a group follows declaration order below.
 export const LANDLORD_RESPONSE_SECTION_GROUPS = [
@@ -39,6 +39,7 @@ const sectionDefs = [
       'hearing',
       'inspection',
       'hardship',
+      'upload-evidence-hardship',
       'extra-support',
       'anything-else',
       'declaration',

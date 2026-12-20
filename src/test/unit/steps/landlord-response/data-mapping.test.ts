@@ -29,6 +29,8 @@ const PROPERTY = 'respondToTenantAnswersAboutPropertyDetails';
 const PROPERTY_DETAILS = 'respondToTenantAnswersAboutPropertyDetailsDescription';
 const RENT = 'agreeWithRentProposedByTenant';
 const RENT_DETAILS = 'landlordProposedRentAmountAndReasons';
+const HARDSHIP = 'respondToTribunalAboutTenantExperiencingHardshipAnswers';
+const HARDSHIP_DETAILS = 'tenantsAnswersExperiencingHardshipResponse';
 const EXTRA = 'extraSupportRequired';
 const EXTRA_DETAILS = 'extraSupportRequiredDetails';
 
@@ -84,6 +86,7 @@ describe('prepareLandlordResponseDataForSave', () => {
           [PROPERTY]: 'Yes',
           [PROPERTY_DETAILS]: 'Only two bedrooms',
           [RENT_DETAILS]: '',
+          [HARDSHIP_DETAILS]: '',
           [EXTRA_DETAILS]: '',
         },
       });
@@ -104,6 +107,7 @@ describe('prepareLandlordResponseDataForSave', () => {
           [PROPERTY]: 'Yes',
           [PROPERTY_DETAILS]: 'Saved',
           [RENT_DETAILS]: '',
+          [HARDSHIP_DETAILS]: '',
           [EXTRA_DETAILS]: '',
         },
       });
@@ -127,6 +131,7 @@ describe('prepareLandlordResponseDataForSave', () => {
           [PROPERTY]: undefined,
           [PROPERTY_DETAILS]: '',
           [RENT_DETAILS]: '',
+          [HARDSHIP_DETAILS]: '',
           [EXTRA_DETAILS]: '',
         },
       });
@@ -158,6 +163,25 @@ describe('prepareLandlordResponseDataForSave', () => {
       expect(result.landlordResponse).toEqual(expect.objectContaining({ [RENT]: 'Yes', [RENT_DETAILS]: '' }));
     });
 
+    it('sends the hardship response when the landlord wants to respond', () => {
+      const req = reqWithAnswers(CASE_REF, {
+        hardship: { [HARDSHIP]: 'Yes', [`${HARDSHIP}.${HARDSHIP_DETAILS}`]: 'The tenant had a pay rise' },
+      });
+
+      const result = prepareLandlordResponseDataForSave('yourResponse', req, savedResponse({}));
+      expect(result.landlordResponse).toEqual(
+        expect.objectContaining({ [HARDSHIP]: 'Yes', [HARDSHIP_DETAILS]: 'The tenant had a pay rise' })
+      );
+    });
+
+    it('sends an empty hardship response for a No so the saved response is cleared', () => {
+      const req = reqWithAnswers(CASE_REF, { hardship: { [HARDSHIP]: 'No' } });
+      const saved = savedResponse({ [HARDSHIP]: 'Yes', [HARDSHIP_DETAILS]: 'Old response' });
+
+      const result = prepareLandlordResponseDataForSave('yourResponse', req, saved);
+      expect(result.landlordResponse).toEqual(expect.objectContaining({ [HARDSHIP]: 'No', [HARDSHIP_DETAILS]: '' }));
+    });
+
     it('sends an empty extra support details when the answer changes to No', () => {
       const req = reqWithAnswers(CASE_REF, {
         'extra-support': { [EXTRA]: 'No', [`${EXTRA}.${EXTRA_DETAILS}`]: '' },
@@ -181,6 +205,7 @@ describe('prepareLandlordResponseDataForSave', () => {
           [PROPERTY]: undefined,
           [PROPERTY_DETAILS]: '',
           [RENT_DETAILS]: '',
+          [HARDSHIP_DETAILS]: '',
           [EXTRA_DETAILS]: '',
         },
       });

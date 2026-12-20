@@ -1,4 +1,34 @@
 {
-  "pageTitle": "cyHardship (placeholder)",
-  "heading": "cyHardship (placeholder)"
+  "pageTitle": "cyHardship",
+  "intro": {
+    "tenantClaim": "cyThe tenant has claimed that they would experience hardship if they had to pay the proposed rent from the date in your notice.",
+    "youCanTellTribunal": "cyYou can tell the tribunal if you have any supporting information to challenge the tenant's answers about experiencing hardship."
+  },
+  "relatedContent": {
+    "heading": "cyRelated content",
+    "viewTenantsApplication": "cyView the tenant's full application (opens in new tab)"
+  },
+  "claimOfHardship": {
+    "title": "cyClaim of hardship by the tenant",
+    "rows": {
+      "rentIncreaseToCauseHardship": "cyWill a rent increase on the proposed start date cause you hardship?",
+      "rentIncreaseToCauseHardshipDetails": "cyTell us how you would experience hardship if the rent was increased on the proposed start date (optional)",
+      "rentIncreaseToCauseHardshipDocuments": "cyUpload your supporting evidence for how you would experience hardship (optional)"
+    }
+  },
+  "questionTitle": "cyDo you want to respond to the tribunal about the tenant's answers about experiencing hardship?",
+  "details": {
+    "label": "cyTell us your response to the tenant's answers about experiencing hardship",
+    "hint": "cyYou can upload any supporting evidence next"
+  },
+  "errors": {
+    "respondToTribunalAboutTenantExperiencingHardshipAnswers": {
+      "required": "cySelect whether you want to respond to the tribunal about the tenant's answers about experiencing hardship"
+    },
+    "tenantsAnswersExperiencingHardshipResponse": {
+      "required": "cyTell us your response to the tenant's answers about experiencing hardship",
+      "invalid": "cyTell us your response to the tenant's answers about experiencing hardship in 500 characters or less",
+      "tooShort": "cyTell us your response to the tenant's answers about experiencing hardship in 2 characters or more"
+    }
+  }
 }
