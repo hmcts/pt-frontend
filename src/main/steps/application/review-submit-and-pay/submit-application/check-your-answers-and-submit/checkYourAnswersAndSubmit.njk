@@ -1,5 +1,6 @@
 {% extends "stepsTemplate.njk" %}
 {% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
 {% from "macros/csrf.njk" import csrfProtection %}
 
 {% block pageTitle %}{{ pageTitle }} &ndash; HM Courts &amp; Tribunals Service &ndash; GOV.UK{% endblock %}
@@ -9,8 +10,15 @@
     <h1 class="govuk-heading-l">{{ heading }}</h1>
   {% endif %}
 
+  {% for section in sections %}
+    {% if section.rows.length > 0 %}
+      <h2 class="govuk-heading-m">{{ section.heading }}</h2>
+      {{ govukSummaryList({ rows: section.rows }) }}
+    {% endif %}
+  {% endfor %}
+
   <form method="post" action="{{ url }}" novalidate>
-    {{ govukButton({ text: t('continue'), attributes: { name: 'action', value: 'continue' } }) }}
+    {{ govukButton({ text: t('buttons.saveAndContinue'), attributes: { name: 'action', value: 'continue' } }) }}
     {{ csrfProtection(csrfToken) }}
   </form>
 {% endblock %}

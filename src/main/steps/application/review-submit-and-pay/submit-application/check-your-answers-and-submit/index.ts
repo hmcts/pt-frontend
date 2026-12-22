@@ -1,6 +1,10 @@
+import type { Request } from 'express';
+
 import { flowConfig } from '../../../flow.config';
 
-import { createFormStep } from '@modules/steps';
+import { SECTION_CYA_STEPS, buildCheckYourAnswersAndSubmitSections } from './buildCheckYourAnswersAndSubmitRows';
+
+import { createFormStep, getTranslationFunction, loadStepNamespaces } from '@modules/steps';
 import type { StepDefinition } from '@modules/steps/stepFormData.interface';
 
 const journeyName = 'application';
@@ -13,10 +17,16 @@ export const step: StepDefinition = createFormStep({
   flowConfig,
   customTemplate: `${__dirname}/checkYourAnswersAndSubmit.njk`,
   showCancelButton: false,
-  isAnswered: () => false,
   translationKeys: {
     pageTitle: 'pageTitle',
     heading: 'heading',
   },
   fields: [],
+  extendGetContent: async (req: Request) => {
+    await loadStepNamespaces(req, SECTION_CYA_STEPS, journeyName);
+    return { sections: buildCheckYourAnswersAndSubmitSections(req, getTranslationFunction(req)) };
+  },
+  beforeRedirect: async (req: Request) => {
+    delete req.session.returnToCya;
+  },
 });

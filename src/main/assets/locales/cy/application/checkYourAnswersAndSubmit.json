@@ -1,5 +1,15 @@
 {
-  "pageTitle": "cyCheck your answers and submit your application",
-  "heading": "cyCheck your answers and submit your application",
-  "continue": "cyContinue"
+  "pageTitle": "cyCheck your answers",
+  "heading": "cyCheck your answers",
+  "sections": {
+    "contactPreferences": "cyContact preferences",
+    "tenantDetails": "cyTenant details",
+    "landlordDetails": "cyLandlord details",
+    "applicationDocuments": "cyApplication documents",
+    "theRent": "cyCurrent rent, other costs and your proposed market rent",
+    "theProperty": "cyThe property",
+    "inspectionAndHearing": "cyInspection and hearing",
+    "supportForHealthConditions": "cySupport for physical and mental health conditions",
+    "helpWithFees": "cyHelp with fees"
+  }
 }

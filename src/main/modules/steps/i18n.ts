@@ -47,12 +47,14 @@ export function getStepTranslationPath(stepName: string, folder: string): string
  * (journey, step), so the first request warms it and subsequent requests skip
  * the disk read.
  */
-export async function loadStepNamespace(req: Request): Promise<void> {
+export async function loadStepNamespace(
+  req: Request,
+  step: { name: string; journey: string } | undefined = req.res?.locals.step
+): Promise<void> {
   if (!req.i18n) {
     return;
   }
 
-  const step = req.res?.locals.step;
   if (!step) {
     return;
   }
@@ -103,6 +105,11 @@ export async function loadStepNamespace(req: Request): Promise<void> {
       }
     }
   }
+}
+
+// Loads the translations for several steps in one journey, in parallel.
+export async function loadStepNamespaces(req: Request, stepNames: string[], journey: string): Promise<void> {
+  await Promise.all(stepNames.map(name => loadStepNamespace(req, { name, journey })));
 }
 
 /** Reads the current step's translation bundle (empty when outside a step request). */
