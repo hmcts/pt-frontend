@@ -1,5 +1,15 @@
 {
-  "pageTitle": "Check your answers and submit your application",
-  "heading": "Check your answers and submit your application",
-  "continue": "Continue"
+  "pageTitle": "Check your answers",
+  "heading": "Check your answers",
+  "sections": {
+    "contactPreferences": "Contact preferences",
+    "tenantDetails": "Tenant details",
+    "landlordDetails": "Landlord details",
+    "applicationDocuments": "Application documents",
+    "theRent": "Current rent, other costs and your proposed market rent",
+    "theProperty": "The property",
+    "inspectionAndHearing": "Inspection and hearing",
+    "supportForHealthConditions": "Support for physical and mental health conditions",
+    "helpWithFees": "Help with fees"
+  }
 }
