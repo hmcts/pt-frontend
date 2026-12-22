@@ -18,6 +18,7 @@ import {
   getStepTranslations,
   getTranslationFunction,
   loadStepNamespace,
+  loadStepNamespaces,
   validateTranslationKey,
 } from '@modules/steps/i18n';
 
@@ -251,6 +252,55 @@ describe('steps/i18n', () => {
       jest.spyOn(fs, 'access').mockRejectedValue(new Error('ENOENT: no such file'));
 
       await expect(loadStepNamespace(req)).resolves.not.toThrow();
+    });
+
+    it('should load the step passed in instead of the one on res.locals.step', async () => {
+      (mainI18n.findLocalesDir as jest.Mock).mockResolvedValue('/test/locales');
+      (mainI18n.getRequestLanguage as jest.Mock).mockReturnValue('en');
+
+      const loadNamespaces = jest.fn((_ns: string, cb: (err: unknown) => void) => cb(null));
+      const addResourceBundle = jest.fn();
+      const req = buildReq({
+        i18n: { getResourceBundle: jest.fn().mockReturnValue(null), addResourceBundle, loadNamespaces },
+        step: stepContext,
+      });
+
+      jest.spyOn(fs, 'access').mockResolvedValue(undefined);
+      jest.spyOn(fs, 'readFile').mockResolvedValue(JSON.stringify({ title: 'Other step' }));
+
+      await loadStepNamespace(req, { name: 'other-step', journey: 'otherFolder' });
+
+      expect(addResourceBundle).toHaveBeenCalledWith(
+        'en',
+        'otherFolder/otherStep',
+        { title: 'Other step' },
+        true,
+        true
+      );
+      expect(addResourceBundle).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe('loadStepNamespaces', () => {
+    it('should load every step in the list under the given journey', async () => {
+      (mainI18n.findLocalesDir as jest.Mock).mockResolvedValue('/test/locales');
+      (mainI18n.getRequestLanguage as jest.Mock).mockReturnValue('en');
+
+      const loadNamespaces = jest.fn((_ns: string, cb: (err: unknown) => void) => cb(null));
+      const addResourceBundle = jest.fn();
+      const req = buildReq({
+        i18n: { getResourceBundle: jest.fn().mockReturnValue(null), addResourceBundle, loadNamespaces },
+        step: stepContext,
+      });
+
+      jest.spyOn(fs, 'access').mockResolvedValue(undefined);
+      jest.spyOn(fs, 'readFile').mockResolvedValue(JSON.stringify({ title: 'Title' }));
+
+      await loadStepNamespaces(req, ['check-your-answers-the-rent', 'check-your-answers-the-property'], 'application');
+
+      expect(loadNamespaces).toHaveBeenCalledTimes(2);
+      expect(loadNamespaces).toHaveBeenCalledWith('application/checkYourAnswersTheRent', expect.any(Function));
+      expect(loadNamespaces).toHaveBeenCalledWith('application/checkYourAnswersTheProperty', expect.any(Function));
     });
   });
 

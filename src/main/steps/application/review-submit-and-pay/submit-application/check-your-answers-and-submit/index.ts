@@ -26,7 +26,4 @@ export const step: StepDefinition = createFormStep({
     await loadStepNamespaces(req, SECTION_CYA_STEPS, journeyName);
     return { sections: buildCheckYourAnswersAndSubmitSections(req, getTranslationFunction(req)) };
   },
-  beforeRedirect: async (req: Request) => {
-    delete req.session.returnToCya;
-  },
 });
