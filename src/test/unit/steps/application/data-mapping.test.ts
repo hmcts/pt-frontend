@@ -59,7 +59,7 @@ describe('prepareApplicationDataForSave', () => {
         caseReference: BigInt(CASE_REF),
         applicantContactPreferences: {
           contactByText: 'Yes',
-          mobilePhoneNumber: '+447777777222',
+          textUpdatesPhoneNumber: '+447777777222',
           phoneNumber: '07777777774',
         },
       } as unknown as PTCaseData;
@@ -97,7 +97,7 @@ describe('prepareApplicationDataForSave', () => {
         caseReference: BigInt(CASE_REF),
         applicantContactPreferences: {
           contactByText: 'No',
-          mobilePhoneNumber: null,
+          textUpdatesPhoneNumber: null,
           phoneNumber: '07777777774',
         },
       } as unknown as PTCaseData;
@@ -1262,7 +1262,7 @@ describe('prepareApplicationDataForSave', () => {
         caseReference: BigInt(caseReference),
         applicantContactPreferences: {
           contactByText: 'Yes',
-          mobilePhoneNumber: '+447777777222',
+          textUpdatesPhoneNumber: '+447777777222',
           phoneNumber: '07777777774',
         },
       }) as unknown as PTCaseData;

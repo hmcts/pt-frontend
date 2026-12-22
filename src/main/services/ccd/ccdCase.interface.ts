@@ -306,7 +306,7 @@ export interface TenantDetails {
 
 export interface ContactPreferences {
   contactByText?: string;
-  mobilePhoneNumber?: string;
+  textUpdatesPhoneNumber?: string;
   phoneNumber?: string;
 }
 

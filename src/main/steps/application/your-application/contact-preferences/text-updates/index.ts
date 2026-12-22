@@ -61,7 +61,7 @@ export const step: StepDefinition = createFormStep({
       getFormDataString(req, 'text-updates', 'textUpdates') ?? caseData?.applicantContactPreferences?.contactByText;
     const textUpdatesPhoneNumber: string | undefined =
       getFormDataString(req, 'text-updates', 'textUpdates.textUpdatesPhoneNumber') ??
-      caseData?.applicantContactPreferences?.mobilePhoneNumber;
+      caseData?.applicantContactPreferences?.textUpdatesPhoneNumber;
 
     return {
       ...(textUpdates && { textUpdates }),
@@ -73,8 +73,8 @@ export const step: StepDefinition = createFormStep({
 export function isAnswered(ccdCase: PTCaseData | undefined): boolean {
   if (ccdCase?.applicantContactPreferences?.contactByText === 'Yes') {
     return Boolean(
-      ccdCase?.applicantContactPreferences?.mobilePhoneNumber &&
-      isValidMobilePhoneNumber(ccdCase?.applicantContactPreferences?.mobilePhoneNumber as string)
+      ccdCase?.applicantContactPreferences?.textUpdatesPhoneNumber &&
+      isValidMobilePhoneNumber(ccdCase?.applicantContactPreferences?.textUpdatesPhoneNumber as string)
     );
   }
   return ccdCase?.applicantContactPreferences?.contactByText === 'No';
