@@ -37,12 +37,12 @@ describe('application text-updates step', () => {
     });
 
     it('is answered when the citizen wants text updates and gave a mobile number', () => {
-      expect(isAnswered({ contactByText: 'Yes', mobilePhoneNumber: '07123 456789' })).toBe(true);
+      expect(isAnswered({ contactByText: 'Yes', textUpdatesPhoneNumber: '07123 456789' })).toBe(true);
     });
 
     it('is not answered when the citizen wants text updates but the mobile number is missing or a landline', () => {
       expect(isAnswered({ contactByText: 'Yes' })).toBe(false);
-      expect(isAnswered({ contactByText: 'Yes', mobilePhoneNumber: '01303 715342' })).toBe(false);
+      expect(isAnswered({ contactByText: 'Yes', textUpdatesPhoneNumber: '01303 715342' })).toBe(false);
     });
   });
 
@@ -71,7 +71,7 @@ describe('application text-updates step', () => {
     it('returns the answers from the form data', () => {
       const req = makeReq(
         { 'text-updates': { textUpdates: 'Yes', 'textUpdates.textUpdatesPhoneNumber': '07123 456789' } },
-        { contactByText: 'No', mobilePhoneNumber: '07000 000000' }
+        { contactByText: 'No', textUpdatesPhoneNumber: '07000 000000' }
       );
 
       expect(capturedConfig.getInitialFormData(req)).toEqual({
@@ -81,7 +81,7 @@ describe('application text-updates step', () => {
     });
 
     it('falls back to the saved case', () => {
-      const req = makeReq({}, { contactByText: 'Yes', mobilePhoneNumber: '07123 456789' });
+      const req = makeReq({}, { contactByText: 'Yes', textUpdatesPhoneNumber: '07123 456789' });
 
       expect(capturedConfig.getInitialFormData(req)).toEqual({
         textUpdates: 'Yes',

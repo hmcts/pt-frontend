@@ -31,7 +31,7 @@ export function buildSectionCyaRows(req: Request, t: TFunction): SummaryListRow[
 
   const textUpdatesPhoneNumber =
     getFormDataString(req, 'text-updates', 'textUpdates.textUpdatesPhoneNumber') ??
-    validatedCase?.applicantContactPreferences?.mobilePhoneNumber;
+    validatedCase?.applicantContactPreferences?.textUpdatesPhoneNumber;
   if (textUpdates === 'Yes') {
     addRow('textUpdatesPhoneNumber', textUpdatesPhoneNumber, 'text-updates');
   }

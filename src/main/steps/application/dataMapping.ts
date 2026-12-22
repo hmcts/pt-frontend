@@ -24,7 +24,7 @@ export function prepareApplicationDataForSave(
           textUpdates: contactByText,
           textUpdatesPhoneNumber: isContactByText
             ? (getFormDataString(req, 'text-updates', 'textUpdates.textUpdatesPhoneNumber') ??
-              saved?.applicantContactPreferences?.mobilePhoneNumber)
+              saved?.applicantContactPreferences?.textUpdatesPhoneNumber)
             : undefined,
           phoneNumberForCalls:
             getFormDataString(req, 'contact-by-phone', 'phoneNumberForCalls') ??
