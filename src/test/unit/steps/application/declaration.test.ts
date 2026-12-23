@@ -1,6 +1,6 @@
 import type { Environment } from 'nunjucks';
 
-import { step } from '../../../../main/steps/application/review-submit-and-pay/submit-application/declaration-tenant';
+import { step } from '../../../../main/steps/application/review-submit-and-pay/submit-application/declaration';
 
 const mockUpdateCase = jest.fn();
 

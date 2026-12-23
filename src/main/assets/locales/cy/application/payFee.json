@@ -1,4 +1,7 @@
 {
-  "pageTitle": "cyPay fee (placeholder)",
-  "heading": "cyPay fee (placeholder)"
+  "pageTitle": "cy Pay your application fee",
+  "heading": "cy Pay your application fee",
+  "applicationFee": "cy Application fee",
+  "validPaymentCard": "cy You will need a valid debit or credit card.",
+  "buttonText": "cy Continue to application fee (£{{feeAmount}})"
 }

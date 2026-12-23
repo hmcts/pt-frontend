@@ -1,9 +1,37 @@
 {% extends "stepsTemplate.njk" %}
 
+{% from "govuk/components/button/macro.njk" import govukButton %}
+{% from "govuk/components/summary-list/macro.njk" import govukSummaryList %}
+{% from "macros/csrf.njk" import csrfProtection %}
+
 {% block pageTitle %}{{ pageTitle }} &ndash; HM Courts &amp; Tribunals Service &ndash; GOV.UK{% endblock %}
 
 {% block mainContent %}
   {% if heading %}
     <h1 class="govuk-heading-l">{{ heading }}</h1>
   {% endif %}
+
+  {{ govukSummaryList({
+    rows: [
+      {
+        key: {
+          text: t('applicationFee')
+        },
+        value: {
+          text: '£' + feeAmount
+        }
+      }
+    ]
+  }) }}
+
+  <p class="govuk-body">{{ t('validPaymentCard') }}</p>
+
+  <form method="post" action="{{ url }}" novalidate>
+    {{ govukButton({
+      text: t('buttonText', { feeAmount: feeAmount }),
+      preventDoubleClick: true,
+      attributes: { name: 'action', value: 'continue' }
+    }) }}
+    {{ csrfProtection(csrfToken) }}
+  </form>
 {% endblock %}

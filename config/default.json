@@ -72,5 +72,8 @@
       "sessionTimeoutMinutes": 60,
       "checkIntervalSeconds": 10
     }
+  },
+  "payments": {
+    "allowedRedirectOrigins": ["https://card.payments.service.gov.uk"]
   }
 }

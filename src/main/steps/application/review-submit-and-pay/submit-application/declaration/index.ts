@@ -8,14 +8,14 @@ import { getCaseApi } from '@services/ccd/ccdApiClient';
 import { CITIZEN_SUBMIT_CASE } from '@services/ccd/ccdCase.interface';
 
 const journeyName = 'application';
-const stepName = 'declaration-tenant';
+const stepName = 'declaration';
 
 export const step: StepDefinition = createFormStep({
   stepName,
   journeyFolder: journeyName,
   stepDir: __dirname,
   flowConfig,
-  customTemplate: `${__dirname}/declarationTenant.njk`,
+  customTemplate: `${__dirname}/declaration.njk`,
   showCancelButton: false,
   translationKeys: {
     pageTitle: 'pageTitle',
@@ -41,6 +41,7 @@ export const step: StepDefinition = createFormStep({
     if (isFeePayable(req)) {
       return;
     }
-    await getCaseApi(req.session.user).updateCase(String(req.params.caseReference), {}, CITIZEN_SUBMIT_CASE);
+    const caseApi = getCaseApi(req.session.user);
+    await caseApi.updateCase(String(req.params.caseReference), {}, CITIZEN_SUBMIT_CASE);
   },
 });

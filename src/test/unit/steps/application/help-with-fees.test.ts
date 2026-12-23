@@ -4,13 +4,13 @@ import type { Environment } from 'nunjucks';
 import { step } from '../../../../main/steps/application/review-submit-and-pay/tell-us-if-you-need-help/help-with-fees';
 
 import { createFormStep } from '@modules/steps';
-import { getFee } from '@services/fees/feeService';
+import { getFeeAmount } from '@services/fees/feeService';
 
 jest.mock('@modules/steps', () => {
   const actual = jest.requireActual('@modules/steps');
   return { ...actual, createFormStep: jest.fn(actual.createFormStep) };
 });
-jest.mock('@services/fees/feeService', () => ({ getFee: jest.fn() }));
+jest.mock('@services/fees/feeService', () => ({ getFeeAmount: jest.fn() }));
 jest.mock('../../../../main/modules/steps/i18n', () => ({
   loadStepNamespace: jest.fn(),
   getStepTranslations: jest.fn(() => ({})),
@@ -54,13 +54,13 @@ describe('application help-with-fees step', () => {
   };
 
   beforeEach(() => {
-    (getFee as jest.Mock).mockResolvedValue({ feeAmount: 100 });
+    (getFeeAmount as jest.Mock).mockResolvedValue({ feeAmount: 100 });
   });
 
   it('looks up the application fee', async () => {
     await post({ action: 'continue', needHelpWithFees: 'Yes' });
 
-    expect(getFee).toHaveBeenCalledWith(expect.anything(), 'APPLICATION_FEE');
+    expect(getFeeAmount).toHaveBeenCalledWith(expect.anything(), 'APPLICATION_FEE');
   });
 
   it('saves the answer when Yes is selected', async () => {
