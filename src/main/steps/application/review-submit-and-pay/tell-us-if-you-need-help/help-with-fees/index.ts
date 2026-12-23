@@ -4,7 +4,7 @@ import { getHelpWithFeesAnswers } from '../check-your-answers-help-with-fees/hel
 
 import { createFormStep, getFormDataString, getScopedFormData } from '@modules/steps';
 import type { StepDefinition } from '@modules/steps/stepFormData.interface';
-import { getFee } from '@services/fees/feeService';
+import { getFeeAmount } from '@services/fees/feeService';
 import { APPLICATION_FEE_CODE } from '@services/ptApi/ptApiClient';
 
 const journeyName = 'application';
@@ -38,10 +38,8 @@ export const step: StepDefinition = createFormStep({
     },
   ],
   extendGetContent: async req => {
-    const feeDetails = await getFee(req, APPLICATION_FEE_CODE);
-    const feeAmount = feeDetails.feeAmount;
     return {
-      feeAmount,
+      feeAmount: await getFeeAmount(req, APPLICATION_FEE_CODE),
     };
   },
   getInitialFormData: req => {

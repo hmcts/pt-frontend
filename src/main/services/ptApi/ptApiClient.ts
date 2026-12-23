@@ -9,6 +9,12 @@ import { Logger } from '@modules/logger';
 
 const logger = Logger.getLogger('pt-api-client');
 
+export interface ApplicationFeeResponse {
+  serviceRequestReference: string;
+  amount: number;
+  status: string;
+}
+
 export interface CreateCardPaymentRequest {
   language: string;
   returnUrl: string;
@@ -108,6 +114,18 @@ export class PtApiClient {
       return response.data;
     } catch (err) {
       logger.error('Failed to get fee details', err, { feeCode });
+      throw err;
+    }
+  }
+
+  async requestApplicationFee(caseReference: string): Promise<ApplicationFeeResponse> {
+    try {
+      const response = await this.client.post<ApplicationFeeResponse>(
+        `/fees/${encodeURIComponent(caseReference)}/application-fee`
+      );
+      return response.data;
+    } catch (err) {
+      logger.error('Failed to request application fee', err, { caseReference });
       throw err;
     }
   }

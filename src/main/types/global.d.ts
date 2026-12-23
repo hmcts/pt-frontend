@@ -14,9 +14,9 @@ interface CustomSessionData extends SessionData {
   activeCaseReference?: string;
   returnToCya?: string;
   ccdCase?: PTCaseData;
-  genApp?: {
-    applicationId?: string;
-    showDuplicateSubmissionPage?: boolean;
+  payment?: {
+    caseReference: string;
+    paymentReference: string;
   };
   destroy(callback: (err?: Error) => void): void;
 }

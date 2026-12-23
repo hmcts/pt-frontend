@@ -602,9 +602,6 @@ export function prepareApplicationDataForSave(
     case 'tellUsIfYouNeedHelp': {
       return { helpWithFeesDetails: getHelpWithFeesAnswers(req, saved?.helpWithFeesDetails) };
     }
-    // case 'checkYourAnswersAndSubmit': {
-    //   return {};
-    // }
     default:
       return {};
   }

@@ -1,6 +1,6 @@
 import type { Request } from 'express';
 
-import { feeCache, getFee } from '@services/fees/feeService';
+import { feeCache, getFeeAmount } from '@services/fees/feeService';
 import { APPLICATION_FEE_CODE, getPtApi } from '@services/ptApi/ptApiClient';
 
 jest.mock('@services/ptApi/ptApiClient', () => ({
@@ -24,7 +24,7 @@ describe('getFee', () => {
   it('fetches the fee from pt-api using the session user', async () => {
     getFeeDetails.mockResolvedValue(fee);
 
-    await expect(getFee(req, APPLICATION_FEE_CODE)).resolves.toEqual(fee);
+    await expect(getFeeAmount(req, APPLICATION_FEE_CODE)).resolves.toEqual(fee.feeAmount);
     expect(getPtApi).toHaveBeenCalledWith(user);
     expect(getFeeDetails).toHaveBeenCalledWith(APPLICATION_FEE_CODE);
   });
@@ -32,8 +32,8 @@ describe('getFee', () => {
   it('returns the cached fee without calling pt-api again', async () => {
     getFeeDetails.mockResolvedValue(fee);
 
-    await getFee(req, APPLICATION_FEE_CODE);
-    await expect(getFee(req, APPLICATION_FEE_CODE)).resolves.toEqual(fee);
+    await getFeeAmount(req, APPLICATION_FEE_CODE);
+    await expect(getFeeAmount(req, APPLICATION_FEE_CODE)).resolves.toEqual(fee.feeAmount);
 
     expect(getFeeDetails).toHaveBeenCalledTimes(1);
   });
@@ -42,8 +42,8 @@ describe('getFee', () => {
     const otherFee = { ...fee, code: 'FEE0002', feeAmount: 100 };
     getFeeDetails.mockResolvedValueOnce(fee).mockResolvedValueOnce(otherFee);
 
-    await expect(getFee(req, APPLICATION_FEE_CODE)).resolves.toEqual(fee);
-    await expect(getFee(req, 'OTHER_FEE')).resolves.toEqual(otherFee);
+    await expect(getFeeAmount(req, APPLICATION_FEE_CODE)).resolves.toEqual(fee.feeAmount);
+    await expect(getFeeAmount(req, 'OTHER_FEE')).resolves.toEqual(otherFee.feeAmount);
 
     expect(getFeeDetails).toHaveBeenCalledTimes(2);
   });
@@ -51,10 +51,10 @@ describe('getFee', () => {
   it('rethrows a failed lookup and does not cache it', async () => {
     getFeeDetails.mockRejectedValueOnce(new Error('Fees Register lookup failed')).mockResolvedValueOnce(fee);
 
-    await expect(getFee(req, APPLICATION_FEE_CODE)).rejects.toThrow('Fees Register lookup failed');
+    await expect(getFeeAmount(req, APPLICATION_FEE_CODE)).rejects.toThrow('Fees Register lookup failed');
     expect(feeCache.has(APPLICATION_FEE_CODE)).toBe(false);
 
-    await expect(getFee(req, APPLICATION_FEE_CODE)).resolves.toEqual(fee);
+    await expect(getFeeAmount(req, APPLICATION_FEE_CODE)).resolves.toEqual(fee.feeAmount);
     expect(getFeeDetails).toHaveBeenCalledTimes(2);
   });
 
@@ -63,9 +63,9 @@ describe('getFee', () => {
     try {
       getFeeDetails.mockResolvedValue(fee);
 
-      await getFee(req, APPLICATION_FEE_CODE);
+      await getFeeAmount(req, APPLICATION_FEE_CODE);
       jest.setSystemTime(Date.now() + 3600 * 1000 + 1);
-      await getFee(req, APPLICATION_FEE_CODE);
+      await getFeeAmount(req, APPLICATION_FEE_CODE);
 
       expect(getFeeDetails).toHaveBeenCalledTimes(2);
     } finally {

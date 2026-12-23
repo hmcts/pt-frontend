@@ -1,4 +1,7 @@
 {
-  "pageTitle": "Pay fee (placeholder)",
-  "heading": "Pay fee (placeholder)"
+  "pageTitle": "Pay your application fee",
+  "heading": "Pay your application fee",
+  "applicationFee": "Application fee",
+  "validPaymentCard": "You will need a valid debit or credit card.",
+  "buttonText": "Continue to application fee (£{{feeAmount}})"
 }

@@ -255,3 +255,39 @@ describe('getFeeDetails', () => {
     await expect(ptApiInstance.getFeeDetails(APPLICATION_FEE_CODE)).rejects.toThrow('Failed to get fee details');
   });
 });
+
+describe('requestApplicationFee', () => {
+  beforeEach(() => jest.clearAllMocks());
+
+  test('Should get the fee details', async () => {
+    const mockedAxios = axios as jest.Mocked<typeof axios>;
+    mockedAxios.post.mockResolvedValue({
+      data: {
+        serviceRequestReference: 'mock-service-request-ref',
+        amount: 47,
+        status: 'PAID',
+      },
+    });
+
+    const ptApiInstance = new PtApiClient(mockedAxios);
+    const result = await ptApiInstance.requestApplicationFee(TEST_CASE_ID);
+
+    expect(mockedAxios.post).toHaveBeenCalledWith('/fees/1234123412341234/application-fee');
+    expect(result).toEqual({
+      serviceRequestReference: 'mock-service-request-ref',
+      amount: 47,
+      status: 'PAID',
+    });
+  });
+
+  test('Should throw error when the fee details could not be fetched', async () => {
+    const mockedAxios = axios as jest.Mocked<typeof axios>;
+    mockedAxios.post.mockRejectedValue(new Error('Failed to request application fee'));
+
+    const ptApiInstance = new PtApiClient(mockedAxios);
+
+    await expect(ptApiInstance.requestApplicationFee(TEST_CASE_ID)).rejects.toThrow(
+      'Failed to request application fee'
+    );
+  });
+});
