@@ -3342,66 +3342,66 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@pact-foundation/pact-core-darwin-arm64@npm:20.1.1":
-  version: 20.1.1
-  resolution: "@pact-foundation/pact-core-darwin-arm64@npm:20.1.1"
+"@pact-foundation/pact-core-darwin-arm64@npm:20.3.0":
+  version: 20.3.0
+  resolution: "@pact-foundation/pact-core-darwin-arm64@npm:20.3.0"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@pact-foundation/pact-core-darwin-x64@npm:20.1.1":
-  version: 20.1.1
-  resolution: "@pact-foundation/pact-core-darwin-x64@npm:20.1.1"
+"@pact-foundation/pact-core-darwin-x64@npm:20.3.0":
+  version: 20.3.0
+  resolution: "@pact-foundation/pact-core-darwin-x64@npm:20.3.0"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@pact-foundation/pact-core-linux-arm64-glibc@npm:20.1.1":
-  version: 20.1.1
-  resolution: "@pact-foundation/pact-core-linux-arm64-glibc@npm:20.1.1"
+"@pact-foundation/pact-core-linux-arm64-glibc@npm:20.3.0":
+  version: 20.3.0
+  resolution: "@pact-foundation/pact-core-linux-arm64-glibc@npm:20.3.0"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@pact-foundation/pact-core-linux-arm64-musl@npm:20.1.1":
-  version: 20.1.1
-  resolution: "@pact-foundation/pact-core-linux-arm64-musl@npm:20.1.1"
+"@pact-foundation/pact-core-linux-arm64-musl@npm:20.3.0":
+  version: 20.3.0
+  resolution: "@pact-foundation/pact-core-linux-arm64-musl@npm:20.3.0"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@pact-foundation/pact-core-linux-x64-glibc@npm:20.1.1":
-  version: 20.1.1
-  resolution: "@pact-foundation/pact-core-linux-x64-glibc@npm:20.1.1"
+"@pact-foundation/pact-core-linux-x64-glibc@npm:20.3.0":
+  version: 20.3.0
+  resolution: "@pact-foundation/pact-core-linux-x64-glibc@npm:20.3.0"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@pact-foundation/pact-core-linux-x64-musl@npm:20.1.1":
-  version: 20.1.1
-  resolution: "@pact-foundation/pact-core-linux-x64-musl@npm:20.1.1"
+"@pact-foundation/pact-core-linux-x64-musl@npm:20.3.0":
+  version: 20.3.0
+  resolution: "@pact-foundation/pact-core-linux-x64-musl@npm:20.3.0"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@pact-foundation/pact-core-windows-x64@npm:20.1.1":
-  version: 20.1.1
-  resolution: "@pact-foundation/pact-core-windows-x64@npm:20.1.1"
+"@pact-foundation/pact-core-windows-x64@npm:20.3.0":
+  version: 20.3.0
+  resolution: "@pact-foundation/pact-core-windows-x64@npm:20.3.0"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
-"@pact-foundation/pact-core@npm:^20.1.1":
-  version: 20.1.1
-  resolution: "@pact-foundation/pact-core@npm:20.1.1"
+"@pact-foundation/pact-core@npm:^20.3.0":
+  version: 20.3.0
+  resolution: "@pact-foundation/pact-core@npm:20.3.0"
   dependencies:
-    "@pact-foundation/pact-core-darwin-arm64": "npm:20.1.1"
-    "@pact-foundation/pact-core-darwin-x64": "npm:20.1.1"
-    "@pact-foundation/pact-core-linux-arm64-glibc": "npm:20.1.1"
-    "@pact-foundation/pact-core-linux-arm64-musl": "npm:20.1.1"
-    "@pact-foundation/pact-core-linux-x64-glibc": "npm:20.1.1"
-    "@pact-foundation/pact-core-linux-x64-musl": "npm:20.1.1"
-    "@pact-foundation/pact-core-windows-x64": "npm:20.1.1"
+    "@pact-foundation/pact-core-darwin-arm64": "npm:20.3.0"
+    "@pact-foundation/pact-core-darwin-x64": "npm:20.3.0"
+    "@pact-foundation/pact-core-linux-arm64-glibc": "npm:20.3.0"
+    "@pact-foundation/pact-core-linux-arm64-musl": "npm:20.3.0"
+    "@pact-foundation/pact-core-linux-x64-glibc": "npm:20.3.0"
+    "@pact-foundation/pact-core-linux-x64-musl": "npm:20.3.0"
+    "@pact-foundation/pact-core-windows-x64": "npm:20.3.0"
     check-types: "npm:11.2.3"
     detect-libc: "npm:^2.0.3"
     node-gyp-build: "npm:^4.6.0"
@@ -3423,32 +3423,27 @@ __metadata:
       optional: true
     "@pact-foundation/pact-core-windows-x64":
       optional: true
-  checksum: 10/d21aba7e767f0c5a075c451d9a4b5808714f2bf41766f0a93cc6de015c19da4d33149a793e7acd35a8ee8e7edc121e5b64c6dc6aaeeff835f4f03e01770cddce
+  checksum: 10/974a09569f2cd145bf8b3ba7272446fe1cc3a24ffe8f74baadfcff70d98c9a3142aed077a883520e34f7b08a4a6357342424a08e32384f161fa64a212b85b8fe
   conditions: (os=darwin | os=linux | os=win32) & (cpu=x64 | cpu=ia32 | cpu=arm64)
   languageName: node
   linkType: hard
 
 "@pact-foundation/pact@npm:^17.0.1":
-  version: 17.1.4
-  resolution: "@pact-foundation/pact@npm:17.1.4"
+  version: 17.1.6
+  resolution: "@pact-foundation/pact@npm:17.1.6"
   dependencies:
-    "@pact-foundation/pact-core": "npm:^20.1.1"
-    "@scarf/scarf": "npm:^1.4.0"
+    "@pact-foundation/pact-core": "npm:^20.3.0"
     axios: "npm:^1.12.2"
-    body-parser: "npm:^2.2.0"
     chalk: "npm:4.1.2"
     express: "npm:^5.1.0"
     graphql: "npm:^16.11.0"
     graphql-tag: "npm:^2.12.6"
     http-proxy: "npm:^1.18.1"
     https-proxy-agent: "npm:^7.0.6"
-    js-base64: "npm:^3.7.8"
-    lodash: "npm:^4.17.21"
-    ramda: "npm:^0.32.0"
-    randexp: "npm:^0.5.3"
+    randexp: "npm:^0.7.0"
     router: "npm:^2.2.0"
     stack-utils: "npm:^2.0.6"
-  checksum: 10/d6cae0f7641cbe28525232f666b05c15527f640d1a47067726e1ae8cf9663ff93c0b803c2c248d024951d61769b27acbd93a5dc0bc0ca06112e05f43627054b4
+  checksum: 10/151abe4861bcd46998fd3996ca2c09282a55ee61f52221039d141510c8288da0b3b7797d2a4494fd997cc202fbe251149b4b0ff6dab4f84de0042f5244fd0111
   languageName: node
   linkType: hard
 
@@ -3807,13 +3802,6 @@ __metadata:
   version: 1.1.0
   resolution: "@rtsao/scc@npm:1.1.0"
   checksum: 10/17d04adf404e04c1e61391ed97bca5117d4c2767a76ae3e879390d6dec7b317fcae68afbf9e98badee075d0b64fa60f287729c4942021b4d19cd01db77385c01
-  languageName: node
-  linkType: hard
-
-"@scarf/scarf@npm:^1.4.0":
-  version: 1.4.0
-  resolution: "@scarf/scarf@npm:1.4.0"
-  checksum: 10/1b39a18fa29e91cfbc134c588e20c5f01a1b21ec4473614123801155b48378e9c3bf72adaca8c67e433ae951ab653268e9502cc5733230d8927532f74a6b89c9
   languageName: node
   linkType: hard
 
@@ -6021,7 +6009,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"body-parser@npm:^2.2.0, body-parser@npm:^2.2.1, body-parser@npm:^2.3.0, body-parser@npm:^2.4.0":
+"body-parser@npm:^2.2.1, body-parser@npm:^2.3.0, body-parser@npm:^2.4.0":
   version: 2.4.0
   resolution: "body-parser@npm:2.4.0"
   dependencies:
@@ -7660,10 +7648,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"drange@npm:^1.0.2":
-  version: 1.1.1
-  resolution: "drange@npm:1.1.1"
-  checksum: 10/7e6ed639f9ab4d826e79717e2b0685a7ab02ecd39dac6483305dcc43ea2a27dc78b538e10adaba35c086efab216ef1f53f22bc402abfd0d29454b1c5f48fecd1
+"drange@npm:^2.0.1":
+  version: 2.1.2
+  resolution: "drange@npm:2.1.2"
+  checksum: 10/1f37f8767df0e14b3c79dd598df4e5fcda29b12e39d9caa145f60577aac8c044a7d4e960a11d8317919d756d9ff815553b49f6a8fc5957e3c48ad3441d04d8b2
   languageName: node
   linkType: hard
 
@@ -11282,13 +11270,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"js-base64@npm:^3.7.8":
-  version: 3.9.2
-  resolution: "js-base64@npm:3.9.2"
-  checksum: 10/780405bde9b1640d835c4f49e74d812ecadf8cf6382a2789c6f0725d80d0842e1cab7785b7f9115ccfa8603e7a6f1fb62a477347bd95a10fe64668762a5c579f
-  languageName: node
-  linkType: hard
-
 "js-beautify@npm:1.15.4":
   version: 1.15.4
   resolution: "js-beautify@npm:1.15.4"
@@ -14059,20 +14040,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ramda@npm:^0.32.0":
-  version: 0.32.0
-  resolution: "ramda@npm:0.32.0"
-  checksum: 10/ee03949247ce0cdbb86642c7087adb015552a91e29e21ffe63f1d3e492328144dc3028f7f804f53c028ce753e46e50d0f4ba09c24b394efb98c1e412a5dd046c
-  languageName: node
-  linkType: hard
-
-"randexp@npm:^0.5.3":
-  version: 0.5.3
-  resolution: "randexp@npm:0.5.3"
+"randexp@npm:^0.7.0":
+  version: 0.7.0
+  resolution: "randexp@npm:0.7.0"
   dependencies:
-    drange: "npm:^1.0.2"
-    ret: "npm:^0.2.0"
-  checksum: 10/e67238fe5b0a71b1bfe56b964f59fc10d37c0cb05bf686ec624696897b1c9b3cf7a371f8d3257b7c829a67a2a4a9c2c136c1decdad147bc3f62b2147f5cafb2b
+    drange: "npm:^2.0.1"
+    ret: "npm:^0.7.0"
+  checksum: 10/4c19009eddc5893e58c4e6f831bd5cd860e2c799a530a14f6474f3e71a62bf51f450e8a91c1e1ca03bac984caeb96bae9082b79d0317ceebb0ce70fa37cb3e3a
   languageName: node
   linkType: hard
 
@@ -14516,10 +14490,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"ret@npm:^0.2.0":
-  version: 0.2.2
-  resolution: "ret@npm:0.2.2"
-  checksum: 10/9f16517f77a3b508c529bc22187c132cd7907cd9270601d6794e1c8a58f6990872b4697b4edfdebb4f87017f9f0a285007b740a9ffb8236805b923fd1bc84eb1
+"ret@npm:^0.7.0":
+  version: 0.7.0
+  resolution: "ret@npm:0.7.0"
+  checksum: 10/ace26e784f0bd10c5b3b61cbc57826823e695750174b10df8237f6d4bc9574db299ca11060671e462bbe5ee634b7a0845b00a1b84b4054a243bd376414bf9344
   languageName: node
   linkType: hard
 
