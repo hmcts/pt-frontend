@@ -9763,10 +9763,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"i18next-fs-backend@npm:2.7.4":
-  version: 2.7.4
-  resolution: "i18next-fs-backend@npm:2.7.4"
-  checksum: 10/1ef17d3cd78051c3805b8f6b71ba29ca9a5735bb39ad6b67264ed80ff5b9e5f70e352427b896d997e6c9719eff376a1d2cdee520bca7109ea312fe8172ae69df
+"i18next-fs-backend@npm:2.7.5":
+  version: 2.7.5
+  resolution: "i18next-fs-backend@npm:2.7.5"
+  checksum: 10/de624a826d01ff33744cdb6a272d7bded1868efe7e6bf62c148fbe1e39a106d9dead0d6b28ed5bd38573e93866a4d250924dca2f53e4108e3fa37863055d7f97
   languageName: node
   linkType: hard
 
@@ -13917,7 +13917,7 @@ __metadata:
     html-webpack-plugin: "npm:5.6.8"
     husky: "npm:9.1.7"
     i18next: "npm:26.7.2"
-    i18next-fs-backend: "npm:2.7.4"
+    i18next-fs-backend: "npm:2.7.5"
     i18next-http-middleware: "npm:3.11.2"
     ioredis: "npm:5.11.1"
     jest: "npm:30.5.2"
