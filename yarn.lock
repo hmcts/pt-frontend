@@ -8283,9 +8283,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"eslint-plugin-jest@npm:29.18.1":
-  version: 29.18.1
-  resolution: "eslint-plugin-jest@npm:29.18.1"
+"eslint-plugin-jest@npm:29.19.0":
+  version: 29.19.0
+  resolution: "eslint-plugin-jest@npm:29.19.0"
   dependencies:
     "@typescript-eslint/utils": "npm:^8.0.0"
   peerDependencies:
@@ -8300,7 +8300,7 @@ __metadata:
       optional: true
     typescript:
       optional: true
-  checksum: 10/01284fd80efc4129e11f04d7fb9e76d9447904ea2d6ea2e3d029bfa8e45f0794712a7b80404a086f4eab1317bafd9789557cca048f3b55a264e2aeeb94cf691c
+  checksum: 10/dc84c803240491894f6da5339718d3ec5d293a15cfdedae3ce0f45b6cd22eaf8ede519223db22f7e4ba9f6fbf4fc688bd799bb048d6ba8f6e9c9f96fc7a66e69
   languageName: node
   linkType: hard
 
@@ -13905,7 +13905,7 @@ __metadata:
     eslint-config-prettier: "npm:10.2.0"
     eslint-import-resolver-typescript: "npm:4.4.6"
     eslint-plugin-import: "npm:2.32.0"
-    eslint-plugin-jest: "npm:29.18.1"
+    eslint-plugin-jest: "npm:29.19.0"
     express: "npm:5.3.0"
     express-session: "npm:1.19.0"
     form-data: "npm:4.0.7"
